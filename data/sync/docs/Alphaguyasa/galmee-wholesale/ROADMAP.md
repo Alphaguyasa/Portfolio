@@ -4,17 +4,20 @@
 
 - [x] Receipt layout (58 mm, EN/AM) for credit sale
 - [x] Receipt for repayment + reprint from statement
+- [x] Gapless receipt numbers per business (WS- for credit sales, WR- for repayments), same number on reprint
 - [ ] Telegram receipt via notifications queue
 
 ## M-after: Tier 2 and 3
 
+- [x] Incoming payments review list: Telebirr, CBE Birr and bank payments seen by the shop phone, each shown with the open credit sale it fits (exact / several / none)
+- [ ] Confirm a matched incoming payment in one tap (and undo)
 - [ ] Weekly balance SMS: SQL generator that writes notifications rows (one scheduled query)
 - [x] Simple stock: item qty in/out screens on core tables (RPC path)
 - [x] Daily cash report screen
 - [x] Offline queue for the credit sale + repayment with client_ref
 - [x] Sync status indicator
 - [ ] Retail/wholesale dual price on item + per-customer flag
-- [ ] Evening owner Telegram summary
+- [x] Evening owner Telegram summary (owner connects Telegram from the app; summary at 20:30)
 - [ ] Staff invite + per-staff collections view
 - [ ] Excel import customers + opening balances (export everything: done)
 - [x] Promise to pay: log a promised day (and amount) on a shop's debt; kept / broken worked out from real repayments
@@ -55,7 +58,7 @@
 ## M3: Notifications
 
 - [ ] Weekly SMS to each customer with balance due
-- [ ] Evening Telegram to owner: total owed, today's collections
+- [x] Evening Telegram to owner: total owed, today's collections
 - [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
 
 ## M4: Demo ready
