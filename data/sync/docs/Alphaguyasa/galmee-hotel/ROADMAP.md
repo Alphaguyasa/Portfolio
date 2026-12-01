@@ -15,9 +15,9 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [ ] Offline check-in
 - [ ] Rate plan management screen (seasonal prices)
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
-- [ ] Company/credit statements on the shared credit ledger
-- [ ] Staff invite and role gates
-- [ ] Export all tenant data to Excel
+- [x] Company/credit statements on the shared credit ledger
+- [x] Staff invite and role gates
+- [x] Export all tenant data to Excel
 
 ## Front desk
 
@@ -26,7 +26,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Guest register for the police: check-in asks coming from, going to and purpose (with recent answers); any night's register prints on A4 landscape, each print logged
 - [x] ID photo at check-in (private, owner/manager view only, logged)
 - [x] Masked ID numbers in the guest book for reception
-- [ ] ID photos deleted a year after checkout
+- [x] ID photos deleted a year after checkout
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
@@ -39,13 +39,13 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] next-intl with `am`, `om`, `en`; language switcher; Ethiopic-friendly font (Noto Sans Ethiopic)
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
-- [ ] Staff management (owner only): invite staff, set role
+- [x] Staff management (owner only): invite staff, set role
 - [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
 
 - [x] Customers: list, search by name/phone, detail with balance
-- [ ] Payments and credit: record payment, credit statement
+- [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
 
@@ -83,8 +83,8 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
-- [ ] Export all tenant data to Excel
+- [x] Data import from Excel/CSV
+- [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
 

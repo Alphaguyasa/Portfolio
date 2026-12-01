@@ -10,7 +10,7 @@
 
 ## M-after: Tier 2 and 3
 
-- [ ] Offline queue for `tr_sell_ticket` (`client_ref` already idempotent)
+- [x] Offline queue for `tr_sell_ticket` (`client_ref` already idempotent)
 - [ ] Parcel arrival SMS wiring
 - [x] Route and bus report by Ethiopian month, with CSV export
 - [ ] Owner evening Telegram: takings and shorts per bus
@@ -38,7 +38,7 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 - [x] ~~Items and stock~~ (not used by this product)
 - [ ] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator
+- [x] Offline queue for the main money action with sync status indicator
 
 ## M2: Galmee Transport features
 
@@ -74,8 +74,8 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [ ] Data import from Excel/CSV
-- [ ] Export all tenant data to Excel
-- [ ] Error monitoring hook (Sentry, DSN via env)
+- [x] Export all tenant data to Excel
+- [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions
 - [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)

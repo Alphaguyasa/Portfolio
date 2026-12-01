@@ -6,17 +6,17 @@
 - [x] Offline queue for `cf_record_purchase` (client_ref exists)
 - [x] Sync status indicator on buy screen
 - [x] Logout warns before dropping unsent weighings, then clears the phone's queue
-- [ ] Buy screen opens offline from a cold start (farmers and grades kept on the phone)
+- [x] Buy screen opens offline from a cold start (farmers and grades kept on the phone)
 - [x] Waiting/refused weighings shown on the Today screen too
 
 ## M-after: Tier 2 and 3
 
 - [ ] Collection-point field on purchases + per-point report
-- [ ] Season settlement sheet per farmer (print)
+- [x] Season settlement sheet per farmer (print)
 - [ ] Owner evening Telegram summary
 - [ ] Staff invite + per-clerk purchase report
 - [ ] Lot dispatch: buyer, price realized, margin per lot
-- [ ] Export-all to Excel
+- [x] Export-all to Excel
 - [x] Season opening letter per farmer (print): last season's kilos, bonus, advance available, opening day
 
 Out of scope: moisture-meter integrations and quality scoring beyond the free-text moisture note; a second calendar screen (the Ethiopian date is already shown everywhere).
@@ -73,9 +73,9 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [ ] Data import from Excel/CSV
-- [ ] Export all tenant data to Excel (see M-after)
-- [ ] Error monitoring hook (Sentry, DSN via env)
-- [ ] README: setup, env vars, deploy steps
+- [x] Export all tenant data to Excel (see M-after)
+- [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions
+- [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
