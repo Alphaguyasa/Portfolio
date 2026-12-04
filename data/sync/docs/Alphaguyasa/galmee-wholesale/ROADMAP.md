@@ -18,7 +18,8 @@
 - [x] Sync status indicator
 - [ ] Retail/wholesale dual price on item + per-customer flag
 - [x] Evening owner Telegram summary (owner connects Telegram from the app; summary at 20:30)
-- [ ] Staff invite + per-staff collections view
+- [x] Staff invite + per-staff collections view
+- [x] Per-staff takings over any period on the reports screen (week, Ethiopian month, picked dates), staff see their own line
 - [x] Excel/CSV import of customers (name, phone, credit limit) with a preview of added and skipped lines
 - [ ] Opening balances for imported customers (export everything: done)
 - [x] Promise to pay: log a promised day (and amount) on a shop's debt; kept / broken worked out from real repayments
@@ -34,7 +35,7 @@
 - [x] next-intl with `am`, `om`, `en`; language switcher; Ethiopic-friendly font (Noto Sans Ethiopic)
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
-- [ ] Staff management (owner only): invite staff, set role
+- [x] Staff management (owner only): invite staff, set role
 - [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
@@ -65,15 +66,15 @@
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Wholesale Demo" with data: 60 items (sugar, oil, flour, soap, etc.), 25 shop customers with realistic debts
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo tenant "Galmee Wholesale Demo" with data: 60 items (sugar, oil, flour, soap, etc.), 25 shop customers with realistic debts
+- [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV (customers; items with prices and opening stock)
 - [x] Export all tenant data to Excel (CSV for Excel: customers, credit book, payments, sales, items)
 - [ ] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
@@ -87,4 +88,4 @@
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log
