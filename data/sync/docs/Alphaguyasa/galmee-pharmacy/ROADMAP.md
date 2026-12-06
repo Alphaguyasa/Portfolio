@@ -87,13 +87,15 @@
 - [x] Receipts that cannot be forged, part 3: public `/verify` page that checks a scanned code on the phone (am/om/en): real, changed or fake, key withdrawn, unknown business; only the key id is looked up, and keys saved on the phone allow offline checks
 - [x] Weekly buy list: one printable page (A4 or 80 mm roll) for the wholesaler trip: the week's walk-outs ranked by asks, fast sellers that will not last another week, and stock expiring within 90 days, with a blank to write the quantity
 - [x] Holidays ahead: the next feasts on the home screen (Ethiopian dates, moon note for Eid), and for the nearest one a "getting ready" card with the medicines that sold most around the same feast last year (owners and managers; says so plainly when last year has no records)
-- [ ] Holiday checklist on Telegram three weeks before each feast (message builder done; the daily sender comes next)
+- [x] Holiday checklist on Telegram three weeks before each feast: owners get last year's top medicines around the same feast, in their language, every morning a feast is exactly three weeks away
+- [ ] Credit notebook by camera: photograph each page, the lines are read on the server, the owner checks every line beside the photo and confirms the opening balances (screen, reading and confirm built; reading switches on once the reading key is set for the deployment)
+- [x] Pages waiting: photographed credit pages not yet confirmed (Ethiopian date), to read, check the lines of, or remove (the photo is deleted too)
 
 ## M-buying: ordering from suppliers, end to end
 
 - [x] Start a supplier order from the weekly buy list: walk-outs and fast sellers become draft lines with suggested quantities (two weeks of sales or the reorder level, minus the shelf), each quantity editable before the order is placed
 - [x] Suppliers screen: phone numbers (tap to call), notes, edit, and hide suppliers no longer used (they stay on old orders)
-- [ ] Send an order to the supplier as a message (Telegram or SMS text to copy), in the supplier's language
+- [x] Send an order to the supplier as a message: on the order page, the order as text in the language the supplier reads (am/om/en), with copy, SMS to the saved mobile number and Telegram share; a part-delivered order lists only what is still to come
 - [ ] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
