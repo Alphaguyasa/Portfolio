@@ -11,7 +11,7 @@
 
 - [x] Incoming payments review list: Telebirr, CBE Birr and bank payments seen by the shop phone, each shown with the open credit sale it fits (exact / several / none)
 - [ ] Confirm a matched incoming payment in one tap (and undo)
-- [ ] Weekly balance SMS: SQL generator that writes notifications rows (one scheduled query)
+- [x] Weekly balance SMS: SQL generator that writes notifications rows (one scheduled query), off until the owner switches it on (SMS page, with next Monday's preview); per-shop language and "no SMS" on the shop page
 - [x] Simple stock: item qty in/out screens on core tables (RPC path)
 - [x] Daily cash report screen
 - [x] Offline queue for the credit sale + repayment with client_ref
@@ -23,6 +23,9 @@
 - [x] Per-staff takings over any period on the reports screen (week, Ethiopian month, picked dates), staff see their own line
 - [x] Excel/CSV import of customers (name, phone, credit limit) with a preview of added and skipped lines
 - [ ] Opening balances for imported customers (export everything: done)
+- [x] Invite a shop to Telegram from its page (one-time QR, link or printed 58 mm slip), see and stop the connection
+- [ ] Send a shop its statement on Telegram (waits for a database update)
+- [ ] Pays-back grade per shop (A / B / C / New, from this business's own book, never blocks a sale) on the shop page and the credit sale: screens done, waits for the nightly grade table in the database
 - [x] Promise to pay: log a promised day (and amount) on a shop's debt; kept / broken worked out from real repayments
 - [x] Broken and due-today promises as their own list on the Overdue screen
 - [x] Collection round on the Overdue screen: promises due today on top, broken promises flagged, then the oldest debts; shops that promised a later day listed after
@@ -90,3 +93,4 @@
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Log out on a shared phone leaves no saved shop pages behind (and waits while records are still queued)

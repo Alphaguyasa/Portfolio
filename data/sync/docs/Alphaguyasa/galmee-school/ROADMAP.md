@@ -9,14 +9,14 @@
 - [x] next-intl with `am`, `om`, `en`; language switcher; Ethiopic-friendly font (Noto Sans Ethiopic)
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
-- [ ] Staff management (owner only): invite staff, set role
+- [x] Staff management (owner only): invite staff, set role
 - [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
 
 - [ ] Customers: list, search by name/phone, detail with balance
 - [ ] Payments and credit: record payment, credit statement
-- [ ] Reports: today / this week / this Ethiopian month; export CSV
+- [x] Reports: today / this week / this Ethiopian month / this term / this school year; export CSV
 - [x] Offline queue for fee payments only, with sync status indicator
 
 ## M2: Galmee School features
@@ -59,7 +59,7 @@
 - [x] Collections report screen (today / Ethiopian month) + CSV
 - [x] Offline queue for fee payment with client_ref
 - [x] Report-card-ready Telegram batch
-- [ ] Teacher role: restrict mark entry to own subjects (with audit log)
+- [x] Teacher role: restrict mark entry to own subjects (with audit log)
 - [ ] Academic-year roll-over (promote classes, close year)
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
@@ -71,7 +71,7 @@
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades
+- [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -82,7 +82,7 @@
 - [ ] Data import from Excel/CSV
 - [x] Export all tenant data to Excel
 - [ ] Error monitoring hook (Sentry, DSN via env)
-- [ ] README: setup, env vars, deploy steps
+- [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
@@ -92,5 +92,5 @@
 - [x] Security headers and CSP with nonce (the security guidelines section 5)
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
-- [ ] `npm audit` clean, Dependabot active
+- [x] `npm audit` clean, Dependabot active (CI fails on a high or critical advisory in production dependencies)
 - [ ] Self-audit (the security guidelines section 9) recorded in the dev log

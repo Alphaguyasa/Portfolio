@@ -90,13 +90,15 @@
 - [x] Holiday checklist on Telegram three weeks before each feast: owners get last year's top medicines around the same feast, in their language, every morning a feast is exactly three weeks away
 - [ ] Credit notebook by camera: photograph each page, the lines are read on the server, the owner checks every line beside the photo and confirms the opening balances (screen, reading and confirm built; reading switches on once the reading key is set for the deployment)
 - [x] Pages waiting: photographed credit pages not yet confirmed (Ethiopian date), to read, check the lines of, or remove (the photo is deleted too)
+- [x] Dose stickers, part 1: the instruction sentence built from structured fields (how much, unit, times a day, food, days) with fixed am/om/en wording, never typed at the counter, and a 58 mm sticker (pharmacy, big instruction, patient, medicine, note, Ethiopian date) that prints alone like a receipt
+- [ ] Dose stickers, part 2: after a sale, a Label button under each medicine opens a sheet (patient, one-tap common regimens, the five fields, note, language) that saves and prints the sticker; reprint and edit from the sale; owners and managers keep the list of common regimens
 
 ## M-buying: ordering from suppliers, end to end
 
 - [x] Start a supplier order from the weekly buy list: walk-outs and fast sellers become draft lines with suggested quantities (two weeks of sales or the reorder level, minus the shelf), each quantity editable before the order is placed
 - [x] Suppliers screen: phone numbers (tap to call), notes, edit, and hide suppliers no longer used (they stay on old orders)
 - [x] Send an order to the supplier as a message: on the order page, the order as text in the language the supplier reads (am/om/en), with copy, SMS to the saved mobile number and Telegram share; a part-delivered order lists only what is still to come
-- [ ] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month
+- [x] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month (suppliers screen, and a page per supplier with its orders)
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

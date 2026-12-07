@@ -12,16 +12,19 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-after: Tier 2 and 3
 
 - [x] Offline queue for stay payments and extra charges (wait on the phone, sync chip, sent once when back online)
-- [ ] Offline check-in
-- [ ] Rate plan management screen (seasonal prices)
+- [x] Owners see payments and charges still waiting on reception phones, and entries the server refused (home screen)
+- [x] Offline check-in
+- [x] Rate plan management screen: extra named rates per room type (holiday season, company, long stay), chosen at booking or made the usual rate for a season
+- [x] Season dates on a rate, so it applies by itself between two dates
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [x] Company/credit statements on the shared credit ledger
+- [x] Printed A4 statement of account per company or guest, for this month, last month, any dates or everything
 - [x] Staff invite and role gates
 - [x] Export all tenant data to Excel
 
 ## Front desk
 
-- [x] Night audit: close the hotel day, flag no-shows, guests past check-out and guests who owe, print the night report (58 mm)
+- [x] Night audit: close the hotel day, flag no-shows, guests past check-out and guests who owe, print the night report (58 or 80 mm)
 - [x] Website booking requests capped at 150 per hotel per day
 - [x] Guest register for the police: check-in asks coming from, going to and purpose (with recent answers); any night's register prints on A4 landscape, each print logged
 - [x] ID photo at check-in (private, owner/manager view only, logged)
@@ -82,7 +85,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal) and Telegram receipt (share to Telegram from the receipt screen)
 - [x] Data import from Excel/CSV
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
@@ -97,4 +100,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log
