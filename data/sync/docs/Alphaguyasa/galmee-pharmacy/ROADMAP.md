@@ -91,7 +91,8 @@
 - [ ] Credit notebook by camera: photograph each page, the lines are read on the server, the owner checks every line beside the photo and confirms the opening balances (screen, reading and confirm built; reading switches on once the reading key is set for the deployment)
 - [x] Pages waiting: photographed credit pages not yet confirmed (Ethiopian date), to read, check the lines of, or remove (the photo is deleted too)
 - [x] Dose stickers, part 1: the instruction sentence built from structured fields (how much, unit, times a day, food, days) with fixed am/om/en wording, never typed at the counter, and a 58 mm sticker (pharmacy, big instruction, patient, medicine, note, Ethiopian date) that prints alone like a receipt
-- [ ] Dose stickers, part 2: after a sale, a Label button under each medicine opens a sheet (patient, one-tap common regimens, the five fields, note, language) that saves and prints the sticker; reprint and edit from the sale; owners and managers keep the list of common regimens
+- [x] Dose stickers, part 2: on the sale's receipt page, a Label button under each medicine opens the label form (patient from the sale's customer, one-tap common regimens, the five fields, note, language, live sticker preview) that saves and prints the sticker; saved labels show their instruction and can be reprinted or edited from the sale
+- [ ] Dose stickers, part 3: owners and managers keep the list of common regimens (add, change, hide)
 
 ## M-buying: ordering from suppliers, end to end
 
@@ -99,6 +100,11 @@
 - [x] Suppliers screen: phone numbers (tap to call), notes, edit, and hide suppliers no longer used (they stay on old orders)
 - [x] Send an order to the supplier as a message: on the order page, the order as text in the language the supplier reads (am/om/en), with copy, SMS to the saved mobile number and Telegram share; a part-delivered order lists only what is still to come
 - [x] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month (suppliers screen, and a page per supplier with its orders)
+
+## M-counter: less arithmetic at the till
+
+- [x] Course calculator on each sale line: each time, times a day and days give the quantity to sell (half tablets allowed); medicines sold by the strip or pack round up to whole strips and show the tablets left over; capped at the stock on hand
+- [x] Shelf price labels from the receipt printer: pick medicines (or all shown by a search) and print labels with name (English name under a local one), price per unit and code on the 58 or 80 mm roll, in the language chosen for the labels; medicines without a price are left out and counted
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
