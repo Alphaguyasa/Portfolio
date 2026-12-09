@@ -16,8 +16,10 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Offline check-in
 - [x] Rate plan management screen: extra named rates per room type (holiday season, company, long stay), chosen at booking or made the usual rate for a season
 - [x] New stay shows the nightly rate it will get before saving (typed, chosen, season covering the arrival night or usual) and the total for the nights
-- [ ] The website shows season rates next to the usual rate (waits for a database update that lets the public page read season dates)
+- [x] The website shows season rates next to the usual rate: running and coming seasons under each room (name, price a night, Ethiopian dates), past ones hidden
 - [x] Season dates on a rate, so it applies by itself between two dates
+- [x] Next 12 weeks: rooms booked, the same Ethiopian week last year and a forecast per week; busy weeks (85%+) and quiet weeks (35% or less) flagged with what to do
+- [x] Season calendar: every night of an Ethiopian year shaded by how full it was, the week around New Year, Meskel, Genna, Timket and Adwa, and month averages
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [x] Company/credit statements on the shared credit ledger
 - [x] Printed A4 statement of account per company or guest, for this month, last month, any dates or everything
@@ -32,6 +34,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photo at check-in (private, owner/manager view only, logged)
 - [x] Masked ID numbers in the guest book for reception
 - [x] ID photos deleted a year after checkout
+- [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
+- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 

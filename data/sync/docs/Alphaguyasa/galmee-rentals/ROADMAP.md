@@ -11,11 +11,11 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-after: Tier 2 and 3
 
 - [x] Collected vs outstanding report per property + CSV (owner and manager, any Ethiopian month)
-- [ ] Offline queue for `rn_record_payment`
+- [x] Offline queue for `rn_record_payment`
 - [ ] Broker: restrict listing edits to owner/manager + matches screen polish
 - [ ] Owner statement per property (print/PDF)
 - [ ] Deposits ledger on lease (held/returned)
-- [ ] Staff invite + role gates
+- [x] Staff invite + role gates
 
 ## Scope limits
 
@@ -32,7 +32,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] next-intl with `am`, `om`, `en`; language switcher; Ethiopic-friendly font (Noto Sans Ethiopic)
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
-- [ ] Staff management (owner only): invite staff, set role
+- [x] Staff management (owner only): invite staff, set role
 - [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
@@ -41,7 +41,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Items and stock: not used by this product (rentals have no stock)
 - [x] Payments and credit: record payment, credit statement
 - [ ] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator
+- [x] Offline queue for the main money action with sync status indicator
 
 ## M2: Galmee Rentals features
 
@@ -76,9 +76,9 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [ ] Data import from Excel/CSV
-- [ ] Export all tenant data to Excel
-- [ ] Error monitoring hook (Sentry, DSN via env)
-- [ ] README: setup, env vars, deploy steps
+- [x] Export all tenant data to Excel
+- [x] Error monitoring hook (Sentry, DSN via env)
+- [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
