@@ -17,6 +17,8 @@
 - [x] Offline queue for the credit sale + repayment with client_ref
 - [x] Sync status indicator
 - [x] Retail/wholesale dual price on item + per-customer flag: wholesale price on each item, wholesale buyers marked on the customer page, credit sales to them use the wholesale price (owner and manager)
+- [x] Turning on the Monday SMS asks the owner to type the number of shops it will reach (shown with the message preview); the server checks the number again, so a stale screen cannot switch it on
+- [x] Suggested credit ceiling on the shop page and the credit sale screen: what the shop repays in a month from this business's own book (median repayment x 30 / median days to repay, last 6 months, at least 90 days of history and 3 repayments), with the reason underneath, and a note on the credit sale when it would take the shop above it; it informs, the credit limit stays the stop
 - [ ] Staff can sell at the wholesale price too (waits for a shared rule that lets the sale accept app prices)
 - [x] Evening owner Telegram summary (owner connects Telegram from the app; summary at 20:30)
 - [x] Message times on the Telegram page: quiet hours (start 19:00-23:00, end 06:00-08:00) and the holidays the business keeps (Orthodox, Muslim, both or none); owners and managers change them, everyone else sees them
@@ -24,6 +26,8 @@
 - [x] Per-staff takings over any period on the reports screen (week, Ethiopian month, picked dates), staff see their own line
 - [x] Excel/CSV import of customers (name, phone, credit limit) with a preview of added and skipped lines
 - [ ] Opening balances for imported customers (export everything: done)
+  - Credit notebook by photo on `/customers/notebook` (owner and manager): photograph each page, check every line beside the photo, then confirm; balances land on existing shops (matched by phone, else exact name) or new ones. Screens done; pages are read once a reading key is set on the hosting, until then they are saved and wait
+  - Type opening balances one by one on `/customers/opening` (name, phone, balance, Enter, next; safe to retry). Screen done; it switches on once its database part is applied
 - [x] Invite a shop to Telegram from its page (one-time QR, link or printed 58 mm slip), see and stop the connection
 - [x] Send a shop its statement on Telegram: owner or manager presses Send on the shop page once the shop is connected; the shop gets its last entries and balance in its own language (at most 3 a day)
 - [x] Pays-back grade per shop (A / B / C / New, from this business's own book, never blocks a sale) on the shop page, the credit sale, the customer list and the collection round
@@ -74,6 +78,8 @@
 - [x] Demo tenant "Galmee Wholesale Demo" with data: 60 items (sugar, oil, flour, soap, etc.), 25 shop customers with realistic debts
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
+  - Checked in a 360 px phone browser on the production build: the shop's repay and sell pages open from the phone's copy with the network off, a repayment and a credit sale are kept on the phone (sync chip shows 2), and with the network back each is sent once with its own reference. Still to do on a real phone against the live demo
+- [ ] Reset the demo business to its scripted start before a visit (owner of the demo business only, on the export page; 60 items, 25 shops owing 212,400 birr across all three ageing buckets, one shop over its limit, one promise due today). Screen done; it switches on once its database part is applied
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready

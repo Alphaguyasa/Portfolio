@@ -64,6 +64,8 @@
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
 - [x] Balances from before: when a school moves over mid-year, the owner or a manager enters what each student already owed, class by class or with the new student; it becomes a normal fee with a receipt and shows on the class's unpaid list
+- [x] Fee forecast (owner and managers only): expected vs paid this week, the next four weeks, and the families who may need a reminder, worked out per family from how they paid earlier fee bills; never shown to teachers or parents, never printed or sent
+- [ ] Sibling and scholarship discounts: rules (brothers and sisters, staff child, scholarship, sponsor; a percentage or a fixed amount), brothers and sisters found from the shared parent (the child in the highest class pays in full), scholarships and sponsors given by hand with a note. Rules screen and the discount line on the fee bill and its receipt done; they switch on once the database part is applied (new fee bills then take the discount off). Students with a discount (found or given, with take-away) and "give a student a discount" on the same screen. Next: the billing preview and the report column
 
 ## M3: Notifications
 
@@ -75,6 +77,8 @@
 - [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
+  - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
+- [ ] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance). Screen done; it switches on once its database part is applied
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
