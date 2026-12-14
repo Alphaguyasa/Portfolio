@@ -10,7 +10,7 @@
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
 - [ ] Staff management (owner only): invite staff, set role
-- [ ] Generated Supabase TypeScript types committed
+- [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
 
@@ -19,11 +19,12 @@
 - [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
+- [x] Board, today's schedule, exams and today's students' cards open after a cold start with no network; logout removes them from the phone
 
 ## M2: Galmee Driving School features
 
 - [x] Student registration with document checklist
-- [ ] Upload scanned student documents (Supabase Storage): one bucket and a list per student, nothing more (built in M-next)
+- [x] Upload scanned student documents (Supabase Storage): one bucket and a list per student, nothing more (built in M-next)
 - [x] Course packages
 - [x] Lesson schedule per instructor and vehicle
 - [x] Attendance
@@ -41,7 +42,7 @@
 ## M-next: Tier 1 close-out
 
 - [x] Installment receipt layout + print/reprint
-- [ ] Storage bucket + upload on student card (`dr_documents`)
+- [x] Storage bucket + upload on student card (`dr_documents`)
 - [x] Fix the `dr_documents` delete policy while touching it
 
 ## M-after: Tier 2 and 3
@@ -73,7 +74,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV (student list: name, phone, course, start, national ID, paid so far, installments left)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
@@ -87,4 +88,4 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log

@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2026-12-13T17:45:59.536Z",
+  "syncedAt": "2026-12-14T19:19:22.788Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -398,8 +398,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:39:51Z",
-      "pushedAt": "2026-12-13T16:12:04Z",
-      "lastCommitAt": "2026-12-13T16:12:03Z",
+      "pushedAt": "2026-12-13T19:30:03Z",
+      "lastCommitAt": "2026-12-13T19:30:01Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -410,8 +410,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T16:12:07Z",
-        "headSha": "dc8fc5ba8d2f1b8caaa4c3ef4957c7d8df5d5cc1"
+        "at": "2026-12-13T19:30:05Z",
+        "headSha": "e403701405a84ab119b9481d47840bb633081ea6"
       },
       "mergedPulls": [],
       "npm": null,
@@ -439,6 +439,7 @@
       "docs": [
         "README.md",
         "ROADMAP.md",
+        "docs/DEMO.md",
         "docs/DESIGN.md"
       ]
     },
@@ -460,8 +461,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:02Z",
-      "pushedAt": "2026-12-11T12:06:20Z",
-      "lastCommitAt": "2026-12-09T13:43:46Z",
+      "pushedAt": "2026-12-13T19:40:21Z",
+      "lastCommitAt": "2026-12-13T19:40:19Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -472,8 +473,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T13:43:50Z",
-        "headSha": "4a7acf99929fac10cf4bcfffa29b824e3471be91"
+        "at": "2026-12-13T19:40:23Z",
+        "headSha": "43fb159c045a5ed560ff6451ed750788315fa806"
       },
       "mergedPulls": [],
       "npm": null,
@@ -517,13 +518,13 @@
       "languages": [
         "TypeScript",
         "PLpgSQL",
-        "CSS",
-        "JavaScript"
+        "JavaScript",
+        "CSS"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:14Z",
-      "pushedAt": "2026-12-11T22:53:57Z",
-      "lastCommitAt": "2026-12-09T13:54:50Z",
+      "pushedAt": "2026-12-13T20:42:47Z",
+      "lastCommitAt": "2026-12-13T20:42:45Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -534,8 +535,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T13:54:53Z",
-        "headSha": "cdc3c3f35d2e18412a6f0034d0c14f07fc6c9fdd"
+        "at": "2026-12-13T20:42:49Z",
+        "headSha": "737807814bf2162c13b932fb91d38470211c2724"
       },
       "mergedPulls": [],
       "npm": null,
@@ -585,8 +586,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:18Z",
-      "pushedAt": "2026-12-11T00:43:55Z",
-      "lastCommitAt": "2026-12-09T14:05:34Z",
+      "pushedAt": "2026-12-14T00:30:14Z",
+      "lastCommitAt": "2026-12-14T00:30:13Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -597,8 +598,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T14:05:37Z",
-        "headSha": "343ab2bd9996c4c28fa5bcae25a43da4114ca8f1"
+        "at": "2026-12-14T00:30:16Z",
+        "headSha": "8a6626f12e7f931868bff8d9c64fe0291cf57352"
       },
       "mergedPulls": [],
       "npm": null,
@@ -647,8 +648,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:09Z",
-      "pushedAt": "2026-12-11T07:43:53Z",
-      "lastCommitAt": "2026-12-09T13:23:59Z",
+      "pushedAt": "2026-12-13T19:35:31Z",
+      "lastCommitAt": "2026-12-13T19:35:29Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -659,8 +660,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T13:24:02Z",
-        "headSha": "2f27d8429f7e19e4a515de3b5c7c5af43e49774f"
+        "at": "2026-12-13T19:35:33Z",
+        "headSha": "c2ab54d3b407cb6fff0a1743d6bbe2d040cf3126"
       },
       "mergedPulls": [],
       "npm": null,
@@ -688,6 +689,7 @@
       "docs": [
         "README.md",
         "ROADMAP.md",
+        "docs/DEMO.md",
         "docs/DESIGN.md"
       ]
     },
@@ -709,8 +711,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:38:41Z",
-      "pushedAt": "2026-12-13T13:43:51Z",
-      "lastCommitAt": "2026-12-13T13:43:50Z",
+      "pushedAt": "2026-12-14T01:29:52Z",
+      "lastCommitAt": "2026-12-14T01:29:50Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -721,8 +723,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T13:43:53Z",
-        "headSha": "3e429c525f5c83efdaf987534ea15a8fb437a18e"
+        "at": "2026-12-14T01:29:54Z",
+        "headSha": "af6d0621bd53ff0dfc0bbb05f230b7bf8920b266"
       },
       "mergedPulls": [
         {
@@ -778,8 +780,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:26Z",
-      "pushedAt": "2026-12-11T14:34:05Z",
-      "lastCommitAt": "2026-12-09T14:05:51Z",
+      "pushedAt": "2026-12-13T20:46:46Z",
+      "lastCommitAt": "2026-12-13T20:46:45Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -790,8 +792,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T14:05:55Z",
-        "headSha": "72b6cf7483ffa6f18e68748f39769e6662ef9d5b"
+        "at": "2026-12-13T20:46:49Z",
+        "headSha": "421a780cb01e720559637b78a082df179ea6a15d"
       },
       "mergedPulls": [],
       "npm": null,
@@ -909,8 +911,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:37Z",
-      "pushedAt": "2026-12-11T22:33:54Z",
-      "lastCommitAt": "2026-12-09T14:11:01Z",
+      "pushedAt": "2026-12-14T00:41:50Z",
+      "lastCommitAt": "2026-12-14T00:41:48Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -921,8 +923,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-09T14:11:04Z",
-        "headSha": "c45febf68986536db5d8ad33d3b4c66869e7d0db"
+        "at": "2026-12-14T00:41:52Z",
+        "headSha": "6215f186255c4dd5d29e815301dda6a14a1cf29c"
       },
       "mergedPulls": [],
       "npm": null,
@@ -972,8 +974,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:39:31Z",
-      "pushedAt": "2026-12-13T15:43:33Z",
-      "lastCommitAt": "2026-12-13T15:43:31Z",
+      "pushedAt": "2026-12-14T01:30:18Z",
+      "lastCommitAt": "2026-12-14T01:30:16Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
@@ -984,8 +986,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T15:43:35Z",
-        "headSha": "2c74a1bcaa677ae4a434f3c3945889d30b498edd"
+        "at": "2026-12-14T01:30:20Z",
+        "headSha": "73a5bc8ce7fcfedba1a9a52e16c5abb50394fbec"
       },
       "mergedPulls": [],
       "npm": null,
@@ -1220,7 +1222,7 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-02T20:15:54Z",
-      "pushedAt": "2026-12-07T04:31:38Z",
+      "pushedAt": "2026-12-14T04:15:22Z",
       "lastCommitAt": "2026-11-23T03:19:28Z",
       "latestRelease": null,
       "tags": [
@@ -1261,12 +1263,6 @@
           "url": "https://github.com/Alphaguyasa/Mezgeb/pull/76"
         },
         {
-          "number": 70,
-          "title": "fix: run backup, restore and export off the main thread (R40)",
-          "mergedAt": "2026-11-02T05:20:37Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/70"
-        },
-        {
           "number": 68,
           "title": "fix: refuse a restore while demo mode is on (R39 part 1)",
           "mergedAt": "2026-11-01T19:31:18Z",
@@ -1301,6 +1297,12 @@
           "title": "fix: one raw message becomes at most one transaction (R30)",
           "mergedAt": "2026-10-28T09:47:57Z",
           "url": "https://github.com/Alphaguyasa/Mezgeb/pull/53"
+        },
+        {
+          "number": 52,
+          "title": "fix: close a reconciliation period on fresh figures (R29)",
+          "mergedAt": "2026-10-28T09:46:15Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/52"
         }
       ],
       "npm": null,
@@ -1355,7 +1357,7 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T08:47:54Z",
-      "pushedAt": "2026-12-07T01:13:32Z",
+      "pushedAt": "2026-12-14T01:10:34Z",
       "lastCommitAt": "2026-11-23T05:54:22Z",
       "latestRelease": null,
       "tags": [

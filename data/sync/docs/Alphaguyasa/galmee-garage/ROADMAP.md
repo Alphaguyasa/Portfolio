@@ -20,10 +20,24 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Reorder-level low-stock list
 - [x] Staff invite
 - [x] Per-mechanic labour report
+- [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable
 - [ ] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button are in and work by months; reminding by km needs a database change (the km due check only sees the odometer of the last service itself)
 - [x] Export all tenant data to Excel
 
 Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
+
+## Daily habits
+
+- [x] Morning yard board on the home screen: cars in the yard grouped by status (waiting, in repair, waiting for parts, ready) with counts, oldest first, and a flag on every car in the yard more than 7 days
+
+- [x] Evening look on the home screen (owner and manager): money collected on jobs today, cars handed over and their work, and the cars ready but not paid with what they still owe
+
+- [x] Service sticker for the windscreen, printed on the 58 mm printer from a ready or handed-over job: next service date and/or km counted from this job, from the car's service plan
+## Money guards
+
+- [x] Parts margin on the job card (owner and manager only): a part sold below its buying cost or under 10% margin is flagged on its line, and the parts margin of the job is shown in birr and %
+- [x] Parts margin review in Reports (owner and manager): every part line in the chosen period with its margin at today's cost, lines below cost or thin first, count of lines to check, CSV
+- [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -40,6 +54,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M1: Core screens
 
 - [x] Customers: list, search by name/phone, detail with balance
+- [x] Payment reminder from the customer page: a polite message with the open balance and plates, sent from the garage's own phone by SMS or shared to Telegram, or copied
 - [x] Items and stock (if this product uses stock): list, add, receive stock
 - [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
@@ -49,9 +64,11 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
 - [x] Vehicle history by plate
+- [x] Printable service history of a car for its owner (every finished job oldest first: date, km, work, parts; no prices)
 - [x] Parts stock and sales
 - [x] Mechanic work list
 - [x] Unpaid jobs
+- [x] Unpaid jobs by age (up to 30, 31 to 60, 61 to 90, over 90 days owed), oldest debt first, debts older than a month flagged
 - [x] Migration: gr_vehicles
 - [x] Migration: gr_mechanics
 - [x] Migration: gr_job_cards
@@ -75,7 +92,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; Telegram copy open)
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
+- [ ] Data import from Excel/CSV: cars and their owners
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

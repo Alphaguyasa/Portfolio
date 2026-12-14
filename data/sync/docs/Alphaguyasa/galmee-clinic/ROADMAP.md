@@ -73,7 +73,7 @@
 
 - [x] Demo tenant "Galmee Clinic Demo" with data: 30 fictional patients, 10 services (consultation, CBC, malaria test, etc.), a week of visits
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] 5-minute demo path works on a phone in airplane mode for the main action ([docs/DEMO.md](docs/DEMO.md)): the visit and queue open from the saved copy, close and bill waits on the phone, stays marked after a reload and on the queue row, and is recorded once when the internet is back
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -96,3 +96,4 @@
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Log out on a shared phone leaves no saved patient pages behind (and waits while closed bills are still queued)
+- [x] Owner and managers see who opened patient cards in the last 7 days, per staff member (openings, different patients, the last five opened), from the card-opening log
