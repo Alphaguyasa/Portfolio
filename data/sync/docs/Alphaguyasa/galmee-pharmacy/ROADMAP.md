@@ -45,7 +45,7 @@
 - [x] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
-- [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
+- [ ] Amharic and Afaan Oromo text reviewed by a native speaker (a sheet of every text in the three languages, new ones marked, is ready for corrections)
 
 ## M5: Client ready
 
@@ -109,6 +109,16 @@
 - [x] Shelf price labels from the receipt printer: pick medicines (or all shown by a search) and print labels with name (English name under a local one), price per unit and code on the 58 or 80 mm roll, in the language chosen for the labels; medicines without a price are left out and counted
 
 - [x] Stock list says when an item runs out at the current pace ("Runs out in 4 days (Friday)") with the figures behind it; with 8 weeks of sales the busy weekdays are counted, so a Friday rush moves the day earlier
+- [x] Buy list puts the fast sellers that will run out before the next delivery on top, soonest first, with the runs-out day on the line
+- [x] Dose sticker starts from the course worked out at the till for that sale (how much each time, times a day, days), remembered on the phone for a day; a saved sticker opens as saved
+- [x] Common regimens can be moved up and down, so the ones used most sit first on the dose-label form
+- [x] Printed buy list shows the suggested quantity above each blank (two weeks of sales or the reorder level, minus the shelf; what was asked for on walk-outs), the same figure the order screen starts from
+
+## M-repeat: customers who come back
+
+- [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
+- [x] Customer page lists the medicines that customer buys regularly, how often, when last and when next
+- [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

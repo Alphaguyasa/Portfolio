@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2026-12-14T19:19:22.788Z",
+  "syncedAt": "2026-12-15T23:09:21.355Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -48,7 +48,7 @@
         ],
         "status": "completed",
         "conclusion": "failure",
-        "at": "2026-12-07T13:31:22Z",
+        "at": "2026-12-14T19:22:01Z",
         "headSha": "b4c3489be1e13377377f7334e0bfd60ad0f9278b"
       },
       "mergedPulls": [
@@ -166,12 +166,13 @@
         "PLpgSQL",
         "Python",
         "JavaScript",
+        "Shell",
         "HTML"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T21:55:03Z",
-      "pushedAt": "2026-11-23T10:02:04Z",
-      "lastCommitAt": "2026-11-23T10:02:04Z",
+      "pushedAt": "2026-12-15T17:15:07Z",
+      "lastCommitAt": "2026-12-15T17:15:03Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-4",
@@ -181,18 +182,19 @@
         "v1-docsearch"
       ],
       "ci": {
-        "workflow": "ci, deploy-not-alone",
+        "workflow": "ci, deploy-not-alone, secret-scan",
         "workflows": [
           "ci",
-          "deploy-not-alone"
+          "deploy-not-alone",
+          "secret-scan"
         ],
         "failing": [
           "deploy-not-alone"
         ],
         "status": "completed",
         "conclusion": "failure",
-        "at": "2026-11-23T10:02:08Z",
-        "headSha": "0965f0d2e7450ac314eb41949e7ccf1c6c9100ce"
+        "at": "2026-12-15T17:15:10Z",
+        "headSha": "2b7d469b369473db7e7beb9d7e36e395bdab65e4"
       },
       "mergedPulls": [
         {
@@ -394,24 +396,26 @@
         "TypeScript",
         "PLpgSQL",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:39:51Z",
-      "pushedAt": "2026-12-13T19:30:03Z",
-      "lastCommitAt": "2026-12-13T19:30:01Z",
+      "pushedAt": "2026-12-15T11:55:26Z",
+      "lastCommitAt": "2026-12-15T11:55:21Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T19:30:05Z",
-        "headSha": "e403701405a84ab119b9481d47840bb633081ea6"
+        "at": "2026-12-15T11:55:28Z",
+        "headSha": "735e942fdc85c13c2efc274ecdeeaaf35b7fabf2"
       },
       "mergedPulls": [],
       "npm": null,
@@ -419,6 +423,7 @@
         ".env.example",
         ".github",
         ".gitignore",
+        "AGENTS.md",
         "README.md",
         "ROADMAP.md",
         "components.json",
@@ -457,24 +462,26 @@
         "TypeScript",
         "PLpgSQL",
         "JavaScript",
-        "CSS"
+        "CSS",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:02Z",
-      "pushedAt": "2026-12-13T19:40:21Z",
-      "lastCommitAt": "2026-12-13T19:40:19Z",
+      "pushedAt": "2026-12-15T12:08:09Z",
+      "lastCommitAt": "2026-12-15T12:08:03Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T19:40:23Z",
-        "headSha": "43fb159c045a5ed560ff6451ed750788315fa806"
+        "at": "2026-12-15T12:08:11Z",
+        "headSha": "9491214f95ae499deee3334427f4e96adda6be6f"
       },
       "mergedPulls": [],
       "npm": null,
@@ -482,6 +489,7 @@
         ".env.example",
         ".github",
         ".gitignore",
+        "AGENTS.md",
         "README.md",
         "ROADMAP.md",
         "components.json",
@@ -519,24 +527,26 @@
         "TypeScript",
         "PLpgSQL",
         "JavaScript",
-        "CSS"
+        "CSS",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:14Z",
-      "pushedAt": "2026-12-13T20:42:47Z",
-      "lastCommitAt": "2026-12-13T20:42:45Z",
+      "pushedAt": "2026-12-15T12:11:45Z",
+      "lastCommitAt": "2026-12-15T12:11:39Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T20:42:49Z",
-        "headSha": "737807814bf2162c13b932fb91d38470211c2724"
+        "at": "2026-12-15T12:11:47Z",
+        "headSha": "a980189c3804b2b85c4cd1057d8f1948489ff0a8"
       },
       "mergedPulls": [],
       "npm": null,
@@ -582,24 +592,26 @@
         "TypeScript",
         "PLpgSQL",
         "JavaScript",
-        "CSS"
+        "CSS",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:18Z",
-      "pushedAt": "2026-12-14T00:30:14Z",
-      "lastCommitAt": "2026-12-14T00:30:13Z",
+      "pushedAt": "2026-12-15T16:46:27Z",
+      "lastCommitAt": "2026-12-15T16:46:24Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-14T00:30:16Z",
-        "headSha": "8a6626f12e7f931868bff8d9c64fe0291cf57352"
+        "at": "2026-12-15T16:46:29Z",
+        "headSha": "f289c6f2c02a3caf183fcc599736ef99ffb77933"
       },
       "mergedPulls": [],
       "npm": null,
@@ -607,6 +619,7 @@
         ".env.example",
         ".github",
         ".gitignore",
+        "AGENTS.md",
         "README.md",
         "ROADMAP.md",
         "components.json",
@@ -644,24 +657,26 @@
         "TypeScript",
         "PLpgSQL",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:09Z",
-      "pushedAt": "2026-12-13T19:35:31Z",
-      "lastCommitAt": "2026-12-13T19:35:29Z",
+      "pushedAt": "2026-12-15T12:00:46Z",
+      "lastCommitAt": "2026-12-15T12:00:40Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T19:35:33Z",
-        "headSha": "c2ab54d3b407cb6fff0a1743d6bbe2d040cf3126"
+        "at": "2026-12-15T12:00:49Z",
+        "headSha": "b86e04726e0291845f5e5dfb06192ca837cde262"
       },
       "mergedPulls": [],
       "npm": null,
@@ -669,6 +684,7 @@
         ".env.example",
         ".github",
         ".gitignore",
+        "AGENTS.md",
         "README.md",
         "ROADMAP.md",
         "components.json",
@@ -707,24 +723,26 @@
         "TypeScript",
         "PLpgSQL",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:38:41Z",
-      "pushedAt": "2026-12-14T01:29:52Z",
-      "lastCommitAt": "2026-12-14T01:29:50Z",
+      "pushedAt": "2026-12-15T11:24:19Z",
+      "lastCommitAt": "2026-12-15T11:24:17Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-14T01:29:54Z",
-        "headSha": "af6d0621bd53ff0dfc0bbb05f230b7bf8920b266"
+        "at": "2026-12-15T11:24:21Z",
+        "headSha": "d96d8747db6aedb0ea8a84b13021e441190d53d1"
       },
       "mergedPulls": [
         {
@@ -776,24 +794,26 @@
         "TypeScript",
         "PLpgSQL",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:41:26Z",
-      "pushedAt": "2026-12-13T20:46:46Z",
-      "lastCommitAt": "2026-12-13T20:46:45Z",
+      "pushedAt": "2026-12-15T12:20:05Z",
+      "lastCommitAt": "2026-12-15T12:20:03Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T20:46:49Z",
-        "headSha": "421a780cb01e720559637b78a082df179ea6a15d"
+        "at": "2026-12-15T12:20:07Z",
+        "headSha": "334b8cb6ea1db706efe47190f906b5ec7f9cbd91"
       },
       "mergedPulls": [],
       "npm": null,
@@ -801,6 +821,7 @@
         ".env.example",
         ".github",
         ".gitignore",
+        "AGENTS.md",
         "README.md",
         "ROADMAP.md",
         "components.json",
@@ -838,24 +859,26 @@
         "TypeScript",
         "PLpgSQL",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:00Z",
-      "pushedAt": "2026-12-13T16:06:58Z",
-      "lastCommitAt": "2026-12-13T16:06:57Z",
+      "pushedAt": "2026-12-15T11:49:48Z",
+      "lastCommitAt": "2026-12-15T11:49:39Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-13T16:07:00Z",
-        "headSha": "2fe6382660b52dff907c434b4c1dd46d644d39a9"
+        "at": "2026-12-15T11:49:51Z",
+        "headSha": "65ef212bc6434a6c043f8c763c4e9d519db75bbd"
       },
       "mergedPulls": [
         {
@@ -907,24 +930,26 @@
         "TypeScript",
         "PLpgSQL",
         "JavaScript",
-        "CSS"
+        "CSS",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:40:37Z",
-      "pushedAt": "2026-12-14T00:41:50Z",
-      "lastCommitAt": "2026-12-14T00:41:48Z",
+      "pushedAt": "2026-12-15T17:14:02Z",
+      "lastCommitAt": "2026-12-15T17:13:58Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-14T00:41:52Z",
-        "headSha": "6215f186255c4dd5d29e815301dda6a14a1cf29c"
+        "at": "2026-12-15T17:14:04Z",
+        "headSha": "fa74cdeac43a11463df6ffe1a23fa7339901a398"
       },
       "mergedPulls": [],
       "npm": null,
@@ -970,24 +995,26 @@
         "PLpgSQL",
         "CSS",
         "JavaScript",
+        "Shell",
         "HTML"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-11-06T08:39:31Z",
-      "pushedAt": "2026-12-14T01:30:18Z",
-      "lastCommitAt": "2026-12-14T01:30:16Z",
+      "pushedAt": "2026-12-15T11:39:49Z",
+      "lastCommitAt": "2026-12-15T11:39:44Z",
       "latestRelease": null,
       "tags": [],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-14T01:30:20Z",
-        "headSha": "73a5bc8ce7fcfedba1a9a52e16c5abb50394fbec"
+        "at": "2026-12-15T11:39:51Z",
+        "headSha": "ea25c9bab5054650a87cec3c9714ed11f9df31c1"
       },
       "mergedPulls": [],
       "npm": null,
@@ -1088,8 +1115,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-09T13:40:40Z",
-      "pushedAt": "2026-12-01T02:13:49Z",
-      "lastCommitAt": "2026-11-23T01:18:22Z",
+      "pushedAt": "2026-12-15T17:15:11Z",
+      "lastCommitAt": "2026-12-15T17:15:07Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-3",
@@ -1097,15 +1124,16 @@
         "v2026-10-14-1"
       ],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-11-23T01:17:59Z",
-        "headSha": "744053c4f73a0f1d9071f7f8b62f0b594ba7d462"
+        "at": "2026-12-15T17:15:13Z",
+        "headSha": "b9929334d384947e8ac39a858cace3ad30bcdd1d"
       },
       "mergedPulls": [
         {
@@ -1190,6 +1218,7 @@
         "gradlew.bat",
         "local.properties.example",
         "peer",
+        "scripts",
         "settings.gradle.kts",
         "sync",
         "tools"
@@ -1218,12 +1247,13 @@
       "primaryLanguage": "Kotlin",
       "languages": [
         "Kotlin",
-        "PowerShell"
+        "PowerShell",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-02T20:15:54Z",
-      "pushedAt": "2026-12-14T04:15:22Z",
-      "lastCommitAt": "2026-11-23T03:19:28Z",
+      "pushedAt": "2026-12-15T17:15:15Z",
+      "lastCommitAt": "2026-12-15T17:15:11Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-5",
@@ -1233,15 +1263,18 @@
         "v2026-10-14-1"
       ],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
+          "CI",
+          "secret-scan"
+        ],
+        "failing": [
           "CI"
         ],
-        "failing": [],
         "status": "completed",
-        "conclusion": "success",
-        "at": "2026-11-23T03:19:32Z",
-        "headSha": "029690e41aba033c36216aab9d1bfecdaec37670"
+        "conclusion": "failure",
+        "at": "2026-12-15T17:15:17Z",
+        "headSha": "4055a0aa75ac97a24a9759ebd15da2d0f9601919"
       },
       "mergedPulls": [
         {
@@ -1324,6 +1357,7 @@
         "gradlew",
         "gradlew.bat",
         "parser",
+        "scripts",
         "settings.gradle.kts",
         "tools"
       ],
@@ -1353,14 +1387,16 @@
       "license": null,
       "primaryLanguage": "Kotlin",
       "languages": [
-        "Kotlin"
+        "Kotlin",
+        "Shell"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T08:47:54Z",
-      "pushedAt": "2026-12-14T01:10:34Z",
-      "lastCommitAt": "2026-11-23T05:54:22Z",
+      "pushedAt": "2026-12-15T17:15:27Z",
+      "lastCommitAt": "2026-12-15T17:15:15Z",
       "latestRelease": null,
       "tags": [
+        "v2026-12-15-1",
         "v2026-11-23-5",
         "v2026-11-23-4",
         "v2026-11-23-3",
@@ -1369,20 +1405,20 @@
         "v2026-11-18-4",
         "v2026-11-18-3",
         "v2026-11-18-2",
-        "v2026-11-18-1",
-        "v2026-11-12-11"
+        "v2026-11-18-1"
       ],
       "ci": {
-        "workflow": "Android CI, Release tag",
+        "workflow": "Android CI, Release tag, secret-scan",
         "workflows": [
           "Android CI",
-          "Release tag"
+          "Release tag",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-11-23T05:54:25Z",
-        "headSha": "71f22c6887127e314b5bb9217011396b4b0f5f43"
+        "at": "2026-12-15T17:15:21Z",
+        "headSha": "00b42ff0949067a617b23b216578a128a6246c78"
       },
       "mergedPulls": [
         {
@@ -1461,6 +1497,7 @@
         "gradlew",
         "gradlew.bat",
         "ic_launcher_foreground.svg",
+        "scripts",
         "settings.gradle.kts"
       ],
       "docs": [
@@ -1482,30 +1519,31 @@
       "primaryLanguage": "TypeScript",
       "languages": [
         "TypeScript",
+        "Shell",
         "PLpgSQL",
         "CSS",
-        "Shell",
         "JavaScript"
       ],
       "defaultBranch": "master",
       "createdAt": "2026-08-01T09:14:12Z",
-      "pushedAt": "2026-11-23T04:22:22Z",
-      "lastCommitAt": "2026-11-23T04:22:21Z",
+      "pushedAt": "2026-12-15T17:15:03Z",
+      "lastCommitAt": "2026-12-15T17:14:59Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-2",
         "v2026-10-14-1"
       ],
       "ci": {
-        "workflow": "CI",
+        "workflow": "CI, secret-scan",
         "workflows": [
-          "CI"
+          "CI",
+          "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-11-23T04:22:24Z",
-        "headSha": "1bf2fd7a3afba6fb3f07eef1a88be4e9092acb27"
+        "at": "2026-12-15T17:15:06Z",
+        "headSha": "b6553657269866de0cc6164afd01af81da6c2d57"
       },
       "mergedPulls": [
         {

@@ -18,11 +18,14 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Offline queue for job payments
 - [x] Parts stock on the shared items and stock (receive, deduct when a part is added to a job)
 - [x] Reorder-level low-stock list
+- [x] Parts that will run out within two weeks at the pace they go onto jobs (last 90 days) are flagged with the figures behind it and join the "to buy" list, soonest first
 - [x] Staff invite
 - [x] Per-mechanic labour report
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable
 - [ ] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button are in and work by months; reminding by km needs a database change (the km due check only sees the odometer of the last service itself)
 - [x] Export all tenant data to Excel
+- [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
+- [x] Service due list: each car's km service estimated from its odometer readings; cars probably past it are listed with the due ones and get a reminder SMS from the garage's phone
 
 Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
 
@@ -32,11 +35,16 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Evening look on the home screen (owner and manager): money collected on jobs today, cars handed over and their work, and the cars ready but not paid with what they still owe
 
+- [x] Today's summary as a message (owner and manager): collected, cars handed over, ready but unpaid, yard count and cars over 7 days; shared to Telegram or copied for an owner who is away
+
 - [x] Service sticker for the windscreen, printed on the 58 mm printer from a ready or handed-over job: next service date and/or km counted from this job, from the car's service plan
 ## Money guards
 
 - [x] Parts margin on the job card (owner and manager only): a part sold below its buying cost or under 10% margin is flagged on its line, and the parts margin of the job is shown in birr and %
 - [x] Parts margin review in Reports (owner and manager): every part line in the chosen period with its margin at today's cost, lines below cost or thin first, count of lines to check, CSV
+- [x] Comebacks: a car back within 30 days of a hand-over is noted on its new job card with the earlier job, mechanic and work; Reports lists the period's comebacks and, per mechanic, cars handed over and cars back
+- [x] Best-selling parts report (Reports → jobs): parts sold in the period added up per part, biggest sales first, with quantity, jobs and share; CSV
+- [x] Work done most report: labour lines in the period added up per kind of work, with times, average charged, labour and share; CSV
 - [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
 
 ## M0: Foundation (shared pattern for all Galmee products)
@@ -54,6 +62,9 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M1: Core screens
 
 - [x] Customers: list, search by name/phone, detail with balance
+- [x] Customers list filter "Owing": only customers with a balance, biggest first, with the count and total
+- [x] Customer page (owner and manager): jobs handed over, billed in all, first and last visit
+- [x] Suggested credit ceiling on the customer page (owner and manager): what the customer demonstrably repays in a month, from this garage's own credit book (90 days of history and 3 repayments in 6 months at least); a guide only, never blocks a job
 - [x] Payment reminder from the customer page: a polite message with the open balance and plates, sent from the garage's own phone by SMS or shared to Telegram, or copied
 - [x] Items and stock (if this product uses stock): list, add, receive stock
 - [x] Payments and credit: record payment, credit statement
@@ -63,11 +74,19 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M2: Galmee Garage features
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
+- [x] Job card warns when its odometer reading is below the car's earlier reading (usually a typo), with a link to that job
+- [x] Adding labour suggests the garage's usual lines (used twice or more, most used first) and fills the amount charged last time; it can still be changed
 - [x] Vehicle history by plate
+- [x] Search box on the home screen also finds a job by the number on its paper ticket
+- [x] Parts fitted to a car: every part once with the last time it went on, the km then, about how many km ago, and how many times
 - [x] Printable service history of a car for its owner (every finished job oldest first: date, km, work, parts; no prices)
+- [x] Estimate for the customer from an open job: parts and labour so far, estimated total, deposit paid and what is left, a line to sign; printed on 80 mm or sent as a message (SMS, Telegram, copy)
+- [x] Work sheet for the mechanic from an open job: car, km, complaint, work and parts so far, no prices or phone, blank lines for what was found and done and a signature line; printable
 - [x] Parts stock and sales
 - [x] Mechanic work list
+- [x] Work list per mechanic in yard order (waiting, in repair, waiting for parts, ready), oldest first, with a count per mechanic and cars in the yard more than 7 days flagged
 - [x] Unpaid jobs
+- [x] Unpaid jobs past the pay date agreed at hand-over are flagged with that date, with a count and total at the top; the job card shows the agreed date too
 - [x] Unpaid jobs by age (up to 30, 31 to 60, 61 to 90, over 90 days owed), oldest debt first, debts older than a month flagged
 - [x] Migration: gr_vehicles
 - [x] Migration: gr_mechanics
@@ -80,6 +99,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M3: Notifications
 
 - [x] SMS to customer when the car is ready, with amount due
+- [x] Until the automatic SMS goes out: a ready job offers the "car is ready" message with the amount due, sent by SMS from the garage's phone, shared to Telegram or copied
 - [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
 
 ## M4: Demo ready
@@ -91,7 +111,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; Telegram copy open)
+- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; invoice sent as a text message from the garage's phone by SMS or Telegram done; automatic Telegram copy from the garage's bot open)
+- [x] Job invoice as a text message from the invoice screen: car, km, parts and labour lines (long jobs summarised), totals and balance; sent by SMS to the customer's number, shared to Telegram, or copied
 - [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
 - [ ] Data import from Excel/CSV: cars and their owners
 - [x] Export all tenant data to Excel

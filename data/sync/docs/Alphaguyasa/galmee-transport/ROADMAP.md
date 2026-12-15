@@ -12,11 +12,19 @@
 
 - [x] Offline queue for `tr_sell_ticket` (`client_ref` already idempotent)
 - [ ] Parcel arrival SMS wiring
+- [x] Parcels waiting to be collected: arrived parcels not yet collected, longest waiting first, with days since arrival (over 3 days flagged)
+- [x] Until the SMS sender is live: the ticket can be sent to the passenger as a message from the office phone (SMS, Telegram or copy), and an arrived parcel has a "tell the receiver" SMS from the office phone
 - [x] Route and bus report by Ethiopian month, with CSV export
+- [x] Departure times report (owner and manager): per route and clock time over the last 14, 30 or 60 days, trips, seats sold on average, empty seats and how full; times that fill and times under 40% flagged
 - [ ] Owner evening Telegram: takings and shorts per bus
+- [x] Until the evening Telegram is automatic: the day's cash summary (sold, handed in, short and who was short) as a message from the cash screen, shared to Telegram or copied
+- [x] Yesterday per bus on today's departures screen (owner and manager): trips, tickets, takings, how full each bus ran and any cash short at the count, short buses first
 - [x] Staff invite and roles (invite by code or link, change role, deactivate)
 - [x] Per-seller shortage history (last 7, 14 or 30 days: days short, total short, day by day)
+- [x] Voided tickets review (owner and manager): per seller sold and voided over 7 or 30 days with the share (over 5% flagged) and the money voided, then every void with route, seat, who sold, who voided and the reason
+- [x] Driver days (owner and manager): per driver and day over 7 or 14 days, trips and hours from the first departure to the last arrival; days over 14 hours flagged
 - [x] Departure manifest print (passenger list for the driver and road checks)
+- [x] Driver settlement slip per trip on the 58 mm printer: tickets at the office and on the bus (by how they were paid), parcels carried, trip total and the on-board cash to hand over, with signature lines
 - [x] TV departure board (`/board`) for the office screen: next buses, seats left, refreshes every minute
 
 Out of scope: online seat booking for passengers (sales stay at the window), GPS tracking. The setup screen stays as it is.
@@ -36,6 +44,7 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 ## M1: Core screens
 
 - [ ] Customers: list, search by name/phone, detail with balance
+- [x] Regular passengers (owner and manager): people who travelled twice or more in the last 30 or 90 days, by the phone on their tickets, with trips, spend, routes and last trip; search by phone
 - [x] ~~Items and stock~~ (not used by this product)
 - [ ] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
@@ -45,8 +54,10 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 - [x] Ticket sale (route, departure, seat, passenger phone)
 - [x] Departure board
+- [x] An empty day can be scheduled like the day before or the same day last week (same routes, buses, drivers, times and fares; times already past and departures the day has are left out)
 - [x] Cash handover per seller and per vehicle
 - [x] Parcel (cargo) register
+- [x] A boarding departure lists the parcels waiting for its route (oldest first) and loads each on this bus with one tap
 - [x] Daily route report
 - [x] Migration: tr_routes
 - [x] Migration: tr_vehicles
@@ -73,7 +84,7 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (58 mm passenger ticket and parcel waybill done, printed from the sale, the ticket list and the parcel list; Telegram copy open)
+- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (58 mm passenger ticket and parcel waybill done, printed from the sale, the ticket list and the parcel list; ticket shared to Telegram from the office phone done; automatic Telegram copy open)
 - [x] Data import from Excel/CSV: routes, buses and drivers (header in English, Amharic or Afaan Oromo, sample file to download, lines already in setup skipped)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions

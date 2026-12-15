@@ -1,5 +1,13 @@
 [
   {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "tag",
+    "title": "v2026-12-15-1",
+    "date": "2026-12-15T00:00:00Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-15-1"
+  },
+  {
     "project": "DocSearch → Not Alone",
     "slug": "docsearch",
     "kind": "pr",
@@ -150,13 +158,5 @@
     "title": "Plan the next milestone in the roadmap",
     "date": "2026-11-14T07:15:33Z",
     "url": "https://github.com/Alphaguyasa/docsearch/pull/165"
-  },
-  {
-    "project": "DocSearch → Not Alone",
-    "slug": "docsearch",
-    "kind": "pr",
-    "title": "Turn on the set-state-in-effect lint rule",
-    "date": "2026-11-14T07:12:59Z",
-    "url": "https://github.com/Alphaguyasa/docsearch/pull/164"
   }
 ]
