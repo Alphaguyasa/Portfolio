@@ -118,7 +118,7 @@
 
 - [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
 - [x] Customer page lists the medicines that customer buys regularly, how often, when last and when next
-- [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue
+- [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue (screen built on the refills list: record the yes or the stop, preview, one reminder per medicine a week; switches on with the database part)
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
@@ -132,3 +132,4 @@
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)
+- [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, offline selling, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped (claims checklist checked by tests). `/.well-known/security.txt` with a contact and an expiry that never runs out; link on the login, sign-up and receipt-check pages

@@ -52,7 +52,7 @@
 - [x] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [x] Lesson-count report per instructor (lessons taught, hours, students, missed, cancelled)
-- [ ] Instructor accounts (instructors log in and see their own day)
+- [ ] Instructor accounts (instructors log in and see their own day): login picker per instructor in Settings and "Only my lessons" on the schedule are built; they switch on with the database part
 - [x] Pass-rate report per instructor (each exam counts for the instructor who taught most of that student's lessons)
 
 Out of scope: vehicle maintenance tracking (that belongs to a garage system). Demo data is complete; it is not extended further.
@@ -89,3 +89,4 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (student documents removable by owner or manager only), payments that cannot be edited, course payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
