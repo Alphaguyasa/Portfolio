@@ -1,5 +1,9 @@
 # ROADMAP: Galmee Coffee
 
+## M-polish: everyday details
+
+- [x] Season start, end and next-opening days are picked in the Ethiopian calendar (day, month, year) with the shared day field instead of a Gregorian date box
+
 ## M-next: Tier 1 close-out
 
 - [ ] SMS sender wiring for queued farmer receipts (shared Edge Function)
@@ -36,7 +40,7 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
 - [x] Staff management (owner only): invite staff, set role, switch someone off
-- [ ] Generated Supabase TypeScript types committed
+- [x] Generated Supabase TypeScript types committed (core and this app's tables only; the data layer is typed by them)
 
 ## M1: Core screens
 
@@ -92,5 +96,7 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, weighings and advances that cannot be edited or deleted, weighing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

@@ -5,7 +5,7 @@
 - [x] Receipt layout (58 mm, EN/AM) for credit sale
 - [x] Receipt for repayment + reprint from statement
 - [x] Gapless receipt numbers per business (WS- for credit sales, WR- for repayments), same number on reprint
-- [ ] Telegram receipt via notifications queue
+- [x] Telegram receipt: "Send to Telegram" under every credit sale and repayment receipt, in the shop's message language, up to 3 sends; when the shop is not connected it says how to invite it
 
 ## M-after: Tier 2 and 3
 
@@ -25,9 +25,9 @@
 - [x] Staff invite + per-staff collections view
 - [x] Per-staff takings over any period on the reports screen (week, Ethiopian month, picked dates), staff see their own line
 - [x] Excel/CSV import of customers (name, phone, credit limit) with a preview of added and skipped lines
-- [ ] Opening balances for imported customers (export everything: done)
+- [x] Opening balances for imported customers (export everything: done)
   - Credit notebook by photo on `/customers/notebook` (owner and manager): photograph each page, check every line beside the photo, then confirm; balances land on existing shops (matched by phone, else exact name) or new ones. Screens done; pages are read once a reading key is set on the hosting, until then they are saved and wait
-  - Type opening balances one by one on `/customers/opening` (name, phone, balance, Enter, next; safe to retry). Screen done; it switches on once its database part is applied
+  - Type opening balances one by one on `/customers/opening` (name, phone, balance, Enter, next; safe to retry)
 - [x] Invite a shop to Telegram from its page (one-time QR, link or printed 58 mm slip), see and stop the connection
 - [x] Send a shop its statement on Telegram: owner or manager presses Send on the shop page once the shop is connected; the shop gets its last entries and balance in its own language (at most 3 a day)
 - [x] Pays-back grade per shop (A / B / C / New, from this business's own book, never blocks a sale) on the shop page, the credit sale, the customer list and the collection round
@@ -60,6 +60,26 @@
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
 
+## M-polish: shop-floor details
+
+- [x] Share a shop's statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries with Ethiopian dates, in the shop's message language; works before the bot or SMS credit are set up, and the app sends nothing by itself
+- [x] Payment promise day picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box, next to the quick 1/3/7-day buttons; a day outside today..90 days says so before saving
+- [x] Credit sale pay-back day also picked in the Ethiopian calendar: "Add a pay-back day" (a week ahead to start), change day/month/year, or remove it
+- [x] Daily cash report: jump to any day picked in the Ethiopian calendar (a day after today is flagged)
+
+## M-items: every item has its own page
+
+- [x] Item page (tap a name in the item list): in stock, selling and wholesale price with what each one earns on the last buying cost (a price below cost is red), deliveries still in stock in the order they are sold, the last 30 stock changes with who and which shop, and past price changes
+- [x] Edit an item: names, unit, selling price, cost, warning level; shows the earning while typing; the unit is fixed while there is stock; a refused save keeps what was typed (also for a new item)
+- [x] Correct the count of a delivery, up or down; refused when a sale changed the stock meanwhile
+- [x] Hide an item no longer sold (only at zero stock) and show it again from "Hidden items"
+- [x] Long lists are read completely: price list, reorder list, load-out sheet, imports and the sales, repayment and ageing reports now read past the first 1000 rows
+- [x] Price check (Items → Lists and tools): selling and wholesale prices below the last delivery's cost, under 3% above it, or missing, worst first; a suggested price from the business's own usual markup in one tap, saved on the spot
+- [x] Count the store (Items → Lists and tools): search an item and type what is there for each delivery, with the book's number hidden until the end; differences listed with their money before anything is saved; the count survives closing the page for three days; a delivery sold from meanwhile is asked again
+- [x] Not selling: items in stock with no sale for 30, 60 or 90 days, most money first, with the total sitting in them; new deliveries are not counted
+- [x] Right after a delivery: say when the selling or wholesale price no longer covers what was just paid, with a link to fix it
+- [x] What the sales earned (Reports, owners and managers): per Ethiopian month, sales minus what those exact deliveries cost, goods lost by reason, and the items sold at a loss
+
 ## M2: Galmee Wholesale features
 
 - [x] Customers sorted by amount owed (from `customer_balances`)
@@ -84,12 +104,12 @@
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
   - Checked in a 360 px phone browser on the production build: the shop's repay and sell pages open from the phone's copy with the network off, a repayment and a credit sale are kept on the phone (sync chip shows 2), and with the network back each is sent once with its own reference. Still to do on a real phone against the live demo
-- [ ] Reset the demo business to its scripted start before a visit (owner of the demo business only, on the export page; 60 items, 25 shops owing 212,400 birr across all three ageing buckets, one shop over its limit, one promise due today). Screen done; it switches on once its database part is applied
+- [x] Reset the demo business to its scripted start before a visit (owner of the demo business only, on the export page; 60 items, 25 shops owing 212,400 birr across all three ageing buckets, one shop over its limit, one promise due today).
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [x] Data import from Excel/CSV (customers; items with prices and opening stock)
 - [x] Export all tenant data to Excel (CSV for Excel: customers, credit book, payments, sales, items)
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, route pattern only, nothing sent while the DSN is unset
@@ -108,3 +128,5 @@
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, and the bulk CSV downloads (checked on the server from the sign-in time in the session token)
 - [x] Log out on a shared phone leaves no saved shop pages behind (and waits while records are still queued)
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, selling without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the welcome, login and sign-up pages
+- [x] Screen theme: Light, Dark or follow the phone (at the end of the customer list on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; the jerrycan band keeps its yellow with dark text in both themes; dark colours pass WCAG AA (contrast tests, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

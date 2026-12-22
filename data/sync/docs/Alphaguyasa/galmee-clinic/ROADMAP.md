@@ -16,7 +16,7 @@
 
 - [x] Daily income by service screen
 - [x] Patient card (visits, labs, balance) screen, every opening logged
-- [ ] Attachments upload on the patient card (screen built for doctors and lab staff: photo or PDF up to 5 MB, large photos made smaller on the phone, kind and name, open, remove from the card; switches on with the database part)
+- [x] Attachments upload on the patient card (for doctors and lab staff: photo or PDF up to 5 MB, large photos made smaller on the phone, kind and name, open, remove from the card)
 - [x] Appointment calendar on `bookings` + day-before SMS rows
 - [x] Partial payment + statement
 - [x] Telegram-to-doctor on lab completion (notifications row)
@@ -25,6 +25,11 @@
 - [x] Who owes: patients with an unpaid balance, oldest debt first, linked to the card
 - [x] Doctor's notes on the visit (complaint, findings, diagnosis, treatment), doctors only, shown on the patient card
 - [x] Referral letter print (to a hospital in Hawassa or Addis) with the visit summary
+
+## M-polish: everyday details
+
+- [x] Appointment and credit pay-back days picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past appointment day is flagged before booking; the pay-back day can be added or removed
+- [x] Share a patient's bill statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries, money only
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -48,7 +53,7 @@
 ## M2: Galmee Clinic features
 
 - [x] Reception queue: today's patients with status (waiting, with doctor, lab, done)
-- [ ] Patient card: history, visits, lab results, attachments
+- [x] Patient card: history, visits, lab results, attachments
 - [x] Appointment calendar (core `bookings`, resource = doctor)
 - [x] Lab request and result entry
 - [x] Daily income by service
@@ -85,6 +90,18 @@
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, route pattern only and long numbers removed, nothing sent while the DSN is unset
 - [x] README: setup, env vars, deploy steps
 
+## M-desk: The front desk every day
+
+- [x] Call the next patient from the queue: the number and name with the doctor now, one button for the next waiting number, "did not come" moves a patient to the end with a new number, and patients who were passed over stay in sight; two phones cannot call past each other, and the queue reloads by itself
+- [x] Queue number by SMS from the visit (the phone can be a relative's; clinic name and numbers only, once per visit); the SMS leaves once the clinic's SMS sender is switched on
+- [x] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
+- [x] Change a service's name or price; bills already made keep their old price
+- [x] Registering warns when the phone or the name is already on a card, so one person does not end up with two cards; a relative on the same phone can still be registered
+- [x] Printed prescription from the visit notes: one medicine per line, weight and registration number if wanted, the diagnosis only when the doctor chooses, a line for the pharmacy to sign
+- [x] Printed lab report for the patient: every finished test of the visit on one sheet, and a warning when one is still waiting
+- [x] Patients seen in a month (owner and managers): visits, different patients, new cards, and visits by age group and sex, with a CSV for the health office
+- [x] Reports, statements and the import's duplicate check read every row, however busy the clinic is
+
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
 - [x] `docs/DESIGN.md` written per the frontend guidelines (palette, type with Ethiopic support, layout wireframes, reviewed against generic defaults)
@@ -98,3 +115,5 @@
 - [x] Log out on a shared phone leaves no saved patient pages behind (and waits while closed bills are still queued)
 - [x] Owner and managers see who opened patient cards in the last 7 days, per staff member (openings, different patients, the last five opened), from the card-opening log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (visit notes kept from reception and the lab, card openings recorded), payments that cannot be edited, billing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

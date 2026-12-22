@@ -1,5 +1,9 @@
 # ROADMAP: Galmee Transport
 
+## M-polish: everyday details
+
+- [x] The day of a new departure is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past day is flagged
+
 ## M-next: Tier 1 close-out
 
 - [x] App shell: bottom nav + tenant header
@@ -100,3 +104,5 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

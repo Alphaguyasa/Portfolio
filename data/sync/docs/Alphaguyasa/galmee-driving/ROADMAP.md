@@ -1,5 +1,10 @@
 # ROADMAP: Galmee Driving School
 
+## M-polish: everyday details
+
+- [x] Start, first installment, lesson and exam days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a day before the first allowed day is flagged
+- [x] Share a student's balance from the phone's share menu (Telegram, WhatsApp, SMS, or copy): what is still owed and the last payments
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes
@@ -90,3 +95,5 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (student documents removable by owner or manager only), payments that cannot be edited, course payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

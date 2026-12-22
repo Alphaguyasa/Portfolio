@@ -40,6 +40,11 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
+## M-polish: everyday details
+
+- [x] Every check-in, check-out and rate-season day is picked in the Ethiopian calendar (day, month, year), on the front desk and the public booking page; a day before the allowed first day is flagged; optional season days start empty and can be cleared
+- [x] Guest register night and guest statement from/to days are picked in the Ethiopian calendar too (statement days stay optional)
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes
@@ -110,3 +115,5 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (guest ID photos deleted a year after the stay), payments that cannot be edited, payments and check-ins without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [ ] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days (screen built on the room board's links; switches on with the database part)
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

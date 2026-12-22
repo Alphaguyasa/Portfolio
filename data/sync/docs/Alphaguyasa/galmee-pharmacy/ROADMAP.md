@@ -134,3 +134,29 @@
 - [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, offline selling, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped (claims checklist checked by tests). `/.well-known/security.txt` with a contact and an expiry that never runs out; link on the login, sign-up and receipt-check pages
+
+## M-polish: shop-floor details
+
+- [x] The till fits a 360 px phone in Afaan Oromo too (the long Clear / Record sale labels wrap instead of widening the page); sell, stock, supplier, receiving, repayment and public pages checked at 360 px in am/om/en
+- [x] Barcode scanners that type (USB or Bluetooth) work at the till: the code and Enter put the medicine with exactly that code into the cart; Enter on a search with one sellable result takes it; an unknown code says so; offline it uses the phone's copy of the list
+- [x] The same scanners work when receiving stock: the code and Enter pick the drug with exactly that code (or the only match) and the cursor moves to the quantity
+- [x] Phone camera barcode scan on the stock list (finds the box by its code) and when receiving stock (picks the drug, then the quantity), as on the till
+- [x] Adding a new medicine: scan its barcode into the code field with the camera or a typing scanner; the scanner's Enter moves on to the price instead of sending a half-filled form
+- [x] Share a credit customer's statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries with Ethiopian dates
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); the choice is kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (checked by the contrast test and by axe in the screenshots script in both themes)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-shelf: every medicine has its own page
+
+- [x] Medicine page (tap a name in the stock list): batches on the shelf in the order they are sold with expiry, batch number and received date, the last 30 stock changes with who and when (a sale opens its receipt), and for owners and managers the cost, what each one sold earns, and past price changes
+- [x] Edit a medicine: names, code, selling price, cost, reorder level; says before saving when the price is below the cost; the unit is fixed while there is stock; a refused save keeps what was typed (also when adding a medicine)
+- [x] Correct the count of a batch with a reason (counted, damaged, lost, returned to the supplier); refused when a sale changed the stock meanwhile
+- [x] Hide a medicine no longer sold (only at zero stock) and show it again from "Hidden drugs"
+- [x] Price check (Stock → Lists, orders and tools): medicines without a price, sold below the last delivery's cost, or earning under 10%, worst first; a suggested price from the pharmacy's own usual markup in one tap, saved on the spot
+- [x] Count the shelf: search or scan a medicine and type what is there for each batch (the book's number stays hidden until the end); differences listed with their money before anything is saved; the count survives closing the page for three days; a batch sold from meanwhile is refused and asked again
+- [x] Not selling: medicines on the shelf with no sale for 60, 90 or 180 days, most money first, with the total sitting in them; new deliveries are not counted
+- [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
+- [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
+- [x] What the sales earned (Reports → week or month, owners and managers): sales minus what those exact batches cost, sales without a known cost kept apart, stock lost by reason (expired, damaged, lost, count), medicines sold at a loss and the ten that earned the most
+- [ ] Profit on the monthly Excel download, so the owner's accountant gets the same figures
+- [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it

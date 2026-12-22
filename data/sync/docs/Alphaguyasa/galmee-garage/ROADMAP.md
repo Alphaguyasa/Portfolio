@@ -2,6 +2,10 @@
 
 Build order: M-next first, then M-after, then the remaining open items below.
 
+## M-polish: everyday details
+
+- [x] The pay-back day on a job left on credit is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box
+
 ## M-next: Tier 1 close-out
 
 - [x] Job invoice/receipt layout (parts and labour lines, 80 mm)
@@ -130,3 +134,5 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, payments that cannot be edited, job payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
