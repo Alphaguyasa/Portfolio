@@ -122,3 +122,21 @@
 - [x] Attendance by class (`/attendance/classes`, link on Attendance): share of marked student-days present over the last 14, 30 or 60 days, late counted as present, excused left out, lowest class first, whole-school figure on top (am/om/en)
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-office: what the school office asks for
+
+- [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+- [x] Classes: change a grade or section name, hide a class without students, bring it back by adding it again. Every list shows KG first and Grade 2 before Grade 10
+- [x] Leaving letter: a printable letter for a student who moves to another school, with class, attendance, average, and whether the fees are paid
+- [x] Blank class list to print: names in roll order with empty columns for a teacher's paper register
+- [x] Attendance sheet for a month: one class, every school day of the Ethiopian month, totals per student, printed sideways on A4
+- [x] Fee notes to print and send home with students who owe, for parents without a phone
+
+## M-daily: a school day without trouble
+
+- [x] Attendance without network: the marks wait on the phone, the class shows what still waits, and marks that could not replace someone else's for an earlier day are shown instead of disappearing
+- [x] Marks without network, the same way; and only what a teacher changed is sent, so an old copy of the page never overwrites newer entries
+- [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
+- [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)

@@ -19,7 +19,7 @@
 - [x] Retail/wholesale dual price on item + per-customer flag: wholesale price on each item, wholesale buyers marked on the customer page, credit sales to them use the wholesale price (owner and manager)
 - [x] Turning on the Monday SMS asks the owner to type the number of shops it will reach (shown with the message preview); the server checks the number again, so a stale screen cannot switch it on
 - [x] Suggested credit ceiling on the shop page and the credit sale screen: what the shop repays in a month from this business's own book (median repayment x 30 / median days to repay, last 6 months, at least 90 days of history and 3 repayments), with the reason underneath, and a note on the credit sale when it would take the shop above it; it informs, the credit limit stays the stop
-- [ ] Staff can sell at the wholesale price too (waits for a shared rule that lets the sale accept app prices)
+- [ ] Staff can sell at the wholesale price too, to the shops the owner marked and only at the price the owner set (built; switches on by itself with its rule in the database)
 - [x] Evening owner Telegram summary (owner connects Telegram from the app; summary at 20:30)
 - [x] Message times on the Telegram page: quiet hours (start 19:00-23:00, end 06:00-08:00) and the holidays the business keeps (Orthodox, Muslim, both or none); owners and managers change them, everyone else sees them
 - [x] Staff invite + per-staff collections view
@@ -130,3 +130,24 @@
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, selling without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the welcome, login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of the customer list on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; the jerrycan band keeps its yellow with dark text in both themes; dark colours pass WCAG AA (contrast tests, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M6: Running the business
+
+- [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header on every screen when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+- [x] The sync sign can be read on the phone's dark header; the same Oromo month names on every screen
+- [x] The month as an Excel file for the accountant: totals, each day, each item with what it earned, each shop
+- [x] On a shop's page: what it buys most, how often it comes, and what it has not bought lately
+- [x] Sell the same as last time: start a shop's credit sale from its previous one
+- [x] Shops that stopped coming: regular buyers away for more than twice their usual time, biggest first, with a call button and what they owe
+
+## M7: Corrections and hard days
+
+- [x] An unpaid business is read-only everywhere: the credit sale, repayment and customer forms say why, and records that waited offline are kept and sent once it is paid
+- [x] Correct a customer: name, phone, credit limit and a note only the staff see; a phone number already in the book is refused with a link to that customer
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [x] Take a sale back, all of it or some lines: off the shop's debt first, the rest paid back, stock back in the store.
+- [x] What came back is not counted as bought: the reorder list, a shop's usual items and buying rhythm, the quiet shops and "same as last time"
+- [x] Every item can be sold, however many there are (the sale offered only the first 300), with a search on the sale; the item, shop and overdue lists read everything and say when only the first rows are shown
+- [ ] Take back a repayment written down by mistake (owner and managers), with a reason: the shop owes it again since the same day, the statement shows both lines struck through, and cash, promises, overdue list and grades act as if it never was (screens built; switches on by itself with its table in the database)
+- [x] Print the list of shops that stopped coming, for the seller who visits them
+- [x] Change many prices at once: type them or move all (or the ones searched for) by a percentage, with a warning under cost; a price changed elsewhere meanwhile is left alone

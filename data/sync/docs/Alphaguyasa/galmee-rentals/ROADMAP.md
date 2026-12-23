@@ -4,12 +4,14 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M-polish: everyday details
 
+- [x] "For rent" post for an empty unit: text in Amharic, Afaan Oromo or English and a picture (with or without a photo), shared from the owner's own phone; the draft is remembered on the phone; offered as soon as a rental ends
+- [x] Reports, month totals and broker matches read every row, also past 1,000
 - [x] Lease start and end days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; an end before the lease start is flagged
 - [x] Share what a renter still owes from the phone's share menu (Telegram, WhatsApp, SMS, or copy), with the last payments
 
 ## M-next: Tier 1 close-out
 
-- [ ] Daily schedule calling `rn_generate_invoices` at the start of each Ethiopian month
+- [x] Daily schedule that makes the bills of a new Ethiopian month (every night at 00:05)
 - [ ] Rent receipt layout + print/Telegram (58/80 mm print and reprint are in, numbered RENT-000001 per landlord; Telegram copy still to do)
 - [x] Reminder SMS rows: 3-days-before + due-date generator ("Send rent reminders now" on the rent screen; the daily run joins the billing schedule)
 
@@ -19,7 +21,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Offline queue for `rn_record_payment`
 - [x] Broker: restrict listing edits to owner/manager + matches screen polish (matches ordered by area asked then closest under budget, with area, bedrooms, how far under budget and a call button for the owner)
 - [x] Owner statement per property (print/PDF)
-- [ ] Deposits ledger on lease (held/returned)
+- [x] Deposits ledger on lease: received, given back, kept with a reason, wrong rows cancelled; a paper to sign, all deposits held with renters who left first, and the full export
 - [x] Staff invite + role gates
 
 ## Scope limits
@@ -62,7 +64,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Migration: rn_leases
 - [x] Migration: rn_rent_invoices
 - [x] Migration: rn_listings
-- [ ] Auto-generate rent invoices at the start of each Ethiopian month (generator and a "Bill this month" button are in; a daily schedule still needs the database scheduler turned on)
+- [x] Auto-generate rent invoices at the start of each Ethiopian month (nightly schedule; the "Bill this month" button stays)
 - [x] Overdue calculation
 
 ## M3: Notifications
@@ -80,7 +82,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: the rent book, one row per door with its renter, paid-until day (Ethiopian or Gregorian), due day and deposit; every row checked before saving, nothing added twice
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
@@ -98,3 +100,23 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, payments that cannot be edited, rent payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-money: money at the desk
+
+- [x] Rent reminder SMS every night, switched on in Setup (queued; they leave once the SMS sender has its key)
+- [x] Cash of the day: rent taken in by method and by person, with signature lines on paper; staff see only their own
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+
+## M-desk: fixing mistakes and rents that change
+
+- [x] Correct a renter's name or phone, a property's name and address, a door's name, type and asking rent; take a door off the list when nobody rents it
+- [x] Every door and every late renter is read, also past 500; a phone is found whether it was typed with 0 or +251
+- [x] Read-only when the subscription is not paid: rent waits on the phone instead of being lost, and the form says why
+- [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
+- [x] A new rent from a chosen month, with the history of rents
+- [x] Water, electricity and other bills on a renter, beside the rent
+- [x] Take back a wrong payment, with the reason
+- [ ] What each property costs (repairs, taxes, wages): written down per property or door, what is left of the month's income, and taken off on the owner statement. The screens are ready and appear once the change is in the database
+- [x] Empty doors with how long each has been empty and the rent not earned, the longest first
+- [x] One bill for a whole building (one water or electricity meter, a guard): split equally or by the people behind each door, with the owner's own part, to the cent; sent twice it bills nobody twice
+- [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF

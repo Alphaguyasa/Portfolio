@@ -117,3 +117,22 @@
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (visit notes kept from reception and the lab, card openings recorded), payments that cannot be edited, billing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-paper: papers and the office
+
+- [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+- [x] Medical certificate from a visit: days of rest, was seen here, or fit again; addressed to an employer or school; the diagnosis only when the doctor ticks it
+- [x] All of a patient's visits can be opened from the card, not only the newest 30
+- [x] Cash of the day for closing the drawer: by method and by person, old balances paid back included, with signature lines on paper; staff see only what they took in themselves
+
+## M-care: safer and quicker with the patient
+
+- [x] Pay back a debt without network: the payment waits on the phone, the card shows what waits and takes it off what is left to pay
+- [x] An unpaid clinic is read-only: closing a visit and taking a payment say why, and bills that waited offline are kept and sent once it is paid
+- [x] Book the next visit from the visit itself: come back in 3, 7, 14 or 30 days with the same doctor
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [x] Allergies and long-term illness on the card, shown in red on every visit and prescription; when they cannot be read the page says so instead of looking like "no allergies"
+- [x] Vital signs at each visit (temperature, blood pressure, pulse, breaths, oxygen, weight, height) with the last values beside them; the weight goes on the prescription
+- [x] Visits still open from earlier days are listed under the queue, so no bill is forgotten
+- [ ] Correct the bill of a closed visit (owner and managers): it opens again with its services, and the corrected bill counts on the day of the first one; the first bill is kept with the reason (screens built; switches on by itself with its table in the database)
+- [ ] Take back a payment on an old balance written down by mistake, with a reason (screens built, same switch)

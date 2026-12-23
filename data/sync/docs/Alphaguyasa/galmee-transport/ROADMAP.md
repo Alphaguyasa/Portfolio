@@ -1,8 +1,36 @@
 # ROADMAP: Galmee Transport
 
+## Buses and the door
+
+- [x] All parcels waiting for a route go on the bus in one tap; every parcel can be listed
+- [x] A cash count, report or departure that could not be read says so instead of showing nothing or zero
+- [x] Several seats in one sale, for a family or a group: one ticket and code per seat, the total on the button, all slips printed together, one message with every code; also without a network, and a seat sold elsewhere meanwhile is named while the others are kept
+- [x] Fuel log: litres, birr, odometer and station per fill, also without a network; each fill compared with the bus's own usual and flagged when far above; litres per week; same-day correction by owner or manager
+- [x] Fuel in the week and month reports: per bus litres, birr, birr per km and what the tickets leave after fuel; in the CSV
+- [x] Ticket check at the bus door: code and QR on every ticket, scan or type, seats not checked yet, second use refused; works from the list on the phone without a network
+- [x] Standby places for a full departure: numbered line, slip, first in line gets a freed seat, money given back when the bus leaves without them
+- [x] Tickets made from a standby place carry a check code too
+- [x] A ticket let on without a network that the office list refuses later (used at another door, or voided) is shown on the phone that let it on, on the home screen and at the door, until someone has seen it
+- [x] A bus that slowly drinks more: litres per 100 km of the last 30 days against the 90 days before; over 10% is shown on the fuel list and on the bus, with the litres and birr it came to
+- [ ] Fuel flag in the owner's evening summary
+- [x] Label for the parcel itself (58 mm): destination, waybill number large enough to read on a shelf, QR; the receiver's phone only by its last digits
+- [x] Waybill QR: scan the paper or the label at the counter to open that parcel; search also finds sender and receiver by name in any script, and a phone however it is written
+- [x] A page for each parcel: photo taken when it is handed in (kept on the phone until the network is back), every step with time and person, and at the end the photo to compare with and the name of whoever took it
+
+## Planning ahead
+
+- [x] Holidays ahead (owner and manager): for the three days before and after each holiday, last year's trips and passengers per route around the same feast (Ethiopian, Orthodox and Muslim dates), the trips on the board now and how many are still missing, with a link that opens the schedule form on that day and route; reminder on the home screen three weeks before
+- [ ] Charters: a whole bus hired for a wedding, a school trip or an NGO, from quote to confirmed to done, with deposit and balance, a paper to sign, a message for the customer, and a warning when a trip is planned with a bus that is away
+- [x] One departure scheduled on several days at once (up to two weeks, same bus, driver, time and fare); days the bus already leaves at that time are counted, not refused
+- [x] A bus or driver planned on a second trip before the first can be over is shown above the day's departures (owner and manager); how long a trip takes comes from the departed and arrived times of the last 30 days
+
 ## M-polish: everyday details
 
 - [x] The day of a new departure is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past day is flagged
+- [ ] Another bus, driver or time for a departure with tickets sold: tickets, seats and codes stay good, passengers get the new time by SMS, every change is kept with its reason
+- [ ] Move a passenger to another seat or a later bus of the same route and fare, with the same ticket and code
+- [x] Owner and manager change a fare, a bus (plate, name, seats) or a driver (name, phone) in Setup, and stop using or use again a route, bus or driver; departures already planned keep their fare and seats
+- [x] Long route, bus and people names wrap; the departures board and the reports no longer scroll sideways on a phone
 
 ## M-next: Tier 1 close-out
 

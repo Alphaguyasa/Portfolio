@@ -5,6 +5,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-polish: everyday details
 
 - [x] The pay-back day on a job left on credit is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box
+- [x] Long part names wrap on the parts list and the car page instead of being cut off, and no longer make a phone screen scroll sideways
 
 ## M-next: Tier 1 close-out
 
@@ -21,12 +22,14 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Reports screen (labour vs parts revenue, today / this Ethiopian month) with CSV
 - [x] Offline queue for job payments
 - [x] Parts stock on the shared items and stock (receive, deduct when a part is added to a job)
+- [x] A page for each part: change its price or details, correct the stock after counting the shelf (with the reason), stop using it, and see every movement with the job, the person and the day
 - [x] Reorder-level low-stock list
 - [x] Parts that will run out within two weeks at the pace they go onto jobs (last 90 days) are flagged with the figures behind it and join the "to buy" list, soonest first
+- [x] The "to buy" list as a message to a seller, with suggested quantities that can be changed before it goes out; shared to Telegram or copied
 - [x] Staff invite
 - [x] Per-mechanic labour report
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable
-- [ ] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button are in and work by months; reminding by km needs a database change (the km due check only sees the odometer of the last service itself)
+- [x] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button; a car counts as due by date or by its newest odometer reading, whichever comes first
 - [x] Export all tenant data to Excel
 - [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
 - [x] Service due list: each car's km service estimated from its odometer readings; cars probably past it are listed with the due ones and get a reminder SMS from the garage's phone
@@ -49,7 +52,21 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Comebacks: a car back within 30 days of a hand-over is noted on its new job card with the earlier job, mechanic and work; Reports lists the period's comebacks and, per mechanic, cars handed over and cars back
 - [x] Best-selling parts report (Reports → jobs): parts sold in the period added up per part, biggest sales first, with quantity, jobs and share; CSV
 - [x] Work done most report: labour lines in the period added up per kind of work, with times, average charged, labour and share; CSV
-- [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
+- [x] Customer approvals: extra work the customer was asked about is written on the job card with the price, yes or no, who said it and when; agreed work goes on the job as a labour line or is tied to a line in one step, and stands on the printed invoice and in the full export
+- [x] Before, during and after photos on the job card: made small on the phone, kept there until the network is back, at most 12, removed by the owner or manager only while no money was taken
+- [x] Owner and manager correct a customer's name or phone and a car's plate, make, model, year, colour or note; a sold car moves to its new owner while old jobs and debts stay with the one before
+- [x] Photos of earlier visits: each visit on the car's page shows how the car came in and how it left, and an open job card shows the photos of the car's last visit to compare with
+- [x] Take the parts and work of any other job by its number, or from the last jobs on the same model: for services done often, in one step, at today's prices
+- [x] Statement of account for a customer with several cars, on A4: every car handed over in the period with its job number and total, every payment, and the balance after each line; this month, last month or any days
+- [x] Unpaid jobs, open jobs, customers and credit lines are read in full (the totals by age stopped at 200 jobs)
+- [ ] Discount on a job: owner or manager takes an amount off the whole bill, with the reason; shown on the job card, estimate and invoice, and in the reports
+- [ ] A payment recorded by mistake can be taken back by the owner or manager, with the reason; it stays on the job, crossed out, and the cash of the day and the customer's debt follow
+- [x] Buying cost kept on each part line when it goes on the job, and corrected by the owner or manager for a part bought outside; the job card, the margin report and the full export use it (older lines show the part's cost today)
+
+- [x] Agreed work that is not on the job yet is named, with its amount, before the car is marked ready or handed over
+- [x] Cars not seen lately (owner and manager): cars past twice their usual time between visits or half a year, best customers first, with call and a ready SMS
+- [x] Cash of the day: what each person took in and how it was paid, to hand the money over in the evening and sign; owner and manager see everyone, staff their own; any earlier day, printable
+- [x] Subscription page: plan, what was paid until when, how to pay, and a note on every screen before a payment is due
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -78,6 +95,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M2: Galmee Garage features
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
+- [x] Same as last time: an open job offers the parts and work of the car's last visit, ticked, added in one step at today's price; parts short in stock say so and work already on the job is left out
+- [x] Garages with hundreds of parts: every part can be put on a job (the list stopped at 300), found on the job card by typing part of the name or the code; the parts list opens 100 at a time
 - [x] Job card warns when its odometer reading is below the car's earlier reading (usually a typo), with a link to that job
 - [x] Adding labour suggests the garage's usual lines (used twice or more, most used first) and fills the amount charged last time; it can still be changed
 - [x] Vehicle history by plate
@@ -118,7 +137,10 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; invoice sent as a text message from the garage's phone by SMS or Telegram done; automatic Telegram copy from the garage's bot open)
 - [x] Job invoice as a text message from the invoice screen: car, km, parts and labour lines (long jobs summarised), totals and balance; sent by SMS to the customer's number, shared to Telegram, or copied
 - [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
-- [ ] Data import from Excel/CSV: cars and their owners
+- [x] Data import from Excel/CSV: cars and their owners
+- [x] Lifts and bays: added in Setup, booked by the hour for a car or other work, free time per bay, no double booking; bookings shown on the job card
+- [x] Next free time on the lifts: say how long the job takes, get the first fitting time on each of the coming days on whichever bay is free, tap it to book
+- [x] Demo garage reset to its starting state from Setup (owner of the demo garage only)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

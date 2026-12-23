@@ -2,6 +2,8 @@
 
 ## M-polish: everyday details
 
+- [x] Farmer card with a QR code: made for one farmer or a whole kebele, printed on the 80 mm roll or one per A6 page; a lost card is replaced and the old one stops working
+- [x] Scan a farmer's card on Buy (also with no network, from the list on the phone) and on Farmers (opens the statement, where advances are given); the printed number F-0042 can be typed instead
 - [x] Season start, end and next-opening days are picked in the Ethiopian calendar (day, month, year) with the shared day field instead of a Gregorian date box
 
 ## M-next: Tier 1 close-out
@@ -15,20 +17,36 @@
 
 ## M-after: Tier 2 and 3
 
-- [ ] Collection-point field on purchases + per-point report
+- [x] Collection-point field on purchases + per-point report: places in Setup, chosen once per phone, kept with weighings made offline, compared under Reports and in the full export
 - [x] Season settlement sheet per farmer (print)
 - [ ] Owner evening Telegram summary
 - [x] Staff invite: owner or manager invites a clerk or manager by link, code or QR (Setup → People who work here); the person signs up or logs in and joins with the code
 - [x] Per-clerk purchase report on Reports (weighings, kilos and money per clerk for today, this week or this Ethiopian month)
-- [ ] Lot dispatch: buyer, price realized, margin per lot
+- [x] Lot dispatch: buyer, price realized, margin per lot (the sale is recorded or corrected on the Warehouse screen by the owner or a manager; weight difference and total margin shown; in the full export)
+- [x] Reports: advances and payments per clerk, with a warning for advances to farmers who have never brought coffee
+- [x] Reports: comparison by the farmers' kebele (kilos, farmers, average price, advances)
 - [x] Export-all to Excel
 - [x] Season opening letter per farmer (print): last season's kilos, bonus, advance available, opening day
 - [x] Advance risk board (owner/manager): advances not yet covered by coffee, farmers quiet for more than 14 days first, recovery pace, tap through to the statement
 - [x] Risk strip on the farmer page and before giving a new advance
 - [x] Season-end forecast on the risk board: kilos still expected from last season's curve, who will still owe at season end listed first
-- [ ] Season dates and quiet-days setting per business (default Meskerem 1 to Yekatit 30, 14 days)
+- [x] Season dates and quiet-days setting per business (default Meskerem 1 to Yekatit 30, 14 days), used by the advances list and the farmer page
 
 Out of scope: moisture-meter integrations and quality scoring beyond the free-text moisture note; a second calendar screen (the Ethiopian date is already shown everywhere).
+
+## M-next: At the scale
+
+- [x] Give money: pay a farmer right after the weighing or give an advance, by card, name or number; "Pay all"; warns above what is due
+- [x] Money given without a connection waits on the phone behind the weighings and is sent once
+- [x] Today shows the money given to farmers, cash apart from other ways, with each handover
+- [x] Period CSV and season letters hold every row, also past 1,000 weighings or farmers
+- [x] Forms keep what was typed when something is refused; a missing record keeps the navigation
+- [x] Slip for each payment or advance (58 or 80 mm), with what is still due and a line for the farmer's signature or thumbprint
+- [x] Cash given to a clerk in the morning and counted back in the evening
+- [x] Several sacks on one weighing: each weight as the scale shows it, the empty sack taken off every time (remembered on the phone), and the kilos follow; also without network
+- [x] Whom still to pay: the number of farmers and the total on the farmer list, one tap to see them, the biggest amount first
+- [x] The season on one screen: kilos and average price week by week and per grade, against the season before until the same day, and what the season's lots brought in after the farmers' price
+- [x] The margin on the Warehouse screen counts every sold lot; lots, farmers and cash handovers can all be shown in full
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -44,11 +62,11 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 
 ## M1: Core screens
 
-- [ ] Customers: list, search by name/phone, detail with balance
-- [ ] Items and stock (if this product uses stock): list, add, receive stock
-- [ ] Payments and credit: record payment, credit statement
+- [x] Customers (the farmers): list, search by name/phone/number, detail with balance
+- [x] Items and stock: grades and prices in Setup, each weighing goes into the open lot, stock by grade
+- [x] Payments and credit: payments and advances to farmers, statement with running balance
 - [x] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator (see M-next)
+- [x] Offline queue for weighings and for money given to farmers, sent in order, with a waiting/refused indicator
 
 ## M2: Galmee Coffee features
 
@@ -73,7 +91,7 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Coffee Demo" with data: 50 fictional farmers across kebeles, 4 grades, a harvest month of purchases
+- [x] Demo tenant "Galmee Coffee Demo" with data: 50 fictional farmers in five kebeles, 4 grades, last season complete and this one until the day it was loaded, with lots, sales, advances and payments (`supabase/demo/coffee_demo_data.sql`)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)

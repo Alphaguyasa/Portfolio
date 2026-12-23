@@ -1,5 +1,13 @@
 # ROADMAP: Galmee Driving School
 
+## M-exam: exam day
+
+- [x] Exam list: students grouped by exam day, kind and place, each checked against what the transport office asks for (papers, fee paid, 18 on the exam day, items ticked by hand); an item can be let go with a reason
+- [x] The same check on the student card for the next exam; date of birth at registration and on the card (Ethiopian calendar)
+- [x] Print pack on A4: the student list for the office queue and a cover sheet per student
+- [x] Setup: change, reorder, turn off or add what the office asks for
+- [ ] Reminder SMS with only the missing items goes out (queued from the exam list; waits for the SMS sender)
+
 ## M-polish: everyday details
 
 - [x] Start, first installment, lesson and exam days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a day before the first allowed day is flagged
@@ -52,26 +60,30 @@
 
 ## M-after: Tier 2 and 3
 
-- [ ] SMS templates: lesson reminder, installment due, exam date, into the notifications queue
+- [x] SMS templates: lesson reminder, installment due, exam date, into the notifications queue: switched on per kind in Setup, one message per student an evening, never twice for the same thing, listed on the student card
 - [x] Collections + outstanding report by Ethiopian month, CSV
 - [x] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [x] Lesson-count report per instructor (lessons taught, hours, students, missed, cancelled)
-- [ ] Instructor accounts (instructors log in and see their own day): login picker per instructor in Settings and "Only my lessons" on the schedule are built; they switch on with the database part
+- [x] Instructor accounts (instructors log in and see their own day): login picker per instructor in Setup, "Only my lessons" on the schedule
+- [x] Vehicle report: lessons, hours and days used per car, and the days it stood still while the school was teaching
+- [x] Reports read every row of the period, also past 1,000 (lessons and payments of a busy school were cut off before)
+- [x] Board: students who finished their lessons and still owe
+- [x] Exam list, exam checks and dates of birth in the full Excel export
 - [x] Pass-rate report per instructor (each exam counts for the instructor who taught most of that student's lessons)
 
 Out of scope: vehicle maintenance tracking (that belongs to a garage system). Demo data is complete; it is not extended further.
 
 ## M3: Notifications
 
-- [ ] SMS lesson reminder
-- [ ] SMS installment due
-- [ ] Exam date reminder
+- [ ] SMS lesson reminder (queued; leaves once the SMS sender has its key)
+- [ ] SMS installment due (queued, same)
+- [ ] Exam date reminder (queued, same)
 - [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
+- [x] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -97,3 +109,33 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (student documents removable by owner or manager only), payments that cannot be edited, course payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-office: papers and money at the desk
+
+- [x] Cash of the day for closing the drawer, by method and by person, with signature lines on paper; staff see only their own
+- [x] Training letter to sign and stamp: lessons attended, hours, exams passed, and that it is not a licence
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+
+## M-desk: fixing mistakes and big schools
+
+- [x] A second lesson or exam from the same open student card is booked (it was taken for a repeat of the first)
+- [x] Correct a student's name or phone (owner and manager), with a phone another student has refused
+- [x] Student list: the first 100 with "Show all", and a phone found whether it was typed with 0 or +251
+- [x] Read-only when the subscription is not paid: payments wait on the phone instead of being lost, and the form says why
+- [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
+- [x] Take back a wrong payment, with the reason
+- [x] Move or cancel an exam date
+- [x] A student who stops the course, and who comes back
+- [x] Extra lessons sold after the course is used up
+
+## M-yard: planning and the car park
+
+- [x] Book a series of lessons in one go (every day but Sunday, every second day, weekly); a day that is taken is left out and named
+- [x] Attended, missed or cancelled marked without a connection; the mark waits on the phone and is sent once
+- [x] The day's lessons on paper with room for the student's signature
+- [x] Free times of an instructor and a car to tap while booking
+- [x] Skills ticked without a connection, also for a lesson whose "attended" still waits on the phone
+- [x] The week of all instructors in one table (lessons per day, today marked, tap for the day), also on paper
+- [x] Lessons of earlier days that nobody marked: counted on the schedule, with a list to put them right
+- [x] A lesson marked attended or missed by mistake can be put right by the owner or a manager
+- [x] Students with lessons left and none booked: a list of its own, whoever has waited longest first, with the last lesson and the phone number

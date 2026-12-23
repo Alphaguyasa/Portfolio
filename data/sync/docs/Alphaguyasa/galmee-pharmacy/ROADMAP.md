@@ -44,7 +44,7 @@
 
 - [x] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] 5-minute demo path works in airplane mode for the main action ([docs/DEMO.md](docs/DEMO.md)): the till opens cold from its kept copy, a sale waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed by a native speaker (a sheet of every text in the three languages, new ones marked, is ready for corrections)
 
 ## M5: Client ready
@@ -119,7 +119,7 @@
 
 - [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
 - [x] Customer page lists the medicines that customer buys regularly, how often, when last and when next
-- [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue (screen built on the refills list: record the yes or the stop, preview, one reminder per medicine a week; switches on with the database part)
+- [x] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue (on the refills list: record the yes or the stop, preview, one reminder per medicine a week)
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
@@ -131,7 +131,7 @@
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
-- [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
+- [x] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, offline selling, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped (claims checklist checked by tests). `/.well-known/security.txt` with a contact and an expiry that never runs out; link on the login, sign-up and receipt-check pages
 
@@ -146,6 +146,27 @@
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); the choice is kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (checked by the contrast test and by axe in the screenshots script in both themes)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
 
+## M-returns: putting a sale right
+
+- [ ] Money out of the drawer: expenses by kind, what the owner took, what went to the bank and change put in, written down by whoever it happens to; the daily closing says what should be in the drawer, and the month's expenses add up per kind (screens built; switches on by itself with its table in the database)
+- [x] Take a sale back from its receipt (owner and managers), all of it or some lines, with a reason: what the customer still owes from it comes off the debt first, the rest is given back by cash, Telebirr or bank; the boxes go back to the batches they came from, or not when they cannot be sold again. The sale and its receipt stay as they were
+- [x] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history
+- [x] What came back is not counted as used: the buy list, the run-out days, the feast history and the refill pattern take it off the day it was sold
+- [ ] Take back a payment on credit written down by mistake (owner and managers), with a reason: the customer owes it again, the credit book shows both lines struck through, and the reports of that day no longer count it (screens built; switches on by itself with its table in the database)
+- [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts; the till and home are kept even before they are opened. Until now only a screen loaded whole (the first one, or after a reload) was kept, so the till could answer "no internet" in the middle of a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in before; until now the next person could open the last one's customers and takings in airplane mode
+- [x] Log out waits until sales recorded without a network are sent, so they never go out under the next person's name
+
+## M-customers: the credit book stays right
+
+- [x] Edit a customer (owner and managers): name, phone, credit limit and a note only the staff see; until now a wrong phone or an old limit could not be changed
+- [x] The credit limit and what is left of it on the customer's page
+- [x] The same phone twice is refused, however it is written, with a link to the customer who has it
+
 ## M-shelf: every medicine has its own page
 
 - [x] Medicine page (tap a name in the stock list): batches on the shelf in the order they are sold with expiry, batch number and received date, the last 30 stock changes with who and when (a sale opens its receipt), and for owners and managers the cost, what each one sold earns, and past price changes
@@ -156,7 +177,13 @@
 - [x] Count the shelf: search or scan a medicine and type what is there for each batch (the book's number stays hidden until the end); differences listed with their money before anything is saved; the count survives closing the page for three days; a batch sold from meanwhile is refused and asked again
 - [x] Not selling: medicines on the shelf with no sale for 60, 90 or 180 days, most money first, with the total sitting in them; new deliveries are not counted
 - [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
+- [x] Find a batch (Stock → Lists, orders and tools, or tap a batch number): for a recall, or a question about a box: what is left of it, the supplier, how much was sold, and who still has it with the phone number to call and the receipts; what was brought back is left out
+- [x] The till's offline list holds every medicine (it stopped at 500), a day's sales are listed completely (stopped at 200), and a long credit book can be opened further back (stopped at the last 100 lines without saying so)
 - [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
 - [x] What the sales earned (Reports → week or month, owners and managers): sales minus what those exact batches cost, sales without a known cost kept apart, stock lost by reason (expired, damaged, lost, count), medicines sold at a loss and the ten that earned the most
-- [ ] Profit on the monthly Excel download, so the owner's accountant gets the same figures
+- [x] Profit on the monthly Excel download, so the owner's accountant gets the same figures: a summary, each day and each medicine, for the week or any Ethiopian month
+- [x] Demo pharmacy reset to its starting state from the staff page (owner of the demo only)
+- [x] The pharmacy's own subscription page (owner and manager): plan, state, price and payments sent; a note on every screen in the last week of the trial and when a payment is due
+- [ ] Payment steps and the "I have paid" form on that page (shown once the number to pay to is set)
+- [x] An unpaid pharmacy becomes read-only after the grace days, on the server and in the offline till: the till says why, sales already waiting on the phone are held (not refused) and go by themselves once it is paid
 - [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it

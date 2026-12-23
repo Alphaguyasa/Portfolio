@@ -36,7 +36,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photos deleted a year after checkout
 - [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
 - [x] Housekeeping sheet for the cleaners (room board → Housekeeping sheet): today's rooms most urgent first (needed for an arrival, guest leaving today, dirty, stay-over to tidy), no guest names, 58 or 80 mm print
-- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night
+- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (Setup has the kitchen chat and the list is queued each morning; it leaves once the Telegram sender is switched on)
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
@@ -44,6 +44,19 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] Every check-in, check-out and rate-season day is picked in the Ethiopian calendar (day, month, year), on the front desk and the public booking page; a day before the allowed first day is flagged; optional season days start empty and can be cleared
 - [x] Guest register night and guest statement from/to days are picked in the Ethiopian calendar too (statement days stay optional)
+
+## M-desk: The front desk every day
+
+- [x] Telebirr deposit to hold a reservation: ask from the stay (amount, code and deadline go to the guest by SMS once the sender is on), confirm with the transaction number (it becomes a payment on the stay), stop waiting; unpaid ones release the room by themselves; all open deposits listed under Requests; the hotel's Telebirr number, usual amount and hours in Setup
+- [x] Transaction number asked for when a guest pays by Telebirr, CBE Birr or bank
+- [x] Correct a guest's name or phone (owner and managers)
+- [x] What was typed stays in every form when something is refused
+- [x] Room board, guest statement and the import's phone check read every row, however many there are
+- [x] Today at the desk: who leaves and what they still owe, who arrives (deposit paid, room not clean yet, expected earlier and never came), who comes tomorrow, each with a call button
+- [x] Longer or shorter stay, and move a guest to another room, without cancelling, with a log of what was changed
+- [x] Cash of the day for a shift hand-over: by payment method and by person, with signature lines on paper; reception sees only its own
+- [x] Registration card to print and sign at check-in, filled from the stay, with lines for what is not known yet
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -114,6 +127,20 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (guest ID photos deleted a year after the stay), payments that cannot be edited, payments and check-ins without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
-- [ ] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days (screen built on the room board's links; switches on with the database part)
+- [x] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-front: fewer mistakes at the desk
+
+- [x] Another room for the same guest in one tap: same name and days, a free room of the same kind; the stay page lists the guest's other rooms and what they owe together
+- [x] Payments of a stay are listed with day, time, method and transaction number
+- [x] Mark a room clean without network: it waits on the phone and leaves the list at once
+- [x] An unpaid hotel is read-only: payments, charges and check-in say why, and what waited offline is kept and sent once it is paid
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [x] Take back a payment recorded by mistake, with a reason: the bill, daily cash and reports are right again
+- [x] Who owes the hotel: the number of guests and the total on the guest list, one tap to see them, the biggest first
+- [x] Lists that are never silently cut: the guest list says when it shows only the first hundred, and a company's page and statement cover all its stays
+- [x] A page for each room, one tap from the board: who is in it, who is coming, who had it before, and who had it on a given day; a guest who changed rooms counts in each room only for the nights slept there
+- [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
+- [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database
