@@ -102,7 +102,7 @@
 
 - [x] Demo tenant "Galmee Wholesale Demo" with data: 60 items (sugar, oil, flour, soap, etc.), 25 shop customers with realistic debts
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a repayment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
   - Checked in a 360 px phone browser on the production build: the shop's repay and sell pages open from the phone's copy with the network off, a repayment and a credit sale are kept on the phone (sync chip shows 2), and with the network back each is sent once with its own reference. Still to do on a real phone against the live demo
 - [x] Reset the demo business to its scripted start before a visit (owner of the demo business only, on the export page; 60 items, 25 shops owing 212,400 birr across all three ageing buckets, one shop over its limit, one promise due today).
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -151,3 +151,34 @@
 - [ ] Take back a repayment written down by mistake (owner and managers), with a reason: the shop owes it again since the same day, the statement shows both lines struck through, and cash, promises, overdue list and grades act as if it never was (screens built; switches on by itself with its table in the database)
 - [x] Print the list of shops that stopped coming, for the seller who visits them
 - [x] Change many prices at once: type them or move all (or the ones searched for) by a percentage, with a warning under cost; a price changed elsewhere meanwhile is left alone
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the ten shops at the top of the list, with their sale and payment screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] Two sales to the same shop typed without a network are two sales: each gets its own reference on the phone. The reference used to be part of the kept screen, so the second one was taken for the first sent twice and was lost
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-counter: a sale to anybody
+
+- [x] Cash sale: goods sold to a buyer who is not in the book leave the stock and count in the day's cash, with a receipt, the change to give back, a list on the daily cash screen and a take-back; it works without a network and is recorded once
+- [x] A sale being typed is remembered on the phone for half a day (a call, another screen, an empty battery); one that was sent without an answer says so and cannot be recorded twice
+- [x] The way of paying stays as chosen when a credit sale is refused; it went back to cash without a word
+- [ ] A cash sale prints a numbered receipt like a credit sale (today it shows the short sale code)
+- [x] Where your money is: goods in the store at what they cost and what the shops owe, side by side, with what the goods sell for, goods past their day, goods without a cost and the items that hold most money (owner and managers)
+- [ ] What you owe: suppliers with what was taken on credit and what was paid, whom to pay first, a delivery taken on credit goes in both books at once, late bills, and a wrong line struck out with a reason; also counted under "Where your money is" (screens built, owner and managers only; switches on by itself with its tables in the database)
+- [x] Sales by shop takes off what was brought back: bought, brought back, kept and left on credit, per shop; a cash sale has a name in the sales list instead of an empty place
+- [x] A price agreed with the buyer: owner and managers can type another price for one line of a credit or cash sale, with a warning when it is below what the goods cost; staff sell at the list price
+
+## M-reach: shops hear from you without a paid service
+
+- [x] Reminders to shops from the seller's own phone: who promised to pay today or tomorrow, who broke the promise, who owes longest, each written in that shop's language with the promised sum and day; the list remembers who was written to and leaves out who asked for no messages
+- [x] A credit sale or a payment as a text message or shared, with the goods, in the shop's language
+- [x] Amounts with a comma are read the way they were meant (1,250 and 12,5) in every form
+- [x] Getting ready for a feast: five weeks before each holiday a list of what sold around it last year, less what is in the store now, with what the missing goods cost, to print for the supplier (owner and managers)
+- [x] A shop's statement on paper to go through together and sign: what was owed before, every sale, return and payment with what was left, for 30 or 90 days or the whole book
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out; in the month workbook as well

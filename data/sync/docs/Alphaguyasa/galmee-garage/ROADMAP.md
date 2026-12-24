@@ -34,7 +34,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
 - [x] Service due list: each car's km service estimated from its odometer readings; cars probably past it are listed with the due ones and get a reminder SMS from the garage's phone
 
-Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
+Not planned for now: vehicle photos, and saved quotes (estimates are on the job card, proformas are printed). The demo data loader is finished.
 
 ## Daily habits
 
@@ -129,7 +129,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [ ] Demo tenant "Galmee Garage Demo" (seed function `gr_load_demo_data` ready and tested; the tenant itself is created with the demo login) with data: 40 vehicles with Ethiopian plate formats, 80 parts, 2 months of job cards
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a payment on a job waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -158,3 +158,33 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, payments that cannot be edited, job payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the job cards of the cars in the yard, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-counter: the customer at the counter and on the phone
+
+- [x] A paper for the customer when the car stays: what was asked for, km, fuel, what was in the car, scratches, both signatures, and a code to follow the repair
+- [x] Messages to send today: cars that are ready, unpaid work per customer, service that is due; each opens in the SMS app of the garage's phone with the number and the words filled in, and the list remembers which were opened
+- [x] A payment on a job: all that is open in one tap, and the change to give back for cash
+- [x] A form that is refused (a part out of stock, a wrong phone) keeps what was typed; a second part or job from a page kept on the phone is never taken for the first one
+- [x] A customer with several unpaid jobs pays them in one go: the oldest first, with the division shown before it is recorded; without a connection it waits on the phone
+
+## M-office: papers for offices and the accountant
+
+- [x] A proforma for an insurance, an office or an NGO: from a job card with its parts and work, or empty with the garage's own prices to pick from; VAT left out, added or already in the price, valid for some days, TIN and conditions remembered; on A4 in any of the three languages, as PDF or as text
+- [x] Reports, the mechanics' pay sheet and comebacks for any earlier Ethiopian month, not only the last days
+- [x] The days of a report for the accountant as an Excel file: cars, labour and parts beside the money that came in by way of paying, and every payment with its job and plate, money taken back as minus
+
+## M-shelf: the parts store in order
+
+- [x] Count the whole shelf on the phone: part after part without showing what the book says, kept for three days; at the end the differences with what is missing in birr, saved together, and a part that went onto a job meanwhile is asked for again
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
+- [x] In the Excel export

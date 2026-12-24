@@ -94,7 +94,7 @@
 
 - [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a fee payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
   - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
 - [x] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance).
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -140,3 +140,40 @@
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
 - [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
 - [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)
+
+
+## M-family: a parent pays at the desk
+
+- [x] One payment for several bills: all the children of a parent, or several months of one child. The money pays the oldest bills first (any bill can be left out, the last one can be paid in part), every bill keeps its own receipt number, one slip shows them all, the change to give back is worked out, and it also waits on the phone without a network
+- [x] The month's attendance as an Excel file: one class, or every class on its own sheet
+- [x] The sections of one grade side by side: each subject's average per section, the widest gap first (owner and managers)
+- [x] A note to all parents (meeting, school closed, exams, fees, shorter day, or own words): ready sentences in Amharic, Afaan Oromo and English with the Ethiopian date and time, printed one to eight on a page or shared from the phone
+- [ ] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page (screens built; switches on by itself with its tables in the database)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the attendance and fee screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] Attendance opened from the phone's copy is about today: a copy from yesterday used to save yesterday's attendance, now it moves to the real day and says so
+- [x] Every class of the attendance screen opens without a network, not only the first one, and one class is never shown in place of another
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-reach: parents hear from the school the same day
+
+- [x] A parent whose child is marked absent today gets a message from the school's own phone in one tap, one per parent with all the children in it; the list remembers who was written to
+- [x] The same for fees: everything a parent still has to pay this year in one message, those past the day to pay first
+- [x] The note to parents goes to every parent of a class, one tap each
+- [x] Amounts and marks typed with a comma are read the way they were meant; a refused form keeps what was typed
+- [x] A fee receipt as text to the parent, by SMS or any app that shares text; one text for a family payment
+- [x] The results of a term to the parents of a class: average and rank of each child, one message per parent, from the report cards
+
+## M-year: the papers of a school year
+
+- [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)
+- [x] Year report card: every term side by side with the year's average and rank and the days absent and late, one page per student, with room for conduct, the decision and three signatures
+- [x] Marks still to enter: for every class of the school the subjects not finished this term, with the teacher's name, least finished first (owner and managers)
+
+## M-drawer: the cash of the day
+
+- [x] Fees taken in on one day by way of paying and by person, less receipts cancelled that day, with the cash that should be in the drawer; staff see what they took in themselves; on paper with two signatures
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen, taken off that figure and struck out with a reason when wrong; expenses of the month by kind for owner and manager; in the Excel export

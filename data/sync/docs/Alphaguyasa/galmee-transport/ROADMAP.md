@@ -20,15 +20,15 @@
 ## Planning ahead
 
 - [x] Holidays ahead (owner and manager): for the three days before and after each holiday, last year's trips and passengers per route around the same feast (Ethiopian, Orthodox and Muslim dates), the trips on the board now and how many are still missing, with a link that opens the schedule form on that day and route; reminder on the home screen three weeks before
-- [ ] Charters: a whole bus hired for a wedding, a school trip or an NGO, from quote to confirmed to done, with deposit and balance, a paper to sign, a message for the customer, and a warning when a trip is planned with a bus that is away
+- [x] Charters: a whole bus hired for a wedding, a school trip or an NGO, from quote to confirmed to done, with deposit and balance, a paper to sign, a message for the customer, and a warning when a trip is planned with a bus that is away
 - [x] One departure scheduled on several days at once (up to two weeks, same bus, driver, time and fare); days the bus already leaves at that time are counted, not refused
 - [x] A bus or driver planned on a second trip before the first can be over is shown above the day's departures (owner and manager); how long a trip takes comes from the departed and arrived times of the last 30 days
 
 ## M-polish: everyday details
 
 - [x] The day of a new departure is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past day is flagged
-- [ ] Another bus, driver or time for a departure with tickets sold: tickets, seats and codes stay good, passengers get the new time by SMS, every change is kept with its reason
-- [ ] Move a passenger to another seat or a later bus of the same route and fare, with the same ticket and code
+- [x] Another bus, driver or time for a departure with tickets sold: tickets, seats and codes stay good, passengers get the new time by SMS, every change is kept with its reason
+- [x] Move a passenger to another seat or a later bus of the same route and fare, with the same ticket and code
 - [x] Owner and manager change a fare, a bus (plate, name, seats) or a driver (name, phone) in Setup, and stop using or use again a route, bus or driver; departures already planned keep their fare and seats
 - [x] Long route, bus and people names wrap; the departures board and the reports no longer scroll sideways on a phone
 
@@ -111,7 +111,7 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 - [x] Demo tenant "Galmee Transport Demo" with data: Routes from Shashamane to Hawassa, Addis Ababa, Arsi Negele, Dodola; 8 buses; a week of tickets (`supabase/demo/transport_demo_data.sql`: 4 routes, 8 vehicles and drivers, 12 departures a day from six days ago to tomorrow, about 1,350 tickets, parcels at every stage, past evenings handed in with two shortages)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a ticket sale waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -134,3 +134,43 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do today's departures, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-station: passengers and receivers on the phone
+
+- [x] Tell every passenger of a departure that the bus is late, boarding or not going: one message per phone with the new time, opened in the SMS app of the office phone; the list remembers who was told
+- [x] The receivers of parcels that arrived, and a second message for parcels still here after three days
+- [x] The change to give back when a ticket is paid in cash
+- [x] A form that is refused keeps what was typed; a second parcel, standby place or payment from a page kept on the phone is never taken for the first one, and a fuel fill entered on a kept page gets today's date
+- [x] Amounts can be typed the way they are written on paper: 1,250.50
+
+## M-costs: what a trip costs in cash
+
+- [x] Driver's allowance, tolls, loading and repairs paid from the fares: written on the trip (also without a network) or on the cash screen, taken off what the bus or the seller must hand over, on the settlement slip, in the week and month report and in the Excel export
+
+## M-window: the ticket window and the evening
+
+- [x] Find a ticket for someone who lost it or forgot the bus: by phone in any form (or its last four digits), name, or the code typed or scanned; trips ahead first, a voided ticket with its date and reason, print or send again
+- [x] The board puts buses that can still be sold first, then those on the road, then what is over; one route at a time, kept from day to day
+- [x] A full bus, or one that has left, names the next buses of its route with seats
+- [x] My sales, for everyone who sells: the cash that should be in the drawer, counted the way the office counts it, what was paid by phone or bank, and every sale of the day; says so when entries on the phone are not sent yet
+- [x] Telebirr, CBE Birr and bank payments of a day (owner and manager), in time order with seller and phone, to tick off against the company's own account; the evening cash count never sees this money
+- [x] Sales per seller over 7 or 30 days: tickets, parcels, cash against Telebirr and bank; a share far above the other sellers' is marked
+- [x] The report itself comes first on the report screen; the other reports are one list below it
+- [x] A phone that is known offers the name given with it last time, for a passenger, a standby place, a sender or a receiver: one tap instead of typing it again
+- [x] Charter payments by Telebirr or bank are in the same list; charters, their payments and every change of a departure or ticket are in the Excel export
+- [x] Charters in the week and month reports: what they brought in, together and per bus, next to fuel and trip costs, and what is left; trip costs and charters per bus in the CSV
+
+## M-papers: papers of buses and drivers
+
+- [ ] Insurance, yearly inspection, route permits and driving licences with the day they run out, the soonest first; reminder on the home screen from 30 days before; renew in place; buses and drivers with nothing written down are named (built; appears when the database update is live)
+
+## M-drawer: money that leaves the office drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind (owner and manager)
+- [x] The office drawer on the cash screen in one figure: cash handed in and paid for charters, with what was put in or left, and how it was worked out; also in the Excel export

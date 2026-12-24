@@ -85,12 +85,12 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 - [x] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a course payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal), and the receipt as an SMS or in Telegram from the phone
 - [x] Data import from Excel/CSV (student list: name, phone, course, start, national ID, paid so far, installments left)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
@@ -139,3 +139,35 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Lessons of earlier days that nobody marked: counted on the schedule, with a list to put them right
 - [x] A lesson marked attended or missed by mistake can be put right by the owner or a manager
 - [x] Students with lessons left and none booked: a list of its own, whoever has waited longest first, with the last lesson and the phone number
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the cards of the students on the schedule, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-phone: telling students without a message service
+
+- [x] Messages to send today: tomorrow's lessons with the time, payments that are late or nearly due, exams of the coming week, students with lessons left and none booked; each opens in the SMS app of the office phone with the number and the words filled in, and the list remembers which were opened
+- [x] Each instructor's plan for the next day as one message: times, students and cars; a changed plan shows as not sent
+- [x] The receipt of a payment as an SMS or through any app that shares text
+- [x] Taking a payment: what is due now or the whole rest in one tap, and the change to give back for cash
+- [x] An agreement to sign at registration: the course, the fee, the dates of the parts, the rules of the school with room to add some, and both signatures
+- [x] The booked lessons as a list for the student's phone
+- [x] When the connection breaks while a form is being saved, the screen no longer claims that nothing was saved
+
+## M-theory: practise for the theory exam
+
+- [x] Theory questions of our own in Amharic, Afaan Oromo and English: road signs drawn here, who goes first, safety, the car; each with the answer and the reason, listed for the teacher and to print
+- [x] Practice rounds of ten: answers mixed, the reason after each, weak topics and missed questions come back more often, results kept on the phone
+- [ ] Open to students at `/practice` without an account, with a link to send (ready; it is switched on after a teacher has read the questions)
+
+## M-pay: the people who teach
+
+- [x] Pay of the instructors for any month: lessons and hours taught, a rate per lesson or per hour remembered on the phone, a bonus or an advance to take off, and a sheet to sign
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
+- [x] In the Excel export

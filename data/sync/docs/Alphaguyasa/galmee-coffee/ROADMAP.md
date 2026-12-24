@@ -93,7 +93,7 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 
 - [x] Demo tenant "Galmee Coffee Demo" with data: 50 fictional farmers in five kebeles, 4 grades, last season complete and this one until the day it was loaded, with lots, sales, advances and payments (`supabase/demo/coffee_demo_data.sql`)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the weighing screen opens cold from its kept copy, a purchase waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -118,3 +118,33 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, weighings and advances that cannot be edited or deleted, weighing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the weighing and payment screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-payday: paying and telling farmers without extra tools
+
+- [x] Pay day: everyone who is still owed, by kebele, with the notes to bring so that nobody needs change, a sheet to sign or thumbprint, and all payments recorded in one go; without a connection the payments wait on the phone, nobody is paid twice, and a payment the book refuses says so on its row
+- [x] The receipt of a weighing and the slip of a payment as a text: an SMS from the clerk's own phone, or any app that shares; no paid message service needed
+- [x] The receipt of a cancelled weighing can no longer be printed as if it were good
+- [x] Today's prices per grade on one page, to print for the wall at the scale or to send to the farmers
+- [x] A percentage taken off for damp or dirty coffee: the kilos to pay follow, and the receipt says what was taken off and from what weight. Weights and prices typed with a comma are understood
+- [x] What a lot must bring: the lowest price for a kilo without a loss, with transport and the weight that is lost on the way (from the business's own sold lots), and what is left at the price a buyer offers
+- [x] A farmer's account as a text, in season and off season: the coffee of the season, loans and payments, and a friendly line about what is still open or still to be paid
+- [x] A warning when the same farmer, grade and weight is written down a second time on one day, also when the first one still waits on the phone
+
+## M-buyer: what the exporter and the driver ask for
+
+- [x] A page for each lot: the kebeles and farmers the coffee comes from, with kilos and shares, on paper or as an Excel file without prices or phone numbers
+- [x] A delivery note for the driver of a lot: buyer, driver, plate, bags and weight, with room for the weight at arrival and three signatures
+- [x] Messages to farmers from the clerk's own phone, by kebele: money that is waiting, today's prices, advances still open; one tap each, and the list remembers who was written to
+- [x] Reports go back: any earlier day, week or Ethiopian month, not only the current one
+- [x] The days of a report for the accountant as an Excel file: coffee bought beside advances and payments per day, every weighing, and every advance and payment with who gave it
+
+## M-drawer: expenses, and what a season really leaves
+
+- [x] Expenses (transport, wages, sacks, rent and others), what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason (owner and managers); in the Excel export
+- [x] The season report takes the expenses off what the sold lots left, by kind of expense

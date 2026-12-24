@@ -142,5 +142,39 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Who owes the hotel: the number of guests and the total on the guest list, one tap to see them, the biggest first
 - [x] Lists that are never silently cut: the guest list says when it shows only the first hundred, and a company's page and statement cover all its stays
 - [x] A page for each room, one tap from the board: who is in it, who is coming, who had it before, and who had it on a given day; a guest who changed rooms counts in each room only for the nights slept there
+- [ ] For the guests: Wi-Fi, breakfast and when to leave the room, kept once in the settings; as a welcome text for each guest and as a printed card for the rooms with a code the phone camera reads. The screens are ready and appear once the change is in the database
 - [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
 - [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database
+
+- [x] Which rooms are free, from one day to another: a page from the board with the free rooms of each kind, what they cost in all, how many nights are possible when none is free for the whole stay, a booking in one tap, and the offer as a text to send to the guest
+- [x] Several rooms for one guest in one booking (a wedding, a bus, a workshop): tick the free rooms, one name, the price together; a room somebody else took in the meantime is named and the others stay booked; sending twice never books twice
+- [x] One payment for all rooms of a guest: a part goes to each room's bill, never more than is owed
+- [x] The booking as a text for the guest (days, room, price, how to pay the deposit, address), opened as an SMS or in the share menu; it works without any paid message service
+- [x] One bill for all rooms of a guest, to print or to share: each room with its nights, extras and payments, and what is owed together
+- [x] A guest who was here before is recognised while the name or phone is typed: when they last came and what they still owe, and one tap puts the stay on their own page instead of a second one
+- [x] One more night in one tap for a guest in the house, with the price; when the room is promised to someone else the page says from when, and shows other free rooms
+- [x] Each website request says at once whether a room is free on those days, another kind when the one asked for is not, and the price; the answer to the guest is written and opens as an SMS or in the share menu
+- [x] What the rooms earned, for the days of any report: per kind of room how full it was and the average price of a night, and which way of booking (walked in, phone, website) brings the money
+- [x] Payments: all that is owed in one tap, and the change to give back for cash
+- [x] The extras a hotel charges again and again (water, laundry) fill the charge form in one tap, at the newest price
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the stays on the room board, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-reach: a word to the guest from the hotel's own phone
+
+- [x] Who comes tomorrow, who was expected and did not come, and who left with a balance: the messages are written in the guest's language and open in the SMS app one tap at a time, one per guest with all the rooms in it; the list remembers who was written to
+
+## M-office: papers for the accountant
+
+- [x] The days of any report as an Excel file for the accountant: rooms sold and money taken in by day and way of paying, every payment with its transaction number (payments taken back as minus), and what each kind of room earned
+- [x] A proforma for an office or an NGO: started from the free rooms with their prices, or empty; own lines such as a hall or lunch, VAT left out, added or already in the price, how long it is valid, the TIN and conditions remembered; on A4 in any of the three languages, as PDF or as text
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
+- [x] In the Excel export
