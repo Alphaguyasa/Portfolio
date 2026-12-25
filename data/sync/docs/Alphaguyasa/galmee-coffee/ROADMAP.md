@@ -19,7 +19,7 @@
 
 - [x] Collection-point field on purchases + per-point report: places in Setup, chosen once per phone, kept with weighings made offline, compared under Reports and in the full export
 - [x] Season settlement sheet per farmer (print)
-- [ ] Owner evening Telegram summary
+- [x] Owner evening Telegram summary: weighings, kilos, cash paid out, what is owed
 - [x] Staff invite: owner or manager invites a clerk or manager by link, code or QR (Setup → People who work here); the person signs up or logs in and joins with the code
 - [x] Per-clerk purchase report on Reports (weighings, kilos and money per clerk for today, this week or this Ethiopian month)
 - [x] Lot dispatch: buyer, price realized, margin per lot (the sale is recorded or corrected on the Warehouse screen by the owner or a manager; weight difference and total margin shown; in the full export)
@@ -87,19 +87,20 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 ## M3: Notifications
 
 - [ ] SMS receipt to the farmer after each purchase
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee Coffee Demo" with data: 50 fictional farmers in five kebeles, 4 grades, last season complete and this one until the day it was loaded, with lots, sales, advances and payments (`supabase/demo/coffee_demo_data.sql`)
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the weighing screen opens cold from its kept copy, a purchase waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
 
 - [x] Receipt printing (58/80 mm thermal): each weighing, from the "recorded" note on Buy
-- [ ] Telegram receipt
+- [x] Telegram receipt: the receipt as a text through any app that shares, from the clerk's own phone
 - [x] Data import from Excel/CSV (farmer list: name, kebele, phone; Amharic, Afaan Oromo or English headers; people already in the book skipped)
 - [x] Export all tenant data to Excel (see M-after)
 - [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions
@@ -148,3 +149,15 @@ Out of scope: moisture-meter integrations and quality scoring beyond the free-te
 
 - [x] Expenses (transport, wages, sacks, rent and others), what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason (owner and managers); in the Excel export
 - [x] The season report takes the expenses off what the sold lots left, by kind of expense
+
+## M-words: in the farmer's own language
+
+- [x] Receipts, slips, letters, settlements, cards, the price sheet and texts in the farmer's language, whatever the clerk's screen is in; the phone remembers the choice
+- [x] Settlement sheets for a whole kebele in one print job, one farmer to a page, for the last day of the season
+- [x] Cash for the next buying day: what a usual and the biggest of the last days took, what farmers are still owed and what the clerks still hold
+- [x] A proforma for an exporter or a roaster from a lot in the warehouse: kilos and the last price of that grade filled in, VAT, conditions and TIN, on A4 or as a text
+- [x] A lot weighed again in the warehouse: how much is gone since the book, with day and name, louder when it is more than drying.
+- [x] The fields of a farmer: found by the phone in the field, also without a network, or typed, and for each lot how much of the coffee has a known field, with a GeoJSON file for buyers who sell to Europe.
+- [x] Who stays away this season: farmers who brought coffee last season and little or nothing until the same day of this one, the biggest gap first, to call or to write to
+- [x] The season's bonus paid out like coffee: put on every account in one go when the season is over, then due on pay day, in balances and on receipts; a wrong one is taken back with a reason.
+- [x] What waits on the phone goes out even when the network comes back in the middle of a failing try, and is tried again every half minute while the phone believes it is online

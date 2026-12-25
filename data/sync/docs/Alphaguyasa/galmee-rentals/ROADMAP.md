@@ -70,12 +70,13 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M3: Notifications
 
 - [ ] SMS/Telegram rent reminder 3 days before due and on the due date
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Rentals Demo" with data (one-tap loader is in the app; the demo account itself must be created first): 4 properties, 30 units, 25 leases, 3 months of rent history
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo tenant "Galmee Rentals Demo" with data (one-tap loader in the app): 4 properties, 30 units, 25 leases, 3 months of rent history
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a rent payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
@@ -116,7 +117,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] A new rent from a chosen month, with the history of rents
 - [x] Water, electricity and other bills on a renter, beside the rent
 - [x] Take back a wrong payment, with the reason
-- [ ] What each property costs (repairs, taxes, wages): written down per property or door, what is left of the month's income, and taken off on the owner statement. The screens are ready and appear once the change is in the database
+- [x] What each property costs (repairs, taxes, wages): written down per property or door, what is left of the month's income, taken off on the owner statement, and in the Excel file with everything
 - [x] Empty doors with how long each has been empty and the rent not earned, the longest first
 - [x] One bill for a whole building (one water or electricity meter, a guard): split equally or by the people behind each door, with the owner's own part, to the cent; sent twice it bills nobody twice
 - [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF
@@ -145,3 +146,22 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-many: a whole building at once, and putting right what was typed wrong
+
+- [x] Several doors in one go ("Room 1-12, Shop 3"), with what will be added shown before it is saved
+- [x] A new rent for all renters of a building from one month on: so much percent or birr more, rounded, each still to be changed by hand; the renters get a message with the old and the new rent
+- [x] Water and electricity from the meter of each door: the last reading is there, the new one is typed, and each renter is billed for what was used; the readings stand on the bill and the statement
+- [x] The collection round on paper: late rent and rent due in the next days, door by door, with room for what was received and a signature
+- [x] A broker's listing or client can be corrected, and opened again when a deal falls through
+- [x] Receipt, contract, letter, sheet for the rooms, deposit slip, statement and messages in the renter's language, whatever the screen is in; the phone remembers the choice
+
+## M-repairs: what is broken
+
+- [x] What is broken is written down for a door or a building with a number, given to somebody, repaired (what it cost goes into the costs) or closed with a reason; the renter gets a message that it is done; each door shows its repairs and what they cost.
+- [ ] A renter reports a problem by Telegram, with photos
+
+## M-contracts: what was agreed, and until when
+
+- [x] A proforma for an office: the rent of an empty door, or some months ahead for a renter
+- [x] Until when a contract is: on the renter, on the contract paper, and two months before the end on the first page with a message to the renter.

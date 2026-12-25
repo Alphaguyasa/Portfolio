@@ -14,8 +14,8 @@
 
 ## M1: Core screens
 
-- [ ] Customers: list, search by name/phone, detail with balance
-- [ ] Payments and credit: record payment, credit statement
+- [x] Students as the customers: list by class, search by name, number or phone, detail with guardian phone and what is open
+- [x] Payments: recorded per student or for a family, with the open bills beside them
 - [x] Reports: today / this week / this Ethiopian month / this term / this school year; export CSV
 - [x] Offline queue for fee payments only, with sync status indicator
 
@@ -87,13 +87,14 @@
 
 ## M3: Notifications
 
-- [ ] SMS/Telegram to parents: fee due, payment received, report card ready, absence
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [ ] SMS/Telegram to parents: fee due, payment received, report card ready, absence. A parent connects with a code at the window; Telegram first, SMS for everybody else. Ready, it is switched on with the bot
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a fee payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
   - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
 - [x] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance).
@@ -101,7 +102,7 @@
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [ ] Receipt printing (58/80 mm thermal, done) and Telegram receipt (the payment message with the receipt number, switched on with the bot)
 - [x] Data import from Excel/CSV: students (with a check of every row) and balances from before (see M2)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, only when SENTRY_DSN is set
@@ -139,7 +140,7 @@
 - [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
 - [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
-- [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)
+- [x] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date
 
 
 ## M-family: a parent pays at the desk
@@ -148,7 +149,11 @@
 - [x] The month's attendance as an Excel file: one class, or every class on its own sheet
 - [x] The sections of one grade side by side: each subject's average per section, the widest gap first (owner and managers)
 - [x] A note to all parents (meeting, school closed, exams, fees, shorter day, or own words): ready sentences in Amharic, Afaan Oromo and English with the Ethiopian date and time, printed one to eight on a page or shared from the phone
-- [ ] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page (screens built; switches on by itself with its tables in the database)
+- [x] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page
+- [x] A teacher's lessons of today on the home screen: what is on now and what comes next by the phone's clock, with the attendance and the marks of that class one tap away, also without a network
+- [x] A teacher is away: the lessons without a teacher that day, a proposal of who takes each (the same subject first, then the fewest lessons, nobody in two classes), to change by hand, send to the teachers or print (owner and managers)
+- [x] The full export also has discounts, corrected and cancelled fees, the timetable and the money out of the drawer
+- [x] Public holidays are known: named on the home screen, no reminder about attendance, grey on the month sheet and listed under it, in the Excel file too
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
@@ -172,6 +177,8 @@
 - [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)
 - [x] Year report card: every term side by side with the year's average and rank and the days absent and late, one page per student, with room for conduct, the decision and three signatures
 - [x] Marks still to enter: for every class of the school the subjects not finished this term, with the teacher's name, least finished first (owner and managers)
+- [x] Certificates of honour for the first places of a class in a term, in the three languages, one on a sheet; it says when marks are still missing and the places can change (owner and managers)
+- [x] Exam seats: the classes that write are mixed over the rooms so that neighbours have different papers, every room gets its share, and each room has its page for the door with names, seats and room to sign (owner and managers)
 
 ## M-drawer: the cash of the day
 

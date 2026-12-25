@@ -12,7 +12,7 @@
 - [x] Tickets made from a standby place carry a check code too
 - [x] A ticket let on without a network that the office list refuses later (used at another door, or voided) is shown on the phone that let it on, on the home screen and at the door, until someone has seen it
 - [x] A bus that slowly drinks more: litres per 100 km of the last 30 days against the 90 days before; over 10% is shown on the fuel list and on the bus, with the litres and birr it came to
-- [ ] Fuel flag in the owner's evening summary
+- [x] Fuel flag in the owner's evening summary, with the plates
 - [x] Label for the parcel itself (58 mm): destination, waybill number large enough to read on a shelf, QR; the receiver's phone only by its last digits
 - [x] Waybill QR: scan the paper or the label at the counter to open that parcel; search also finds sender and receiver by name in any script, and a phone however it is written
 - [x] A page for each parcel: photo taken when it is handed in (kept on the phone until the network is back), every step with time and person, and at the end the photo to compare with and the name of whoever took it
@@ -75,10 +75,10 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 ## M1: Core screens
 
-- [ ] Customers: list, search by name/phone, detail with balance
+- [x] ~~Customers with a balance~~ (tickets are paid at the window; regular passengers are the next line)
 - [x] Regular passengers (owner and manager): people who travelled twice or more in the last 30 or 90 days, by the phone on their tickets, with trips, spend, routes and last trip; search by phone
 - [x] ~~Items and stock~~ (not used by this product)
-- [ ] Payments and credit: record payment, credit statement
+- [x] ~~Payments and credit~~ (no credit in this product; payments of a hired bus stand on the hire)
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
 
@@ -105,12 +105,13 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 - [ ] SMS ticket to passenger
 - [ ] SMS to parcel receiver on arrival
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee Transport Demo" with data: Routes from Shashamane to Hawassa, Addis Ababa, Arsi Negele, Dodola; 8 buses; a week of tickets (`supabase/demo/transport_demo_data.sql`: 4 routes, 8 vehicles and drivers, 12 departures a day from six days ago to tomorrow, about 1,350 tickets, parcels at every stage, past evenings handed in with two shortages)
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a ticket sale waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
@@ -168,7 +169,28 @@ Out of scope: online seat booking for passengers (sales stay at the window), GPS
 
 ## M-papers: papers of buses and drivers
 
-- [ ] Insurance, yearly inspection, route permits and driving licences with the day they run out, the soonest first; reminder on the home screen from 30 days before; renew in place; buses and drivers with nothing written down are named (built; appears when the database update is live)
+- [x] Insurance, yearly inspection, route permits and driving licences with the day they run out, the soonest first; reminder on the home screen from 30 days before; renew in place; buses and drivers with nothing written down are named
+
+- [x] The papers are in the full Excel export
+
+## M-reader: papers and texts the way the passenger reads them
+
+- [x] Ticket, standby slip, waybill, hire paper and every message in the passenger's language, chosen beside the paper and kept on the phone, while the seller's screen stays in the seller's own
+- [x] The departure time on tickets, slips, hire papers and messages the way it is said ("ጠዋት 1:30 (07:30)", "ganama 1:30 (07:30)"), so nobody comes six hours early or late
+- [x] Tickets, waybills, slips and hire papers fill the 58 or 80 mm roll: the margins of the browser took a third of the width
+- [x] A proforma for schools, offices and NGOs that hire a bus: from a hire or empty, with seats of the own routes to pick, VAT, TIN and conditions, on A4 in the customer's language, or as a text
+
+## M-route: which route is worth it
+
+- [x] Week and month report: trip costs per route and what one trip leaves on average, so a full bus on a dear route can be compared with a half full one on a cheap route; both in the CSV
+
+## M-correct: written wrong, put right
+
+- [x] A wrong name or phone on a ticket, and names, phones, description or weight of a parcel, can be corrected without a new ticket or waybill; what stood there before stays readable with who and when; after the bus has left only owner and manager.
+
+## M-pay: the company's own subscription
+
+- [x] Subscription page (state, price, how to pay, payments sent), a notice in the last days and the days after, and a read-only app when it is not paid: money forms are closed and say why, and what was sold without a network waits on the phone until it is paid instead of being refused
 
 ## M-drawer: money that leaves the office drawer without a sale
 

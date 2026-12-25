@@ -10,7 +10,7 @@
 ## M-after: Tier 2 and 3
 
 - [x] Incoming payments review list: Telebirr, CBE Birr and bank payments seen by the shop phone, each shown with the open credit sale it fits (exact / several / none)
-- [ ] Confirm a matched incoming payment in one tap (and undo)
+- [ ] Confirm a matched incoming payment in one tap (and undo). The buttons are ready and appear once the change is in the database
 - [x] Weekly balance SMS: SQL generator that writes notifications rows (one scheduled query), off until the owner switches it on (SMS page, with next Monday's preview); per-shop language and "no SMS" on the shop page
 - [x] Simple stock: item qty in/out screens on core tables (RPC path)
 - [x] Daily cash report screen
@@ -19,7 +19,7 @@
 - [x] Retail/wholesale dual price on item + per-customer flag: wholesale price on each item, wholesale buyers marked on the customer page, credit sales to them use the wholesale price (owner and manager)
 - [x] Turning on the Monday SMS asks the owner to type the number of shops it will reach (shown with the message preview); the server checks the number again, so a stale screen cannot switch it on
 - [x] Suggested credit ceiling on the shop page and the credit sale screen: what the shop repays in a month from this business's own book (median repayment x 30 / median days to repay, last 6 months, at least 90 days of history and 3 repayments), with the reason underneath, and a note on the credit sale when it would take the shop above it; it informs, the credit limit stays the stop
-- [ ] Staff can sell at the wholesale price too, to the shops the owner marked and only at the price the owner set (built; switches on by itself with its rule in the database)
+- [x] Staff can sell at the wholesale price too, to the shops the owner marked and only at the price the owner set
 - [x] Evening owner Telegram summary (owner connects Telegram from the app; summary at 20:30)
 - [x] Message times on the Telegram page: quiet hours (start 19:00-23:00, end 06:00-08:00) and the holidays the business keeps (Orthodox, Muslim, both or none); owners and managers change them, everyone else sees them
 - [x] Staff invite + per-staff collections view
@@ -96,7 +96,8 @@
 
 - [ ] Weekly SMS to each customer with balance due
 - [x] Evening Telegram to owner: total owed, today's collections
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
@@ -148,7 +149,7 @@
 - [x] Take a sale back, all of it or some lines: off the shop's debt first, the rest paid back, stock back in the store.
 - [x] What came back is not counted as bought: the reorder list, a shop's usual items and buying rhythm, the quiet shops and "same as last time"
 - [x] Every item can be sold, however many there are (the sale offered only the first 300), with a search on the sale; the item, shop and overdue lists read everything and say when only the first rows are shown
-- [ ] Take back a repayment written down by mistake (owner and managers), with a reason: the shop owes it again since the same day, the statement shows both lines struck through, and cash, promises, overdue list and grades act as if it never was (screens built; switches on by itself with its table in the database)
+- [x] Take back a repayment written down by mistake (owner and managers), with a reason: the shop owes it again since the same day, the statement shows both lines struck through, and cash, promises, overdue list and grades act as if it never was
 - [x] Print the list of shops that stopped coming, for the seller who visits them
 - [x] Change many prices at once: type them or move all (or the ones searched for) by a percentage, with a warning under cost; a price changed elsewhere meanwhile is left alone
 
@@ -164,9 +165,9 @@
 - [x] Cash sale: goods sold to a buyer who is not in the book leave the stock and count in the day's cash, with a receipt, the change to give back, a list on the daily cash screen and a take-back; it works without a network and is recorded once
 - [x] A sale being typed is remembered on the phone for half a day (a call, another screen, an empty battery); one that was sent without an answer says so and cannot be recorded twice
 - [x] The way of paying stays as chosen when a credit sale is refused; it went back to cash without a word
-- [ ] A cash sale prints a numbered receipt like a credit sale (today it shows the short sale code)
+- [x] A cash sale prints a numbered receipt like a credit sale
 - [x] Where your money is: goods in the store at what they cost and what the shops owe, side by side, with what the goods sell for, goods past their day, goods without a cost and the items that hold most money (owner and managers)
-- [ ] What you owe: suppliers with what was taken on credit and what was paid, whom to pay first, a delivery taken on credit goes in both books at once, late bills, and a wrong line struck out with a reason; also counted under "Where your money is" (screens built, owner and managers only; switches on by itself with its tables in the database)
+- [x] What you owe: suppliers with what was taken on credit and what was paid, whom to pay first, a delivery taken on credit goes in both books at once, late bills, and a wrong line struck out with a reason; also counted under "Where your money is" (owner and managers only)
 - [x] Sales by shop takes off what was brought back: bought, brought back, kept and left on credit, per shop; a cash sale has a name in the sales list instead of an empty place
 - [x] A price agreed with the buyer: owner and managers can type another price for one line of a credit or cash sale, with a warning when it is below what the goods cost; staff sell at the list price
 
@@ -182,3 +183,14 @@
 
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out; in the month workbook as well
+- [x] Cash paid to suppliers that day is named beside the drawer, so a count that is short by it is understood
+
+## M-packs: bought by the carton, also sold by the piece
+
+- [x] The owner says once how many pieces are in a carton; when the pieces run short during a sale, a carton is opened from there and the sale goes on. The pieces carry the carton's cost to the cent and its expiry day, an opening is neither a sale nor a loss, and a wrong one is taken back
+
+## M-files: the whole business in the downloads
+
+- [x] The supplier book and the money out of the drawer as files, wrong lines with their reason, and the number printed on the receipt in the files of sales and returns
+- [x] Proforma (from a shop's page or the price list): the price offer an office, school or shop asks for before it buys, with the store's own prices or the shop's wholesale prices, VAT and how long it is valid, on A4 or as a text
+- [x] Printed lists, statements and reports have margins and only the paper on them; only a receipt goes to the edge of its roll

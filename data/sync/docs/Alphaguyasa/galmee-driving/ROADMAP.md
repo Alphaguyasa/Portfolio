@@ -79,12 +79,13 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [ ] SMS lesson reminder (queued; leaves once the SMS sender has its key)
 - [ ] SMS installment due (queued, same)
 - [ ] Exam date reminder (queued, same)
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a course payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
@@ -171,3 +172,15 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-desk2: put right what was typed wrong, and moving lessons
+
+- [x] A course, an instructor or a car typed wrong can be corrected (name, class, lessons, minutes, fee, phone, plate); students who are enrolled keep what they signed for
+- [x] Receipt, agreement, training letter and the list of lessons in the student's language, whatever the screen is in; the phone remembers the choice
+- [x] A lesson moved in one step to another time, instructor or car, also when the course is fully booked.
+- [x] An instructor who is not coming: the lessons of the day handed out to who is free, with a proposal filled in.
+- [x] Failed and no new date, or all lessons done and never sent to the exam: both lists stand under the exams, and in the messages with the words filled in
+- [x] Proforma for a company or an office that sends people, from the school's own courses
+- [x] What a student still owes agreed again: other days, other parts or a lower price with the reason, so nobody is called late who was given more time.
+- [x] The Excel file with everything also holds the extra lessons sold, when and why a student stopped, and (once they exist) moved lessons and new payment plans
+- [x] At the end of the day everybody who came is marked in one tap, also without a network; who did not come is unticked first

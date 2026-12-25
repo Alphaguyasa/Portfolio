@@ -36,7 +36,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photos deleted a year after checkout
 - [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
 - [x] Housekeeping sheet for the cleaners (room board → Housekeeping sheet): today's rooms most urgent first (needed for an arrival, guest leaving today, dirty, stay-over to tidy), no guest names, 58 or 80 mm print
-- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (Setup has the kitchen chat and the list is queued each morning; it leaves once the Telegram sender is switched on)
+- [x] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (the kitchen chat is set in Setup)
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
@@ -97,14 +97,15 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 ## M3: Notifications
 
-- [ ] Telegram to reception for each website booking request
+- [x] Telegram to reception for each website booking request
 - [ ] SMS confirmation to guest (one template, sent on confirm; no scheduling)
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee Hotel Demo" with data: A 20-room guesthouse, 3 room types, 2 weeks of stays
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] 5-minute demo path works on a phone in airplane mode for the main action ([docs/DEMO.md](docs/DEMO.md)): the stay opens from the saved copy, a payment waits on the phone, stays visible with the balance it will leave after a reload, and is sent once when the internet is back
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
@@ -142,9 +143,9 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Who owes the hotel: the number of guests and the total on the guest list, one tap to see them, the biggest first
 - [x] Lists that are never silently cut: the guest list says when it shows only the first hundred, and a company's page and statement cover all its stays
 - [x] A page for each room, one tap from the board: who is in it, who is coming, who had it before, and who had it on a given day; a guest who changed rooms counts in each room only for the nights slept there
-- [ ] For the guests: Wi-Fi, breakfast and when to leave the room, kept once in the settings; as a welcome text for each guest and as a printed card for the rooms with a code the phone camera reads. The screens are ready and appear once the change is in the database
-- [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
-- [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database
+- [x] For the guests: Wi-Fi, breakfast and when to leave the room, kept once in the settings; as a welcome text for each guest and as a printed card for the rooms with a code the phone camera reads.
+- [x] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off.
+- [x] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out.
 
 - [x] Which rooms are free, from one day to another: a page from the board with the free rooms of each kind, what they cost in all, how many nights are possible when none is free for the whole stay, a booking in one tap, and the offer as a text to send to the guest
 - [x] Several rooms for one guest in one booking (a wedding, a bus, a workshop): tick the free rooms, one name, the price together; a room somebody else took in the meantime is named and the others stay booked; sending twice never books twice
@@ -178,3 +179,16 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+- [x] The owner's copy of everything also has the stays that were changed, check-outs undone, deposits, payments taken back, things left behind and the dates of season rates
+
+## M-group: a group at the desk
+
+- [x] All rooms of a group checked in from one sheet: the document once, another number where somebody else answers for a room; works without a network like a single check-in; a room that is refused is named and the others are in
+- [x] Paid rooms of a group closed together, straight to the one bill for all of them; rooms that still owe are named and stay open
+- [x] Texts and papers in the language the guest reads, whatever the screen is in: booking text, welcome text, receipt, bill for all rooms, registration card, room card, statement of account; in English every day also stands in the guest's own calendar
+- [x] A proforma from rooms that are booked already, for the office that pays: its name, the days, rooms of one kind on one line
+- [x] The desk list of the day on paper (who leaves and owes, who comes, phone numbers), for the shift and for when the power is out
+- [x] Setting up in minutes: a whole floor of rooms typed in one go ("101-110, 201"), shown before it is saved; a room or a kind of room typed wrong is corrected (number, floor, kind, name, beds), and each kind has its text on the website
+- [x] Something to repair in a room: written on the room's page, closed for guests if need be, and on the housekeeping sheet every day until it is done
+- [x] A waiting list for full days: name, days and phone; it shows for whom a room is free now, and one tap books it.
+- [x] The number of people on a stay can be changed (breakfast list, registration card).
