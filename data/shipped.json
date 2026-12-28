@@ -1,5 +1,133 @@
 [
   {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Roadmap: record the merge of the saved plots",
+    "date": "2026-12-28T13:30:39Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/107"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Saved plots: list, map outlines, GeoJSON export, and the size of a timad",
+    "date": "2026-12-28T13:29:04Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/101"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Build map packs in a workflow",
+    "date": "2026-12-28T13:10:13Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/104"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "December dependency updates",
+    "date": "2026-12-28T13:08:58Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/103"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Signed release workflow",
+    "date": "2026-12-28T13:05:18Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/102"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Measure a plot by walking its boundary",
+    "date": "2026-12-28T12:58:12Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/100"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Split the sending path out of MeshCoordinator",
+    "date": "2026-12-28T12:44:01Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/133"
+  },
+  {
+    "project": "DocSearch → Not Alone",
+    "slug": "docsearch",
+    "kind": "pr",
+    "title": "Enforce the CSP, deploy through Vercel's Git connection, and tell the DocSearch story",
+    "date": "2026-12-28T12:25:17Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/169"
+  },
+  {
+    "project": "Mezgeb",
+    "slug": "mezgeb",
+    "kind": "pr",
+    "title": "fix: flag payments an older build recorded twice from one message",
+    "date": "2026-12-28T12:25:13Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/94"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Keep chats, images and contacts out of Google backup",
+    "date": "2026-12-28T12:25:03Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/129"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Bump Compose BOM 2026.12, core 1.20.0 and biometric 1.4.0",
+    "date": "2026-12-28T12:14:48Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/134"
+  },
+  {
+    "project": "Mezgeb",
+    "slug": "mezgeb",
+    "kind": "pr",
+    "title": "fix: payments that arrive during a demo go into the real ledger",
+    "date": "2026-12-28T12:14:40Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/91"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "README screenshots, rendered from the app's own screens",
+    "date": "2026-12-28T12:05:12Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/132"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Bump the build tooling and libraries, Kotlin held at 2.4",
+    "date": "2026-12-28T12:00:07Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/130"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Turn an in-range alert off from its notification",
+    "date": "2026-12-28T11:57:54Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/131"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "tag",
+    "title": "v2026-12-28-6",
+    "date": "2026-12-28T00:00:00Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-28-6"
+  },
+  {
     "project": "NullChat",
     "slug": "nullchat",
     "kind": "pr",
@@ -30,133 +158,5 @@
     "title": "Secret scan: pre-filter added lines with one grep",
     "date": "2026-12-21T18:14:56Z",
     "url": "https://github.com/Alphaguyasa/Meret/pull/99"
-  },
-  {
-    "project": "DocSearch → Not Alone",
-    "slug": "docsearch",
-    "kind": "pr",
-    "title": "Secret scan: pre-filter added lines with one grep",
-    "date": "2026-12-21T18:14:53Z",
-    "url": "https://github.com/Alphaguyasa/docsearch/pull/168"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "tag",
-    "title": "v2026-12-21-1",
-    "date": "2026-12-21T00:00:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-21-1"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "tag",
-    "title": "v2026-12-15-1",
-    "date": "2026-12-15T00:00:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-15-1"
-  },
-  {
-    "project": "DocSearch → Not Alone",
-    "slug": "docsearch",
-    "kind": "pr",
-    "title": "Add a \"Share this story\" button under bot answers",
-    "date": "2026-11-23T10:02:05Z",
-    "url": "https://github.com/Alphaguyasa/docsearch/pull/166"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "List in-range alerts in Settings, each with a way to turn it off",
-    "date": "2026-11-23T05:54:22Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/120"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Large-font tests for the chat bar and the peer row",
-    "date": "2026-11-23T05:41:20Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/119"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Send failures as codes, with their text in strings.xml",
-    "date": "2026-11-23T05:32:06Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/118"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Timer label and timer lines from strings.xml",
-    "date": "2026-11-23T05:23:37Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/117"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Stop showing unsealed direct messages from old builds",
-    "date": "2026-11-23T05:16:51Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/116"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Roadmap: record the merge of item 40b (#96)",
-    "date": "2026-11-23T01:18:23Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/97"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Walk the perimeter: feed the recording's fixes into the ring draft (roadmap item 40b)",
-    "date": "2026-11-23T01:17:56Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/96"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "tag",
-    "title": "v2026-11-23-5",
-    "date": "2026-11-23T00:00:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-11-23-5"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Show the in-range alert in the chat bar; roadmap items 81 to 85",
-    "date": "2026-11-18T05:36:05Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/114"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Chat snackbar messages from resources",
-    "date": "2026-11-18T05:26:35Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/113"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Tell me when this contact is in range",
-    "date": "2026-11-18T05:26:28Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/111"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Move the Everyone label, chat subtitles and empty states into resources",
-    "date": "2026-11-18T05:17:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/110"
   }
 ]

@@ -161,29 +161,32 @@
     {
       "slug": "meret",
       "name": "Meret",
-      "tagline": "Offline maps and GPS logging for field teams",
+      "tagline": "Offline maps, GPS tracks and land measurement for field teams",
       "repo": "Alphaguyasa/Meret",
       "status": "building",
-      "statusNote": "Early. The project skeleton, core model, database, location engine, tracking service, offline map, tracking screens, waypoint forms, draft autosave and waypoint photos are done in CI; their checks on a real phone are pending, and sync is next.",
+      "statusNote": "Under active development. Everything on the phone is built and passes CI; the checks on a real phone are pending, and sync with a server is not built yet.",
       "featured": false,
       "platform": "Android",
       "stack": ["Kotlin", "Jetpack Compose", "Room", "multi-module Gradle"],
       "problem": "Field teams in low-connectivity regions run on paper forms, separate GPS units and map apps that degrade off-network, and supervisors cannot see where a team went or what it recorded.",
-      "approach": "An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved.",
+      "approach": "An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved. A plot is measured by tapping its corners or walking its boundary.",
       "results": [
-        "Phases 1 to 8 of the build plan are built: 1 to 4 are done, and 5, 6, 7 and 8 are done in CI with their device checks still pending.",
-        "Built so far: skeleton, core model, database, location engine, tracking service, offline map, tracking screens, and waypoints with forms and photos."
+        "A walked 80 m × 50 m rectangle, replayed through the real filters, measures within 3% of its area.",
+        "Tracks, waypoints with a form and photos, and measured plots all work with the network off.",
+        "Saved plots go out as one GeoJSON file, with areas in hectares and timad."
       ],
       "learned": [
-        "Phase 0 tooling for the offline tile pack is done, but a real Ethiopia pack has not been built yet, and acceptance criteria that need a physical phone are not claimed by CI."
+        "A formula for the area of a sphere is close, but not close enough for land: areas are computed on the WGS84 ellipsoid."
       ],
       "images": [],
       "links": [{ "label": "Source on GitHub", "href": "https://github.com/Alphaguyasa/Meret" }],
       "facts": [
-        { "path": "ROADMAP.md", "quote": "Phases 1–4 are done" },
-        { "path": "ROADMAP.md", "quote": "Phases 5, 6, 7 and 8 are done in CI; their device checks are in" },
-        { "path": "ROADMAP.md", "quote": "Phase 0 (tile pack) tooling is done" },
-        { "path": "ROADMAP.md", "quote": "A real Ethiopia pack has not been built yet" },
+        { "path": "README.md", "quote": "Everything works with the network off." },
+        { "path": "README.md", "quote": "tap the corners of a plot or walk its boundary" },
+        { "path": "README.md", "quote": "Not built yet: sync with a server" },
+        { "path": "ROADMAP.md", "quote": "a walked 80 m × 50 m rectangle (`walked_rectangle.gpx`) measures within 3% of its area" },
+        { "path": "ROADMAP.md", "quote": "all plots shared as GeoJSON" },
+        { "path": "ROADMAP.md", "quote": "area on the WGS84 ellipsoid" },
         { "path": "ROADMAP.md", "quote": "Phase 8c-2: form renderer on the waypoint sheet" },
         { "path": "ROADMAP.md", "quote": "Phase 8d: waypoint sheet draft autosave to Room" },
         { "path": "ROADMAP.md", "quote": "Phase 8e-2: photos on the sheet through the phone's camera app" },

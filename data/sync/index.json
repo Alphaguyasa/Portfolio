@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2026-12-28T11:32:41.496Z",
+  "syncedAt": "2026-12-28T13:33:46.122Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -48,7 +48,7 @@
         ],
         "status": "completed",
         "conclusion": "failure",
-        "at": "2026-12-21T10:39:08Z",
+        "at": "2026-12-28T11:35:30Z",
         "headSha": "b4c3489be1e13377377f7334e0bfd60ad0f9278b"
       },
       "mergedPulls": [
@@ -164,15 +164,15 @@
         "TypeScript",
         "CSS",
         "PLpgSQL",
+        "Shell",
         "Python",
         "JavaScript",
-        "Shell",
         "HTML"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T21:55:03Z",
-      "pushedAt": "2026-12-21T18:14:52Z",
-      "lastCommitAt": "2026-12-21T18:14:52Z",
+      "pushedAt": "2026-12-28T12:25:16Z",
+      "lastCommitAt": "2026-12-28T12:25:16Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-4",
@@ -182,22 +182,25 @@
         "v1-docsearch"
       ],
       "ci": {
-        "workflow": "Security, ci, deploy-not-alone, secret-scan",
+        "workflow": "Security, ci, secret-scan",
         "workflows": [
           "Security",
           "ci",
-          "deploy-not-alone",
           "secret-scan"
         ],
-        "failing": [
-          "deploy-not-alone"
-        ],
+        "failing": [],
         "status": "completed",
-        "conclusion": "failure",
-        "at": "2026-12-21T18:14:55Z",
-        "headSha": "b16e1517282c5b5923b7fb557b339c81c0ecbd4a"
+        "conclusion": "success",
+        "at": "2026-12-28T13:27:19Z",
+        "headSha": "29f025aa6229d6add170c566d10eceee5a40a935"
       },
       "mergedPulls": [
+        {
+          "number": 169,
+          "title": "Enforce the CSP, deploy through Vercel's Git connection, and tell the DocSearch story",
+          "mergedAt": "2026-12-28T12:25:17Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/169"
+        },
         {
           "number": 168,
           "title": "Secret scan: pre-filter added lines with one grep",
@@ -251,12 +254,6 @@
           "title": "Update three and its types to 0.187",
           "mergedAt": "2026-11-09T02:19:45Z",
           "url": "https://github.com/Alphaguyasa/docsearch/pull/160"
-        },
-        {
-          "number": 159,
-          "title": "Show bold and italics in live answers instead of their asterisks",
-          "mergedAt": "2026-11-06T03:49:29Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/159"
         }
       ],
       "npm": null,
@@ -294,6 +291,7 @@
       "docs": [
         "README.md",
         "ROADMAP.md",
+        "docs/CASE_STUDY_DOCSEARCH.md",
         "docs/EVAL_RESULTS.md",
         "docs/NOT_ALONE.md",
         "docs/PIVOT.md",
@@ -381,7 +379,8 @@
         "README.md",
         "docs/DESIGN.md",
         "docs/LINGUISTIC-REVIEW.md"
-      ]
+      ],
+      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
     },
     {
       "name": "galmee-clinic",
@@ -416,7 +415,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:17Z",
+        "at": "2026-12-28T13:16:52Z",
         "headSha": "7bc7c12c96cafc6691b10193f5c95b0335535f4b"
       },
       "mergedPulls": [],
@@ -483,7 +482,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:20Z",
+        "at": "2026-12-28T13:23:02Z",
         "headSha": "aae7086f1c474d814cb4f883522897978e1b4952"
       },
       "mergedPulls": [],
@@ -549,7 +548,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:22Z",
+        "at": "2026-12-28T13:25:10Z",
         "headSha": "e3aa06640549c1c3f7a1e342e7c9f46d2404fca0"
       },
       "mergedPulls": [],
@@ -615,7 +614,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:10Z",
+        "at": "2026-12-28T13:24:45Z",
         "headSha": "de15fb95168ae23342aaa12a9a4c5e22ea16dd6c"
       },
       "mergedPulls": [],
@@ -681,7 +680,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:15Z",
+        "at": "2026-12-28T13:29:17Z",
         "headSha": "f9dff8242fa20b2ca01f6c8710e3089814087b38"
       },
       "mergedPulls": [],
@@ -748,7 +747,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:06Z",
+        "at": "2026-12-28T13:28:37Z",
         "headSha": "bc458076137dcfda6a75093b100aea7400645526"
       },
       "mergedPulls": [
@@ -821,7 +820,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:24Z",
+        "at": "2026-12-28T13:23:37Z",
         "headSha": "9eefacc8256863e8307dbedda273c850a6df33f2"
       },
       "mergedPulls": [],
@@ -887,7 +886,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:26Z",
+        "at": "2026-12-28T13:23:18Z",
         "headSha": "d83a845f750b657b9ca6b5f0301769c94fbc0501"
       },
       "mergedPulls": [
@@ -959,7 +958,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:55:41Z",
+        "at": "2026-12-28T13:29:54Z",
         "headSha": "6992aadd6242d986f06300d45e8f5783bfb2ece0"
       },
       "mergedPulls": [],
@@ -1025,7 +1024,7 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T06:12:12Z",
+        "at": "2026-12-28T13:28:35Z",
         "headSha": "89be16f8d9d90523d85a309831b2777e21652aa0"
       },
       "mergedPulls": [],
@@ -1106,7 +1105,8 @@
       ],
       "docs": [
         "README.md"
-      ]
+      ],
+      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
     },
     {
       "name": "Meret",
@@ -1127,8 +1127,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-09T13:40:40Z",
-      "pushedAt": "2026-12-21T18:14:56Z",
-      "lastCommitAt": "2026-12-21T18:14:55Z",
+      "pushedAt": "2026-12-28T13:31:50Z",
+      "lastCommitAt": "2026-12-28T13:30:38Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-3",
@@ -1136,18 +1136,53 @@
         "v2026-10-14-1"
       ],
       "ci": {
-        "workflow": "CI, secret-scan",
+        "workflow": "secret-scan",
         "workflows": [
-          "CI",
           "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-21T18:14:59Z",
-        "headSha": "573d1886f0dc04cc2b588dfa34dfe65c20019674"
+        "at": "2026-12-28T13:30:41Z",
+        "headSha": "4c7058085e35607683e298b128f6d84fe84a7457"
       },
       "mergedPulls": [
+        {
+          "number": 107,
+          "title": "Roadmap: record the merge of the saved plots",
+          "mergedAt": "2026-12-28T13:30:39Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/107"
+        },
+        {
+          "number": 101,
+          "title": "Saved plots: list, map outlines, GeoJSON export, and the size of a timad",
+          "mergedAt": "2026-12-28T13:29:04Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/101"
+        },
+        {
+          "number": 104,
+          "title": "Build map packs in a workflow",
+          "mergedAt": "2026-12-28T13:10:13Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/104"
+        },
+        {
+          "number": 103,
+          "title": "December dependency updates",
+          "mergedAt": "2026-12-28T13:08:58Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/103"
+        },
+        {
+          "number": 102,
+          "title": "Signed release workflow",
+          "mergedAt": "2026-12-28T13:05:18Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/102"
+        },
+        {
+          "number": 100,
+          "title": "Measure a plot by walking its boundary",
+          "mergedAt": "2026-12-28T12:58:12Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/100"
+        },
         {
           "number": 99,
           "title": "Secret scan: pre-filter added lines with one grep",
@@ -1171,42 +1206,6 @@
           "title": "Roadmap: record the merge of item 40a",
           "mergedAt": "2026-11-17T23:30:32Z",
           "url": "https://github.com/Alphaguyasa/Meret/pull/95"
-        },
-        {
-          "number": 94,
-          "title": "Walk the perimeter: vertex rules and the walked-rectangle test (roadmap item 40a)",
-          "mergedAt": "2026-11-17T23:30:04Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/94"
-        },
-        {
-          "number": 93,
-          "title": "Measure a plot by tapping its corners on the map (39)",
-          "mergedAt": "2026-11-09T04:49:11Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/93"
-        },
-        {
-          "number": 92,
-          "title": "Measuring: keep the ring in progress and its live figures (39a)",
-          "mergedAt": "2026-11-09T04:37:34Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/92"
-        },
-        {
-          "number": 91,
-          "title": "Measurement save, with area on the WGS84 ellipsoid (roadmap item 38)",
-          "mergedAt": "2026-11-09T03:28:58Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/91"
-        },
-        {
-          "number": 90,
-          "title": "Area units: square metres, hectares and timad (roadmap item 37)",
-          "mergedAt": "2026-11-09T03:16:06Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/90"
-        },
-        {
-          "number": 87,
-          "title": "Sweep orphaned photo files (roadmap item 36)",
-          "mergedAt": "2026-11-06T04:55:57Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/87"
         }
       ],
       "npm": null,
@@ -1215,6 +1214,7 @@
         ".gitattributes",
         ".github",
         ".gitignore",
+        "README.md",
         "ROADMAP.md",
         "app",
         "build-logic",
@@ -1236,6 +1236,7 @@
         "tools"
       ],
       "docs": [
+        "README.md",
         "ROADMAP.md",
         "docs/ARCHITECTURE.md",
         "docs/BUILD_PLAN.md",
@@ -1264,8 +1265,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-02T20:15:54Z",
-      "pushedAt": "2026-12-28T04:37:29Z",
-      "lastCommitAt": "2026-12-21T18:19:09Z",
+      "pushedAt": "2026-12-28T12:58:16Z",
+      "lastCommitAt": "2026-12-28T12:58:15Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-5",
@@ -1283,10 +1284,46 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-21T18:19:12Z",
-        "headSha": "9b68f79ba09497f643f2320d98eee0e31b480dcc"
+        "at": "2026-12-28T12:58:18Z",
+        "headSha": "149ea45ffcc523700773d9fb4da73e2f36a8b8e3"
       },
       "mergedPulls": [
+        {
+          "number": 96,
+          "title": "build: drop the Kotlin source-set opt-out KSP no longer needs",
+          "mergedAt": "2026-12-28T12:58:16Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/96"
+        },
+        {
+          "number": 95,
+          "title": "docs: sales sheet in English and Amharic",
+          "mergedAt": "2026-12-28T12:44:14Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/95"
+        },
+        {
+          "number": 93,
+          "title": "chore: December dependency updates, and a CI check that nothing brings in a network",
+          "mergedAt": "2026-12-28T12:44:04Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/93"
+        },
+        {
+          "number": 94,
+          "title": "fix: flag payments an older build recorded twice from one message",
+          "mergedAt": "2026-12-28T12:25:13Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/94"
+        },
+        {
+          "number": 92,
+          "title": "ci: signed release workflow, and current versions of the build actions",
+          "mergedAt": "2026-12-28T12:14:44Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/92"
+        },
+        {
+          "number": 91,
+          "title": "fix: payments that arrive during a demo go into the real ledger",
+          "mergedAt": "2026-12-28T12:14:40Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/91"
+        },
         {
           "number": 90,
           "title": "Secret scan: pre-filter added lines with one grep",
@@ -1310,42 +1347,6 @@
           "title": "feat: share a customer's statement as text (R44)",
           "mergedAt": "2026-11-04T05:30:01Z",
           "url": "https://github.com/Alphaguyasa/Mezgeb/pull/76"
-        },
-        {
-          "number": 68,
-          "title": "fix: refuse a restore while demo mode is on (R39 part 1)",
-          "mergedAt": "2026-11-01T19:31:18Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/68"
-        },
-        {
-          "number": 62,
-          "title": "fix: Today rolls over to the new day at local midnight (R35)",
-          "mergedAt": "2026-10-30T05:18:42Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/62"
-        },
-        {
-          "number": 61,
-          "title": "fix: \"Lock immediately\" no longer locks on rotation or a language change (R34)",
-          "mergedAt": "2026-10-30T05:18:34Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/61"
-        },
-        {
-          "number": 56,
-          "title": "fix: time the PIN lockout and the auto-lock on uptime, not the wall clock (R32)",
-          "mergedAt": "2026-10-29T05:24:15Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/56"
-        },
-        {
-          "number": 55,
-          "title": "fix: Reconcile opens one period at a time, and failed writes are reported (R31)",
-          "mergedAt": "2026-10-29T05:19:33Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/55"
-        },
-        {
-          "number": 53,
-          "title": "fix: one raw message becomes at most one transaction (R30)",
-          "mergedAt": "2026-10-28T09:47:57Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/53"
         }
       ],
       "npm": null,
@@ -1383,7 +1384,9 @@
         "docs/03-ARCHITECTURE.md",
         "docs/04-SMS-SAMPLE-COLLECTION.md",
         "docs/05-BUILD-SESSIONS.md",
-        "docs/06-PORTFOLIO-AND-PITCH.md"
+        "docs/06-PORTFOLIO-AND-PITCH.md",
+        "docs/SALES_SHEET.am.md",
+        "docs/SALES_SHEET.md"
       ]
     },
     {
@@ -1402,20 +1405,20 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T08:47:54Z",
-      "pushedAt": "2026-12-28T01:11:24Z",
-      "lastCommitAt": "2026-12-21T18:19:12Z",
+      "pushedAt": "2026-12-28T12:44:14Z",
+      "lastCommitAt": "2026-12-28T12:44:00Z",
       "latestRelease": null,
       "tags": [
+        "v2026-12-28-6",
+        "v2026-12-28-5",
+        "v2026-12-28-4",
+        "v2026-12-28-3",
+        "v2026-12-28-2",
+        "v2026-12-28-1",
         "v2026-12-21-1",
         "v2026-12-15-1",
         "v2026-11-23-5",
-        "v2026-11-23-4",
-        "v2026-11-23-3",
-        "v2026-11-23-2",
-        "v2026-11-23-1",
-        "v2026-11-18-4",
-        "v2026-11-18-3",
-        "v2026-11-18-2"
+        "v2026-11-23-4"
       ],
       "ci": {
         "workflow": "Android CI, Release tag, secret-scan",
@@ -1427,10 +1430,46 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-21T18:19:15Z",
-        "headSha": "5ac24c7d43cc382b09a4ad74af46a2cc074543e3"
+        "at": "2026-12-28T12:44:03Z",
+        "headSha": "eefca70a9c5ddf4bdd22e1985091d94ab4867366"
       },
       "mergedPulls": [
+        {
+          "number": 133,
+          "title": "Split the sending path out of MeshCoordinator",
+          "mergedAt": "2026-12-28T12:44:01Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/133"
+        },
+        {
+          "number": 129,
+          "title": "Keep chats, images and contacts out of Google backup",
+          "mergedAt": "2026-12-28T12:25:03Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/129"
+        },
+        {
+          "number": 134,
+          "title": "Bump Compose BOM 2026.12, core 1.20.0 and biometric 1.4.0",
+          "mergedAt": "2026-12-28T12:14:48Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/134"
+        },
+        {
+          "number": 132,
+          "title": "README screenshots, rendered from the app's own screens",
+          "mergedAt": "2026-12-28T12:05:12Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/132"
+        },
+        {
+          "number": 130,
+          "title": "Bump the build tooling and libraries, Kotlin held at 2.4",
+          "mergedAt": "2026-12-28T12:00:07Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/130"
+        },
+        {
+          "number": 131,
+          "title": "Turn an in-range alert off from its notification",
+          "mergedAt": "2026-12-28T11:57:54Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/131"
+        },
         {
           "number": 127,
           "title": "Secret scan: pre-filter added lines with one grep",
@@ -1454,42 +1493,6 @@
           "title": "Send failures as codes, with their text in strings.xml",
           "mergedAt": "2026-11-23T05:32:06Z",
           "url": "https://github.com/Alphaguyasa/NullChat/pull/118"
-        },
-        {
-          "number": 117,
-          "title": "Timer label and timer lines from strings.xml",
-          "mergedAt": "2026-11-23T05:23:37Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/117"
-        },
-        {
-          "number": 116,
-          "title": "Stop showing unsealed direct messages from old builds",
-          "mergedAt": "2026-11-23T05:16:51Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/116"
-        },
-        {
-          "number": 114,
-          "title": "Show the in-range alert in the chat bar; roadmap items 81 to 85",
-          "mergedAt": "2026-11-18T05:36:05Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/114"
-        },
-        {
-          "number": 113,
-          "title": "Chat snackbar messages from resources",
-          "mergedAt": "2026-11-18T05:26:35Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/113"
-        },
-        {
-          "number": 111,
-          "title": "Tell me when this contact is in range",
-          "mergedAt": "2026-11-18T05:26:28Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/111"
-        },
-        {
-          "number": 110,
-          "title": "Move the Everyone label, chat subtitles and empty states into resources",
-          "mergedAt": "2026-11-18T05:17:00Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/110"
         }
       ],
       "npm": null,
@@ -1536,8 +1539,8 @@
       ],
       "defaultBranch": "master",
       "createdAt": "2026-08-01T09:14:12Z",
-      "pushedAt": "2026-12-21T18:15:02Z",
-      "lastCommitAt": "2026-12-21T18:15:01Z",
+      "pushedAt": "2026-12-28T12:43:58Z",
+      "lastCommitAt": "2026-12-28T12:43:55Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-2",
@@ -1553,8 +1556,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-21T18:15:04Z",
-        "headSha": "67f9610786b989295f425510812c5ca02c2ff987"
+        "at": "2026-12-28T13:24:17Z",
+        "headSha": "1acb929e16625421a7e5e8eee2e7c76cd01f3570"
       },
       "mergedPulls": [
         {
@@ -1764,7 +1767,8 @@
       ],
       "docs": [
         "README.md"
-      ]
+      ],
+      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
     },
     {
       "name": "erko",

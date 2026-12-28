@@ -29,15 +29,15 @@ carry the audit's file and line evidence and are re-checked when picked up. R46 
 
 The next milestone. Its items come before the rest of the open list.
 
-- [ ] Decide what capture does during a demo (decision log A9), then finish R39 part 2 with tests
+- [x] R39 part 2: payments that arrive during a demo go into the real ledger, with tests (2026-12-28)
 - [x] R53: ledger and customer search treat `%` and `_` literally, with DAO tests (2026-11-12)
 - [x] R51: the privacy purge runs once per app version and after a restore (2026-11-12)
 - [x] R50: built-in category names shown in the app's language (2026-11-18)
 - [x] R52: "Not a payment" dismisses a message in the review queue (2026-11-12)
-- [ ] Decide who holds the release keystore, then add a signed release workflow
+- [x] A signed release workflow; it needs the four keystore secrets to sign (2026-12-28)
 - [x] A weekly "money you may have missed" card built from the reconcile results (2026-11-18)
 - [x] A guided demo tour over demo mode, Amharic first (2026-11-18)
-- [ ] A one-page sales sheet (problem, promise, price), for approval: drafted, waiting on the decision log A10
+- [x] A one-page sales sheet (problem, promise, price) in English and Amharic: docs/SALES_SHEET.md (2026-12-28)
 
 ## M-after: Daily habit
 
@@ -56,19 +56,6 @@ as a library other apps can embed.
 
 ## Open
 
-### R39 · P0 · M: Demo mode loses real payments captured during a demo (part 2 open)
-**Part 1 done 2026-11-01 (PR #68): a restore is refused in demo mode. Part 2 is
-blocked: see the decision log A9.**
-Demo mode swaps the whole database (`di/DatabaseModule.kt:42`), but the notification
-listener (`capture/notification/MezgebNotificationListener.kt:89`) and the `direct` SMS
-import keep capturing, with no demo check anywhere in `capture/`. Real payments that
-arrive during a demo go into the demo file, and `DemoModeController.disable()` (line
-83) deletes it. A restore is also allowed in demo mode (`SettingsViewModel.kt:281`)
-and is deleted the same way. Part 1 (no approval needed): refuse a restore while demo
-mode is on, with a message. Part 2 waits on **the decision log A9** (what capture
-does during a demo). Tests: restore in demo mode is refused and nothing is written;
-part 2 per the decision.
-
 ### R10 · P1 · L: Encrypt the database at rest
 **Blocked: see the decision log A1.** This needs a new native dependency
 (SQLCipher), a one-time migration of the plaintext database, and a decision on
@@ -78,17 +65,15 @@ deleting the plaintext file afterwards.
 **Blocked: see the decision log A2.** This needs real anonymized samples from a
 phone, which a cloud run cannot collect.
 
-### R12 · P2 · S: Revisit `android.disallowKotlinSourceSets=false`
-This is an AGP 9 opt-out kept because KSP registered its sources the old way. Check
-whether the current KSP supports built-in Kotlin, and remove the flag if it does.
-Note (2026-10-18): Dependabot PR #17 moves KSP to `2.3.12`, which is no longer
-versioned as `<kotlin>-<ksp>`. The comment in `libs.versions.toml` and the
-`kotlin-and-ksp` group reasoning assume the old scheme. Do this item together with
-#17 once A7 is answered. (2026-10-26: #17 is superseded by #40, the same group with
-26 updates, Gradle 9.8.2 and Compose BOM 2026.09.00. CI is green on it.)
-
 ## Done
 
+- 2026-12-28 · R12: `android.disallowKotlinSourceSets=false` is gone; KSP registers its generated
+  sources the new way and the build no longer needs the opt-out.
+- 2026-12-28 · Payments an older build recorded twice from one message are flagged once
+  as "may be counted twice", for the shop to settle. Nothing is deleted. Tests.
+- 2026-12-28 · R39: payments that arrive while the demo is shown are recorded in the
+  shop's own ledger, not in the example shop that is deleted afterwards. `LiveCapture`
+  opens the real file beside the demo, for capture only. Settings says so. Tests on real files.
 - 2026-11-18 · Share the reminder: the customer screen can share the filled-in credit
   reminder through the share sheet (Telegram or any app), without a phone number, only
   when money is owed. A person still picks the app and presses send. Tests.

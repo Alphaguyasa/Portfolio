@@ -25,7 +25,7 @@ Selected work:
 - **Suq** (In development): Offline-first point of sale and inventory. A sale writes to IndexedDB in one transaction and never touches the network.
 - **DocSearch → Not Alone** (In development): Cited answers from documents, now pivoting to a scripture app. 91 human-reviewed evaluation questions.
 - **NullChat** (In development): Peer-to-peer messaging with no network. 100 instrumented tests run in CI on an API 34 emulator.
-- **Meret** (In development): Offline maps and GPS logging for field teams. Phases 1 to 8 of the build plan are built: 1 to 4 are done, and 5, 6, 7 and 8 are done in CI with their device checks still pending.
+- **Meret** (In development): Offline maps, GPS tracks and land measurement for field teams. A walked 80 m × 50 m rectangle, replayed through the real filters, measures within 3% of its area.
 - **ethiopic-text** (Shipped): Search and normalization for Ethiopic script. Zero runtime dependencies; the core is 0.49 KB gzipped.
 - **HU News** (Shipped): Haramaya University news app. Signed release APK committed to the repo.
 - **Security Scanner** (Completed): Automated web vulnerability scanner, similar to online pentesting platforms.
@@ -49,7 +49,7 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 
 - **Short:** Offline mobile-money ledger for Ethiopian shops. A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps.
 - **Long:** Small shops in Ethiopia take payment through mobile money and bank apps, and the confirmations arrive as notifications nobody reconciles against who owes the shop. A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps. A JSON-defined rule engine parses them into a ledger. When no rule matches, the message goes to a review queue, and the shopkeeper teaches a new rule by highlighting the amount. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module. No INTERNET permission in either flavor, checked against the merged release manifest. Release APK is 3.07 MB.
-- **Status:** In development · last commit 2026-12-21. Under active development. Builds and tests pass in CI; not yet published on the Play Store.
+- **Status:** In development · last commit 2026-12-28. Under active development. Builds and tests pass in CI; not yet published on the Play Store.
 - **Skills:** Kotlin, Jetpack Compose, Room, Hilt, WorkManager
 - **Link:** https://github.com/Alphaguyasa/Mezgeb
 
@@ -57,7 +57,7 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 
 - **Short:** Offline-first point of sale and inventory. IndexedDB is the source of truth and Supabase is a replica.
 - **Long:** A shop till has to keep selling when the internet and the power go out, and two offline tablets must not overwrite each other's sales when they reconnect. IndexedDB is the source of truth and Supabase is a replica. Stock is never synced as a quantity: each device appends stock movements, and stock on hand is their sum, so concurrent offline sales commute. Sales are append-only; a mistake becomes a void row, not a deletion. A sale writes to IndexedDB in one transaction and never touches the network. A sync test suite covers the five failure modes that only appear across multiple devices, including two tablets selling the last unit while offline. Amharic-first UI, ETB pricing and 80mm thermal receipts.
-- **Status:** In development · last commit 2026-12-21. Under active development. CI passes on every merge; no public deployment is linked from the repo.
+- **Status:** In development · last commit 2026-12-28. Under active development. CI passes on every merge; no public deployment is linked from the repo.
 - **Skills:** Next.js, TypeScript, Dexie (IndexedDB), Supabase, Serwist
 - **Link:** https://github.com/Alphaguyasa/Suq
 
@@ -65,7 +65,7 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 
 - **Short:** Cited answers from documents, now pivoting to a scripture app. Hybrid retrieval: vector search and Postgres full-text search fused with Reciprocal Rank Fusion.
 - **Long:** Question answering over documents is only useful if every claim can be traced to a source, and if the system refuses when the documents do not cover the question. Hybrid retrieval: vector search and Postgres full-text search fused with Reciprocal Rank Fusion. Every claim in the streamed answer carries an inline citation to its source chunk. An evaluation harness measures retrieval and answer quality against a human-reviewed golden set. The pivot, Not Alone, answers a described struggle with the cited story of a holy person who fell the same way and was restored. 91 human-reviewed evaluation questions. One of four LLM judges validated against human labels: Cohen's kappa 0.80 on a random sample. Answer correctness 52.4% on the dev split; 24 of 63 answerable questions get a refusal.
-- **Status:** In development · last commit 2026-12-21. Pivoting. The cited-retrieval engine is being repurposed into Not Alone, a scripture app; the original DocSearch evaluation work is complete.
+- **Status:** In development · last commit 2026-12-28. Pivoting. The cited-retrieval engine is being repurposed into Not Alone, a scripture app; the original DocSearch evaluation work is complete.
 - **Skills:** Next.js, TypeScript, Postgres + pgvector, Voyage embeddings, Anthropic / Gemini
 - **Link:** https://github.com/Alphaguyasa/docsearch
 
@@ -73,15 +73,15 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 
 - **Short:** Peer-to-peer messaging with no network. Android phones talk directly over Bluetooth LE and Wi-Fi Direct and relay text and photos between peers, with no server and no internet connection..
 - **Long:** People need to exchange messages during blackouts, in dead zones and during shutdowns, when there is no network at all. Android phones talk directly over Bluetooth LE and Wi-Fi Direct and relay text and photos between peers, with no server and no internet connection. 100 instrumented tests run in CI on an API 34 emulator.
-- **Status:** In development · last commit 2026-12-21. Under active development. Unit tests and instrumented tests run in CI; radio behaviour still needs a check on two real phones.
+- **Status:** In development · last commit 2026-12-28. Under active development. Unit tests and instrumented tests run in CI; radio behaviour still needs a check on two real phones.
 - **Skills:** Kotlin, Jetpack Compose, Bluetooth LE, Wi-Fi Direct, Room
 - **Link:** https://github.com/Alphaguyasa/NullChat
 
-#### Meret: Offline maps and GPS logging for field teams
+#### Meret: Offline maps, GPS tracks and land measurement for field teams
 
-- **Short:** Offline maps and GPS logging for field teams. An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved..
-- **Long:** Field teams in low-connectivity regions run on paper forms, separate GPS units and map apps that degrade off-network, and supervisors cannot see where a team went or what it recorded. An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved. Phases 1 to 8 of the build plan are built: 1 to 4 are done, and 5, 6, 7 and 8 are done in CI with their device checks still pending. Built so far: skeleton, core model, database, location engine, tracking service, offline map, tracking screens, and waypoints with forms and photos.
-- **Status:** In development · last commit 2026-12-21. Early. The project skeleton, core model, database, location engine, tracking service, offline map, tracking screens, waypoint forms, draft autosave and waypoint photos are done in CI; their checks on a real phone are pending, and sync is next.
+- **Short:** Offline maps, GPS tracks and land measurement for field teams. An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved.
+- **Long:** Field teams in low-connectivity regions run on paper forms, separate GPS units and map apps that degrade off-network, and supervisors cannot see where a team went or what it recorded. An Android app built to work all day in aeroplane mode: offline vector base maps from a local tile pack, and GPS tracks that survive screen-off and aggressive task killers, with raw points preserved. A plot is measured by tapping its corners or walking its boundary. A walked 80 m × 50 m rectangle, replayed through the real filters, measures within 3% of its area. Tracks, waypoints with a form and photos, and measured plots all work with the network off. Saved plots go out as one GeoJSON file, with areas in hectares and timad.
+- **Status:** In development · last commit 2026-12-28. Under active development. Everything on the phone is built and passes CI; the checks on a real phone are pending, and sync with a server is not built yet.
 - **Skills:** Kotlin, Jetpack Compose, Room, multi-module Gradle
 - **Link:** https://github.com/Alphaguyasa/Meret
 
@@ -209,11 +209,11 @@ I build software for places where the network fails: point of sale that keeps se
 
 ### Projects section
 
-- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module. (In development · last commit 2026-12-21) https://github.com/Alphaguyasa/Mezgeb
-- **Suq**: Offline-first point of sale and inventory. A sale writes to IndexedDB in one transaction and never touches the network. (In development · last commit 2026-12-21) https://github.com/Alphaguyasa/Suq
-- **DocSearch → Not Alone**: Cited answers from documents, now pivoting to a scripture app. 91 human-reviewed evaluation questions. (In development · last commit 2026-12-21) https://github.com/Alphaguyasa/docsearch
-- **NullChat**: Peer-to-peer messaging with no network. 100 instrumented tests run in CI on an API 34 emulator. (In development · last commit 2026-12-21) https://github.com/Alphaguyasa/NullChat
-- **Meret**: Offline maps and GPS logging for field teams. Phases 1 to 8 of the build plan are built: 1 to 4 are done, and 5, 6, 7 and 8 are done in CI with their device checks still pending. (In development · last commit 2026-12-21) https://github.com/Alphaguyasa/Meret
+- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/Mezgeb
+- **Suq**: Offline-first point of sale and inventory. A sale writes to IndexedDB in one transaction and never touches the network. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/Suq
+- **DocSearch → Not Alone**: Cited answers from documents, now pivoting to a scripture app. 91 human-reviewed evaluation questions. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/docsearch
+- **NullChat**: Peer-to-peer messaging with no network. 100 instrumented tests run in CI on an API 34 emulator. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/NullChat
+- **Meret**: Offline maps, GPS tracks and land measurement for field teams. A walked 80 m × 50 m rectangle, replayed through the real filters, measures within 3% of its area. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/Meret
 - **ethiopic-text**: Search and normalization for Ethiopic script. Zero runtime dependencies; the core is 0.49 KB gzipped. (Shipped · npm 0.1.0 · last commit 2026-08-05) https://github.com/Alphaguyasa/ethiopic-text
 - **HU News**: Haramaya University news app. Signed release APK committed to the repo. (Shipped · last commit 2026-05-02) https://github.com/Alphaguyasa/HUnews
 - **Security Scanner**: Automated web vulnerability scanner, similar to online pentesting platforms. OWASP ZAP, Nuclei and Nikto behind one dashboard with JWT authentication and vulnerability tracking, deployed with Docker Compose.. (Completed · last commit 2026-05-12) https://github.com/vulnerability-scanner-website/Final-year-project
@@ -231,11 +231,11 @@ I build software for places where the network fails: point of sale that keeps se
 
 ## CV project list
 
-- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. Kotlin, Jetpack Compose, Room, Hilt, WorkManager. In development · last commit 2026-12-21.
-- **Suq**: Offline-first point of sale and inventory. Next.js, TypeScript, Dexie (IndexedDB), Supabase, Serwist. In development · last commit 2026-12-21.
-- **DocSearch → Not Alone**: Cited answers from documents, now pivoting to a scripture app. Next.js, TypeScript, Postgres + pgvector, Voyage embeddings, Anthropic / Gemini. In development · last commit 2026-12-21.
-- **NullChat**: Peer-to-peer messaging with no network. Kotlin, Jetpack Compose, Bluetooth LE, Wi-Fi Direct, Room. In development · last commit 2026-12-21.
-- **Meret**: Offline maps and GPS logging for field teams. Kotlin, Jetpack Compose, Room, multi-module Gradle. In development · last commit 2026-12-21.
+- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. Kotlin, Jetpack Compose, Room, Hilt, WorkManager. In development · last commit 2026-12-28.
+- **Suq**: Offline-first point of sale and inventory. Next.js, TypeScript, Dexie (IndexedDB), Supabase, Serwist. In development · last commit 2026-12-28.
+- **DocSearch → Not Alone**: Cited answers from documents, now pivoting to a scripture app. Next.js, TypeScript, Postgres + pgvector, Voyage embeddings, Anthropic / Gemini. In development · last commit 2026-12-28.
+- **NullChat**: Peer-to-peer messaging with no network. Kotlin, Jetpack Compose, Bluetooth LE, Wi-Fi Direct, Room. In development · last commit 2026-12-28.
+- **Meret**: Offline maps, GPS tracks and land measurement for field teams. Kotlin, Jetpack Compose, Room, multi-module Gradle. In development · last commit 2026-12-28.
 - **ethiopic-text**: Search and normalization for Ethiopic script. TypeScript. Shipped · npm 0.1.0 · last commit 2026-08-05.
 - **HU News**: Haramaya University news app. Flutter, Dart, WordPress REST API. Shipped · last commit 2026-05-02.
 - **Security Scanner**: Automated web vulnerability scanner, similar to online pentesting platforms. Next.js, Fastify, PostgreSQL, Docker, OWASP ZAP, Nuclei, Nikto. Completed · last commit 2026-05-12.
