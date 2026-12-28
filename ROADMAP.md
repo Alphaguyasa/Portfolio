@@ -36,10 +36,6 @@ Last replan: 2026-10-19 (4 items were left after items 9 and 10; added 15–18).
 Clients reading the site can see the work but not what they can hire Alpha for, what
 it costs, or the outcome a project produced. These items come before the older ones below.
 
-### 60. [P2 · S] Availability field and banner
-One data field (open or full, next free slot) drives a banner; verify:facts rejects a
-stale date.
-
 ### 61. [P2 · S] Amharic wording for home and services
 Ask Alpha for the Amharic wording (blocks item 13).
 
@@ -56,30 +52,6 @@ Local Lighthouse on `/` scored 87 on 2026-11-06 (CI passes at 90+). Measure the 
 page's blocking time and JS size per section, and cut the largest client-side cost so
 the margin over 90 is not luck. No new dependency.
 
-### 11. [P2 · S] Dev-only dependency advisories
-`npm audit` reports 5 high advisories in dev-only tooling (braces/micromatch via
-`eslint-config-next`); the only automatic fix downgrades eslint-config-next to 14.
-Re-check weekly; take the upstream fix when a 16.x release ships one.
-Still 5 high (dev-only) on 2026-10-20, 2026-10-21, 2026-10-22 and 2026-10-23
-(eslint-config-next 16.4.2 still pulls the same chain); production audit clean.
-2026-10-24: the 5 high are no longer reported; the dev tree now shows only the
-fast-uri moderate (item 26). Keep re-checking until that is gone, then close this.
-2026-10-26: unchanged (only the fast-uri moderate, dev-only); production audit clean.
-2026-10-26 (evening): unchanged.
-2026-10-27: unchanged.
-2026-10-31: production audit clean. New dev-only moderate: minimatch <11.0.1
-(GHSA-g3hv-75wg-m249) via eslint / eslint-config-next. Take the fix once a release
-with it is two weeks old and eslint-config-next accepts it.
-2026-11-02: unchanged (production clean; dev-only fast-uri and minimatch moderates).
-2026-11-03: fast-uri fixed (item 26). Left: the minimatch moderate (16 dev-only
-entries, all eslint tooling). 11.0.1 was published 2026-10-27 22:26 UTC, so it is two
-weeks old from 2026-11-10 22:26 UTC; eslint-config-next 16.4.0 still asks for 3.x and
-10.x, so it also needs an upstream release that accepts it.
-2026-11-04: unchanged (production clean; 16 dev-only minimatch moderates).
-2026-11-05: production clean; `npm audit` now counts 8 dev-only moderates, all the same
-minimatch advisory via eslint tooling. Fix still not due before 2026-11-10 22:26 UTC.
-2026-11-06: unchanged (production clean; the same dev-only minimatch moderate).
-
 ### 13. [P3 · M] Amharic version of the key pages
 Most projects target Amharic-speaking users; an Amharic summary of the home page and
 project pages would show that. Needs Alpha to review wording (the decision log).
@@ -94,6 +66,8 @@ project pages would show that. Needs Alpha to review wording (the decision log).
 
 ## Done
 
+- **[P2] Availability field and banner** (item 60), 2026-12-28. `data/availability.json` holds open or full and the next free date; the banner under the title, the FAQ answer and the scrolling band follow it, so they cannot disagree. verify:facts fails on a date that has passed. It is unset, so nothing is shown yet.
+- **[P2] Dev-only dependency advisories** (item 11), 2026-12-28. minimatch, semver, vite, ws and cross-spawn moved in the lockfile to fixed releases at least two weeks old; `npm audit` reports nothing, production and development.
 - **[P3] Site URL guarded** (item 51), 2026-11-23. `portfolio.config.json` records the production host the site is served from; a test requires `site.url` to be exactly that host over https, and fails if the host is typed anywhere else in the code, so it can only change in one place.
 - **[P1] Security track page** (item 59), 2026-11-23. `/security` gathers the security work from NullChat (what the mesh protects, from whom), Mezgeb (no network permission, encrypted backups) and Alpha Coin (the review and its fixes), each with what is still open and a link to the full write-up. Tests check every quote against the synced docs and every number against its quotes. Linked from the security review package.
 - **[P1] Mezgeb case study** (item 58), 2026-11-23. The Mezgeb page now explains the Play Store SMS restriction, how notification capture works around it (and what it cannot do), teach-a-rule, and what the parser's accuracy figure does and does not mean, all quoted from Mezgeb's README.

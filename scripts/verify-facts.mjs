@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * CI gate: fails if data/projects.json claims anything the GitHub sync snapshot
- * (data/sync/) cannot back. See scripts/lib/facts.mjs for the rules.
+ * (data/sync/) cannot back, or if data/availability.json is out of date. See scripts/lib/facts.mjs for the rules.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { verifyAvailability } from "./lib/availability.mjs";
 import { verifyProjects } from "./lib/facts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,6 +21,8 @@ const errors = verifyProjects(
   },
   (src) => existsSync(path.join(root, "public", src)),
 );
+
+errors.push(...verifyAvailability(read("data/availability.json"), new Date()));
 
 if (errors.length) {
   console.error(`verify-facts: ${errors.length} unbacked claim(s)\n`);

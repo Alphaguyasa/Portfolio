@@ -3,7 +3,12 @@
  * Copy is carried over verbatim from the approved design handoff.
  */
 
+import availabilityData from "../../data/availability.json";
 import certificatesData from "../../data/certificates.json";
+import { type Availability, availabilityAnswer, marqueeAvailability } from "@/lib/availability";
+
+/** Whether new work is taken on; null until it is set, and then nothing is shown. */
+export const availability = availabilityData as Availability;
 
 export const site = {
   url: "https://alpha-guy.vercel.app",
@@ -49,12 +54,12 @@ export const marquees = {
     "Mobile-Money Ledger",
     "Vulnerability Scanner",
   ],
-  availability: [
+  availability: marqueeAvailability(availability, [
     "Available for Work",
     "Addis Ababa",
     "Remote Friendly",
     "Let's Build",
-  ],
+  ]),
   disciplinesShort: [
     "Full-Stack Engineering",
     "Mobile Apps",
@@ -506,7 +511,7 @@ export const notes: { tags: string[]; title: string; excerpt: string; href: stri
 export const faqs = [
   {
     q: "Are you available for freelance or contract work?",
-    a: "Yes, remote or in Addis Ababa. Every project is quoted after a short call, so the price fits what you actually need.",
+    a: availabilityAnswer(availability, "Every project is quoted after a short call, so the price fits what you actually need."),
   },
   {
     q: "What kind of projects do you specialise in?",

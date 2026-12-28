@@ -8,7 +8,8 @@ import {
   Star,
 } from "@/components/icons";
 import { Container, SocialLinks } from "@/components/ui";
-import { heroChips } from "@/data/site";
+import AvailabilityBanner from "@/components/AvailabilityBanner";
+import { availability, heroChips } from "@/data/site";
 
 /** 124px white disc with a rotating "HIRE ME" text ring; the arrow stays upright. */
 function HireBadge() {
@@ -63,6 +64,7 @@ export default function Hero() {
           <p className="mt-2.5 font-sans text-lg text-body xl:text-[22px]">
             Full Stack Engineer based in Addis Ababa
           </p>
+          <AvailabilityBanner availability={availability} />
         </div>
 
         {/* Below 1290px the three columns stack; at 1290px+ they take the exact
