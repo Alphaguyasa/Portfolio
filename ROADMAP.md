@@ -26,13 +26,13 @@ project pages would show that. Needs Alpha to review wording (the decision log).
 
 ## Suggestions for other repos (read-only; for Alpha to apply)
 
-- **NullChat:** has no README; the sync can only cite the repo description and ROADMAP.
 - **HUnews:** README's team table includes student ID numbers; consider removing them.
 - **ethiopic-text:** 0.1.0 is on npm but has no git tag or GitHub release.
 - **Meret:** no repo description is set on GitHub.
-- **docsearch:** `deploy-not-alone` failed on main's newest commit (2026-11-02 sync; still failing in the 2026-11-05 sync).
 
 ## Done
+
+- 2026-12-28 · /services says what document search does, with the DocSearch case study; the project page links it too.
 
 - **[P3] HU News project page shifts more than the others** (item 44), 2026-12-28. The shift went away with the change to Archivo headings: all 23 pages now measure 0 at both widths. check:site's limit went from 0.1 to 0.02 for every page, so a shift that size fails.
 - **[P3] Home page Lighthouse performance margin** (item 46), 2026-12-28. Measured: 92 in CI and a local median of 95 to 96 over 7 runs (87 on 2026-11-06), with 52 to 70 ms of blocking time. The site's own scripts are about 13 KB compressed; the rest is the framework. AVIF images and not preloading the body font were tried and changed nothing beyond the noise between runs, so neither was kept.

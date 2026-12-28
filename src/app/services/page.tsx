@@ -130,6 +130,32 @@ export default function ServicesPage() {
               );
             })}
           </ul>
+
+          <section aria-labelledby="also" className="mt-14 max-w-[760px]">
+            <h2 id="also" className="font-display text-[22px] font-semibold xl:text-[26px]">
+              {servicesPage.also.title}
+            </h2>
+            <p className="mt-3 font-sans text-base leading-[1.6] text-muted2">{servicesPage.also.body}</p>
+            <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3">
+              <a
+                href={servicesPage.also.caseStudy.href}
+                className="flex w-fit items-center gap-2 font-sans text-sm font-semibold text-accent hover:text-ink"
+              >
+                {servicesPage.also.caseStudy.label}
+                <ArrowUpRight size={14} />
+              </a>
+              {proofProjects([servicesPage.also.project]).map((project) => (
+                <Link
+                  key={project.slug}
+                  href={projectPath(project)}
+                  className="flex w-fit items-center gap-2 font-sans text-sm font-semibold text-accent hover:text-ink"
+                >
+                  {project.name}
+                  <ArrowRight size={14} />
+                </Link>
+              ))}
+            </div>
+          </section>
         </Container>
       </main>
       <Footer basePath="/" />

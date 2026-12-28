@@ -37,6 +37,14 @@ describe("services page", () => {
     expect(proofProjects(["no-such-project"])).toEqual([]);
   });
 
+  it("describes document answers with its case study and a real project", () => {
+    const { also } = servicesPage;
+    expect(text).toContain(also.title);
+    expect(html).toContain(`href="${also.caseStudy.href}"`);
+    const [project] = proofProjects([also.project]);
+    expect(html).toContain(`href="${projectPath(project)}"`);
+  });
+
   it("links each package to the contact form with its id", () => {
     for (const pkg of servicesPage.packages) expect(html).toContain(`href="/?package=${pkg.id}#contact"`);
   });

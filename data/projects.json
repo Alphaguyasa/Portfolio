@@ -120,7 +120,8 @@
         { "src": "/assets/projects/docsearch/search-idle.webp", "alt": "DocSearch's search page with example questions", "source": "Alphaguyasa/docsearch docs/screenshots/search-idle.png, the original DocSearch interface", "from": { "repo": "Alphaguyasa/docsearch", "path": "docs/screenshots/search-idle.png"  } },
         { "src": "/assets/projects/docsearch/documents.webp", "alt": "DocSearch's documents page listing the demo corpus with page and chunk counts", "source": "Alphaguyasa/docsearch docs/screenshots/documents.png, the original DocSearch interface", "from": { "repo": "Alphaguyasa/docsearch", "path": "docs/screenshots/documents.png"  } }
       ],
-      "links": [{ "label": "Source on GitHub", "href": "https://github.com/Alphaguyasa/docsearch" }],
+      "links": [{ "label": "Source on GitHub", "href": "https://github.com/Alphaguyasa/docsearch" },
+        { "label": "Case study", "href": "https://github.com/Alphaguyasa/docsearch/blob/main/docs/CASE_STUDY_DOCSEARCH.md" }],
       "facts": [
         { "path": "README.md", "quote": "91 human-reviewed questions" },
         { "path": "README.md", "quote": "One of four LLM judges is validated. `correctness` at Cohen's kappa 0.80 (random sample)" },

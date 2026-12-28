@@ -191,6 +191,16 @@ export const servicesPage = {
       more: { label: "Threat models and hardening work", href: "/security" },
     },
   ] satisfies ServicePackage[],
+  /** Work that is not a package of its own, with the case that shows it. */
+  also: {
+    title: "Answers from your own documents",
+    body: "A search that reads your PDFs, answers a question in plain words, and numbers every claim so you can open the page it came from. When the documents do not cover the question, it says so.",
+    project: "docsearch",
+    caseStudy: {
+      label: "How it was built and measured",
+      href: "https://github.com/Alphaguyasa/docsearch/blob/main/docs/CASE_STUDY_DOCSEARCH.md",
+    },
+  },
 };
 
 export type SecurityCase = {
