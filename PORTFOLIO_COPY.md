@@ -29,7 +29,7 @@ Selected work:
 - **ethiopic-text** (Shipped): Search and normalization for Ethiopic script. Zero runtime dependencies; the core is 0.49 KB gzipped.
 - **HU News** (Shipped): Haramaya University news app. Signed release APK committed to the repo.
 - **Security Scanner** (Completed): Automated web vulnerability scanner, similar to online pentesting platforms.
-- **Alpha Coin** (Completed): Token dashboard on the Internet Computer.
+- **Alpha Coin** (Paused): Token dashboard on the Internet Computer.
 - **Galmee Pharmacy** (In development): Stock and expiry tracking for pharmacies. Stock list colour-coded by how close each item is to expiry.
 - **Galmee Wholesale** (In development): Customer debt tracking for wholesalers. Customers are sorted by the amount they owe.
 - **Galmee Hotel** (In development): Room board and bookings for small hotels. A room board shows every room by day, coloured by status.
@@ -113,7 +113,7 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 
 - **Short:** Token dashboard on the Internet Computer. A Motoko token canister with Internet Identity sign-in: check a balance, claim tokens once per principal, and transfer to another principal..
 - **Long:** Explore wallet sign-in and token transfers on the Internet Computer. A Motoko token canister with Internet Identity sign-in: check a balance, claim tokens once per principal, and transfer to another principal.
-- **Status:** Completed · last commit 2026-11-18. Finished; work resumed in November 2026: safer transfer and claim, exact integer amounts, and a local-only network setting. Experimental software, not financial advice.
+- **Status:** Paused · last commit 2026-11-18. Frozen on purpose in November 2026, after a review that made transfer and claim safe and amounts exact. Only security maintenance continues. Experimental software, not financial advice.
 - **Skills:** Motoko, Next.js, TypeScript, Internet Identity
 - **Link:** https://github.com/Alphaguyasa/Alpha-digital-coin
 
@@ -217,7 +217,7 @@ I build software for places where the network fails: point of sale that keeps se
 - **ethiopic-text**: Search and normalization for Ethiopic script. Zero runtime dependencies; the core is 0.49 KB gzipped. (Shipped · npm 0.1.0 · last commit 2026-08-05) https://github.com/Alphaguyasa/ethiopic-text
 - **HU News**: Haramaya University news app. Signed release APK committed to the repo. (Shipped · last commit 2026-05-02) https://github.com/Alphaguyasa/HUnews
 - **Security Scanner**: Automated web vulnerability scanner, similar to online pentesting platforms. OWASP ZAP, Nuclei and Nikto behind one dashboard with JWT authentication and vulnerability tracking, deployed with Docker Compose.. (Completed · last commit 2026-05-12) https://github.com/vulnerability-scanner-website/Final-year-project
-- **Alpha Coin**: Token dashboard on the Internet Computer. A Motoko token canister with Internet Identity sign-in: check a balance, claim tokens once per principal, and transfer to another principal.. (Completed · last commit 2026-11-18) https://github.com/Alphaguyasa/Alpha-digital-coin
+- **Alpha Coin**: Token dashboard on the Internet Computer. A Motoko token canister with Internet Identity sign-in: check a balance, claim tokens once per principal, and transfer to another principal.. (Paused · last commit 2026-11-18) https://github.com/Alphaguyasa/Alpha-digital-coin
 - **Galmee Pharmacy**: Stock and expiry tracking for pharmacies. Stock list colour-coded by how close each item is to expiry. (In development · last commit 2026-12-28) https://galmee-pharmacy.vercel.app
 - **Galmee Wholesale**: Customer debt tracking for wholesalers. Customers are sorted by the amount they owe. (In development · last commit 2026-12-28) https://galmee-wholesale.vercel.app
 - **Galmee Hotel**: Room board and bookings for small hotels. A room board shows every room by day, coloured by status. (In development · last commit 2026-12-28) https://galmee-hotel.vercel.app
@@ -239,7 +239,7 @@ I build software for places where the network fails: point of sale that keeps se
 - **ethiopic-text**: Search and normalization for Ethiopic script. TypeScript. Shipped · npm 0.1.0 · last commit 2026-08-05.
 - **HU News**: Haramaya University news app. Flutter, Dart, WordPress REST API. Shipped · last commit 2026-05-02.
 - **Security Scanner**: Automated web vulnerability scanner, similar to online pentesting platforms. Next.js, Fastify, PostgreSQL, Docker, OWASP ZAP, Nuclei, Nikto. Completed · last commit 2026-05-12.
-- **Alpha Coin**: Token dashboard on the Internet Computer. Motoko, Next.js, TypeScript, Internet Identity. Completed · last commit 2026-11-18.
+- **Alpha Coin**: Token dashboard on the Internet Computer. Motoko, Next.js, TypeScript, Internet Identity. Paused · last commit 2026-11-18.
 - **Galmee Pharmacy**: Stock and expiry tracking for pharmacies. Next.js, Tailwind CSS, Supabase, Postgres RLS. In development · last commit 2026-12-28.
 - **Galmee Wholesale**: Customer debt tracking for wholesalers. Next.js, Tailwind CSS, Supabase, Postgres RLS. In development · last commit 2026-12-28.
 - **Galmee Hotel**: Room board and bookings for small hotels. Next.js, Tailwind CSS, Supabase, Postgres RLS. In development · last commit 2026-12-28.

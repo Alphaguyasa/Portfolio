@@ -270,9 +270,8 @@
       "name": "Alpha Coin",
       "tagline": "Token dashboard on the Internet Computer",
       "repo": "Alphaguyasa/Alpha-digital-coin",
-      "status": "completed",
-      "statusConfirmed": "Alpha, 2026-10-18",
-      "statusNote": "Finished; work resumed in November 2026: safer transfer and claim, exact integer amounts, and a local-only network setting. Experimental software, not financial advice.",
+      "status": "paused",
+      "statusNote": "Frozen on purpose in November 2026, after a review that made transfer and claim safe and amounts exact. Only security maintenance continues. Experimental software, not financial advice.",
       "featured": false,
       "platform": "Web + ICP canister",
       "stack": ["Motoko", "Next.js", "TypeScript", "Internet Identity"],
@@ -289,6 +288,8 @@
       "facts": [
         { "path": "README.md", "quote": "A token dashboard built on the Internet Computer Protocol (ICP) with Internet Identity authentication." },
         { "path": "README.md", "quote": "Experimental software, not financial advice." },
+        { "path": "README.md", "quote": "Development stopped on purpose in November 2026." },
+        { "path": "README.md", "quote": "Only security maintenance continues" },
         { "path": "ROADMAP.md", "quote": "R1. transfer and claim made safe" },
         { "path": "ROADMAP.md", "quote": "R3. Integer amounts in the frontend" },
         { "path": "ROADMAP.md", "quote": "only a local replica is accepted" }
