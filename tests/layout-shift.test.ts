@@ -17,8 +17,12 @@ describe("check:site layout shift", () => {
 
   it("fails a page over the limit and names what moved", () => {
     expect(layoutShiftProblem([shift(0.08, 100, "img.hero"), shift(0.05, 400, "section#about")])).toBe(
-      "layout shift 0.130 (needs 0.1 or less); moved: img.hero, section#about",
+      "layout shift 0.130 (needs 0.02 or less); moved: img.hero, section#about",
     );
+  });
+
+  it("fails a small shift that Core Web Vitals would still call good", () => {
+    expect(layoutShiftProblem([shift(0.034, 100, "main#main")])).toMatch(/^layout shift 0\.034/);
   });
 
   it("ignores shifts right after user input", () => {
@@ -29,7 +33,7 @@ describe("check:site layout shift", () => {
     // Two windows split by a gap of 1 s or more: each is 0.06, so CLS is 0.06.
     const split = [shift(0.03, 0), shift(0.03, 500), shift(0.03, 1600), shift(0.03, 2000)];
     expect(cumulativeLayoutShift(split).score).toBeCloseTo(0.06);
-    expect(layoutShiftProblem(split)).toBeNull();
+    expect(layoutShiftProblem(split, 0.06)).toBeNull();
     // A window closes once it spans 5 s even with no gap: shifts every 900 ms.
     const long = Array.from({ length: 8 }, (_, i) => shift(0.02, i * 900));
     expect(cumulativeLayoutShift(long).score).toBeCloseTo(0.12);

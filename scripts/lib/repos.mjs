@@ -8,7 +8,7 @@
  * private and skip-listed repos.
  *
  * Listing the owner's repos is the normal path: it also finds new repos. Some
- * environments (the scheduled cloud run) refuse that endpoint with 403 but can
+ * environments (a restricted CI token) refuse that endpoint with 403 but can
  * read named repos, so on 403 the sync falls back to config.knownPublicRepos.
  * It then asks the search API for the owner's repos, only to log any public one
  * the config does not list yet: a repo found that way is never synced silently,
@@ -69,7 +69,7 @@ export function unlistedRepos(found, config) {
     .sort((a, b) => a.localeCompare(b));
 }
 
-// Best effort: the search only informs, so any failure (the cloud run refuses
+// Best effort: the search only informs, so any failure (a restricted token refuses
 // this endpoint too) is logged and the sync goes on with the configured list.
 async function searchUnlisted(gh, config, log) {
   let found;

@@ -13,7 +13,7 @@
  *     link reaches, so the crawl alone would never check it
  *   - no horizontal scroll: at both widths, no page may be wider than the viewport
  *   - no layout shift: at both widths, every page's CLS (Core Web Vitals scoring,
- *     shifts after input ignored) must be 0.1 or less, as Lighthouse checks on two
+ *     shifts after input ignored) must be 0.02 or less; Lighthouse checks it on two
  *   - search metadata: every page has one title, one meta description and one
  *     canonical link to its own path on the site URL, none shared between pages
  *   - structured data: one valid JSON-LD block per page with the right url, none on the 404

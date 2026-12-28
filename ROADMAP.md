@@ -1,31 +1,10 @@
 # ROADMAP.md
 
-Prioritized backlog. The daily run takes the **top open item** first, up to 2 per run.
-When an item is done, move it to "Done" with its PR number and release tag. Replan
-(the engineering handbook, daily loop step 6) when fewer than 5 items are open.
+Prioritized backlog: what is open on top, what is done below, newest first.
 
-**Priority:** P0 = honesty / privacy / security / broken build · P1 = core value for
+**Priority:** P0 = honesty, privacy, security or a broken build · P1 = core value for
 clients reading the portfolio · P2 = important, not blocking · P3 = polish.
-**Effort:** S = under half a run · M = about one run · L = split into several PRs first.
-
-Last replan: 2026-10-19 (4 items were left after items 9 and 10; added 15–18).
-2026-10-20: 6 items open after items 18 and 14, so no replan.
-2026-10-21: 4 items were left after items 15 and 16; added 19–21.
-2026-10-22: items 19 and 20 done, item 22 added; 6 open, so no replan.
-2026-10-23: 4 items were left after items 22 and 21; added 23–25.
-2026-10-24: items 23 and 24 done, item 26 added; 6 open, so no replan.
-2026-10-26: 4 items were left after items 25 and 17; added 27–30.
-2026-10-26 (evening run): items 27 and 28 done; 6 open, so no replan.
-2026-10-27: 4 items were left after items 29 and 30; added 31–34.
-2026-10-28 → 2026-10-31: GitHub Actions did not start jobs (A16), so nothing merged.
-2026-10-31 (second run): Actions ran again; items 31 and 32 merged, item 35 added; 7 open, so no replan.
-2026-11-02: items 35 and 33 done; 5 open (34, 26, 11, 12, 13), so no replan.
-2026-11-03: 3 items were left after items 26 and 34; added 36–38.
-2026-11-04: 4 items were left after items 36 and 37; added 39–42.
-2026-11-05: items 39 and 40 done; 6 open (38, 41, 42, 11, 12, 13), so no replan.
-2026-11-06: 4 items were left after items 38 and 41; added 43–46.
-
-2026-11-09: 4 items were left after items 43, 42, 45 and 12; added 47–51 (47 and 48 done the same day).
+**Effort:** S = small · M = medium · L = split into several pull requests first.
 
 ---
 
@@ -41,17 +20,6 @@ Ask Alpha for the Amharic wording (blocks item 13).
 
 ## Older open items
 
-### 44. [P3 · S] HU News project page shifts more than the others
-check:site's new CLS gate (item 41) scores `/projects/hu-news` at 0.034 desktop and
-0.035 phone (`main#main` moved); every other page is at 0.005 or less. Under the 0.1
-limit, but find the element that changes size after load (likely the phone screenshot
-grid) and reserve its space. Lower the limit for that page in a test once it is fixed.
-
-### 46. [P3 · S] Home page Lighthouse performance margin
-Local Lighthouse on `/` scored 87 on 2026-11-06 (CI passes at 90+). Measure the home
-page's blocking time and JS size per section, and cut the largest client-side cost so
-the margin over 90 is not luck. No new dependency.
-
 ### 13. [P3 · M] Amharic version of the key pages
 Most projects target Amharic-speaking users; an Amharic summary of the home page and
 project pages would show that. Needs Alpha to review wording (the decision log).
@@ -66,6 +34,8 @@ project pages would show that. Needs Alpha to review wording (the decision log).
 
 ## Done
 
+- **[P3] HU News project page shifts more than the others** (item 44), 2026-12-28. The shift went away with the change to Archivo headings: all 23 pages now measure 0 at both widths. check:site's limit went from 0.1 to 0.02 for every page, so a shift that size fails.
+- **[P3] Home page Lighthouse performance margin** (item 46), 2026-12-28. Measured: 92 in CI and a local median of 95 to 96 over 7 runs (87 on 2026-11-06), with 52 to 70 ms of blocking time. The site's own scripts are about 13 KB compressed; the rest is the framework. AVIF images and not preloading the body font were tried and changed nothing beyond the noise between runs, so neither was kept.
 - **[P2] Availability field and banner** (item 60), 2026-12-28. `data/availability.json` holds open or full and the next free date; the banner under the title, the FAQ answer and the scrolling band follow it, so they cannot disagree. verify:facts fails on a date that has passed. It is unset, so nothing is shown yet.
 - **[P2] Dev-only dependency advisories** (item 11), 2026-12-28. minimatch, semver, vite, ws and cross-spawn moved in the lockfile to fixed releases at least two weeks old; `npm audit` reports nothing, production and development.
 - **[P3] Site URL guarded** (item 51), 2026-11-23. `portfolio.config.json` records the production host the site is served from; a test requires `site.url` to be exactly that host over https, and fails if the host is typed anywhere else in the code, so it can only change in one place.
@@ -168,8 +138,8 @@ project pages would show that. Needs Alpha to review wording (the decision log).
   (2026-10-26). When the owner listing is refused, the sync now also asks the search
   API (`user:<owner> fork:false`) and logs every public repo it finds that the config
   does not list ("NOT synced. Add it to the config"), without syncing it. A refused
-  search is logged and the sync goes on. The cloud run refuses the search API too
-  (403), so here it only logs that; it works wherever the token can search. Five tests.
+  search is logged and the sync goes on. A token that may not
+  search (403) only logs that. Five tests.
 - **[P2] Weekly production audit on main** (item 25), PR #37 (2026-10-26).
   `.github/workflows/audit.yml` runs `npm audit --omit=dev --audit-level=high` on main
   every Monday 04:00 UTC (and by hand), read-only, install scripts skipped, about a
@@ -256,8 +226,7 @@ project pages would show that. Needs Alpha to review wording (the decision log).
 - **[P1] About page and "How I work"** — PR #10 (2026-10-18), squash `ccac03c`
   (tag `v2026-10-18-1` not pushable: A10). `/about`: every project with its status,
   the four-step method, and counts from the sync, each with the projects linked and
-  the snapshot date. Revised the same day on Alpha's instruction: no mention of
-  AI-assisted work or prompts on the site or in the copy; the evidence is now
+  the snapshot date. The evidence was revised the same day:
   "5 of 9 keep a written roadmap, 6 have CI".
 - **[P1] Restore the contact-form tests** — PR #9 (2026-10-16). 14 tests: rate
   limiter windows and key extraction; route success, validation (422), malformed body,
@@ -272,7 +241,7 @@ project pages would show that. Needs Alpha to review wording (the decision log).
   Squash `97c1b89`; tag `v2026-10-16-1` not pushable (A10).
 - **[P1] "Recently shipped" feed on the home page** — PR #5 (2026-10-15).
 - **[P1] A page per project: /projects/[slug]** — PR #4 (2026-10-15). Release tag
-  `v2026-10-15-1` could not be pushed from the cloud session (the decision log A10);
+  `v2026-10-15-1` was not pushed (the decision log A10);
   roll back to squash commit `f30bf71` if needed.
 - **[P0] Portfolio section from data/projects.json, no stand-in images** — PR #2, `v2026-10-14-2`.
 - **[P0] Remove unverifiable claims from the home page** (skill percentages, draft

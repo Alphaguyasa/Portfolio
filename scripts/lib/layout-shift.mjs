@@ -5,8 +5,11 @@
  * this scores them the way Core Web Vitals does and decides.
  */
 
-/** Core Web Vitals' "good" CLS. */
-export const CLS_LIMIT = 0.1;
+/**
+ * Stricter than Core Web Vitals' "good" 0.1: every page measures 0, and the last real
+ * shift (0.034 on a project page) would have passed at 0.1.
+ */
+export const CLS_LIMIT = 0.02;
 /** A session window closes after a 1 s gap between shifts, or once it spans 5 s. */
 export const SESSION_GAP_MS = 1000;
 export const SESSION_MAX_MS = 5000;

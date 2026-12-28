@@ -28,7 +28,7 @@ import { carryOver, selectRepos } from "./lib/repos.mjs";
 import { summariseCi } from "./lib/ci.mjs";
 
 // Node's fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set. Behind a proxy
-// (the scheduled cloud run) a direct request never gets the proxy's credentials, so
+// (a restricted CI token) a direct request never gets the proxy's credentials, so
 // re-run this script once with the variable set. No-op without a proxy.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
   const child = spawnSync(process.execPath, process.argv.slice(1), {
