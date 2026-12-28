@@ -312,7 +312,7 @@ export const aboutPage = {
     },
   ],
   thisSite:
-    "This portfolio is built the same way. A scheduled job reads my public repos read-only and updates the project data; a CI check fails the build when any claim on this site has no matching quote in the repo it describes. The site's own repo is private, so this is a description rather than a link.",
+    "This portfolio is built the same way. A scheduled job reads my public repos read-only and updates the project data; a CI check fails the build when any claim on this site has no matching quote in the repo it describes.",
 } as const;
 
 /**

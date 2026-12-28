@@ -1,7 +1,7 @@
 name: CI
 
-# Runs on pull requests and on main. Not on every branch push: this repo is
-# private, so Actions minutes come out of the free 2,000/month allowance.
+# Runs on pull requests and on main, not on every branch push: a branch with an
+# open pull request would otherwise run everything twice.
 on:
   pull_request:
   push:

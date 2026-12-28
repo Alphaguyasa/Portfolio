@@ -84,7 +84,8 @@ describe("about page", () => {
     for (const stat of bioStats) expect(text).not.toContain(stat.label);
   });
 
-  it("does not link to the private portfolio repo", () => {
+  it("does not call this site's public repo private, and does not link to it", () => {
+    expect(aboutPage.thisSite).not.toMatch(/private/i);
     expect(html).not.toMatch(/github\.com\/Alphaguyasa\/Portfolio/i);
   });
 
