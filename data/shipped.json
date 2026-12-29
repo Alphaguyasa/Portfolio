@@ -3,6 +3,38 @@
     "project": "Meret",
     "slug": "meret",
     "kind": "pr",
+    "title": "Encrypt the records on the phone",
+    "date": "2026-12-29T07:52:14Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/110"
+  },
+  {
+    "project": "Mezgeb",
+    "slug": "mezgeb",
+    "kind": "pr",
+    "title": "feat: encrypt the ledger on the phone",
+    "date": "2026-12-29T07:24:47Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/98"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "pr",
+    "title": "Keep the app and the mesh running when the phone's storage is full",
+    "date": "2026-12-29T06:56:02Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/136"
+  },
+  {
+    "project": "NullChat",
+    "slug": "nullchat",
+    "kind": "tag",
+    "title": "v2026-12-29-1",
+    "date": "2026-12-29T00:00:00Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-29-1"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
     "title": "Roadmap: record the merge of the saved plots",
     "date": "2026-12-28T13:30:39Z",
     "url": "https://github.com/Alphaguyasa/Meret/pull/107"
@@ -126,37 +158,5 @@
     "title": "v2026-12-28-6",
     "date": "2026-12-28T00:00:00Z",
     "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-28-6"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Secret scan: pre-filter added lines with one grep",
-    "date": "2026-12-21T18:19:13Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/127"
-  },
-  {
-    "project": "Mezgeb",
-    "slug": "mezgeb",
-    "kind": "pr",
-    "title": "Secret scan: pre-filter added lines with one grep",
-    "date": "2026-12-21T18:19:10Z",
-    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/90"
-  },
-  {
-    "project": "Suq",
-    "slug": "suq",
-    "kind": "pr",
-    "title": "Secret scan: pre-filter added lines with one grep",
-    "date": "2026-12-21T18:15:02Z",
-    "url": "https://github.com/Alphaguyasa/Suq/pull/82"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Secret scan: pre-filter added lines with one grep",
-    "date": "2026-12-21T18:14:56Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/99"
   }
 ]

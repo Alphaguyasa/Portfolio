@@ -15,8 +15,7 @@
       "approach": "A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps. A JSON-defined rule engine parses them into a ledger. When no rule matches, the message goes to a review queue, and the shopkeeper teaches a new rule by highlighting the amount.",
       "results": [
         "375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module.",
-        "No INTERNET permission in either flavor, checked against the merged release manifest.",
-        "Release APK is 3.07 MB."
+        "No INTERNET permission in either flavor, checked against the merged release manifest."
       ],
       "learned": [
         "The parser scores 100.00% on its holdout (23/23), and the README says plainly that this is worth less than it looks: all samples come from 3 senders and 13 message templates from one person's account.",
@@ -45,7 +44,6 @@
       "links": [{ "label": "Source on GitHub", "href": "https://github.com/Alphaguyasa/Mezgeb" }],
       "facts": [
         { "path": "README.md", "quote": "375 unit tests on `play`, 382 on `direct`, 83 on `:parser`." },
-        { "path": "README.md", "quote": "Release APK size is 3.07 MB for both flavors." },
         { "path": "README.md", "quote": "Accuracy: 100.00% on the holdout (23/23)" },
         { "path": "README.md", "quote": "both splits come from the same 3 senders and 13 message templates, from one person's account" },
         { "path": "README.md", "quote": "Coverage is 36.1% instruction / 46.1% line, reported rather than gated" },
