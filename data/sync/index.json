@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2026-12-29T07:52:48.796Z",
+  "syncedAt": "2026-12-29T08:28:47.992Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -1136,15 +1136,16 @@
         "v2026-10-14-1"
       ],
       "ci": {
-        "workflow": "secret-scan",
+        "workflow": "CI, secret-scan",
         "workflows": [
+          "CI",
           "secret-scan"
         ],
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T13:30:41Z",
-        "headSha": "4c7058085e35607683e298b128f6d84fe84a7457"
+        "at": "2026-12-29T07:52:16Z",
+        "headSha": "9d7fb9ff0804d1449fb27d23a406e93b4627d1eb"
       },
       "mergedPulls": [
         {
@@ -1265,8 +1266,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-02T20:15:54Z",
-      "pushedAt": "2026-12-29T07:24:46Z",
-      "lastCommitAt": "2026-12-29T07:24:46Z",
+      "pushedAt": "2026-12-29T08:28:32Z",
+      "lastCommitAt": "2026-12-29T08:28:32Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-5",
@@ -1288,6 +1289,12 @@
         "headSha": "ec9346ffcb58288e4303f02049233187e3146965"
       },
       "mergedPulls": [
+        {
+          "number": 99,
+          "title": "Docs: the ledger is encrypted; CI reports APK size and coverage",
+          "mergedAt": "2026-12-29T08:28:32Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/99"
+        },
         {
           "number": 98,
           "title": "feat: encrypt the ledger on the phone",
@@ -1341,12 +1348,6 @@
           "title": "fix: tapping the reconcile reminder opens Reconcile (R49)",
           "mergedAt": "2026-11-06T05:29:58Z",
           "url": "https://github.com/Alphaguyasa/Mezgeb/pull/83"
-        },
-        {
-          "number": 77,
-          "title": "fix: a blank SMS row no longer ends the inbox import early (R45)",
-          "mergedAt": "2026-11-04T05:31:15Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/77"
         }
       ],
       "npm": null,

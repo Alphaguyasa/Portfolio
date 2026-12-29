@@ -14,13 +14,13 @@
       "problem": "Small shops in Ethiopia take payment through mobile money and bank apps, and the confirmations arrive as notifications nobody reconciles against who owes the shop.",
       "approach": "A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps. A JSON-defined rule engine parses them into a ledger. When no rule matches, the message goes to a review queue, and the shopkeeper teaches a new rule by highlighting the amount.",
       "results": [
-        "375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module.",
+        "745 unit tests on the Play flavor, 754 on the sideload flavor, 105 on the parser module.",
         "No INTERNET permission in either flavor, checked against the merged release manifest."
       ],
       "learned": [
         "The parser scores 100.00% on its holdout (23/23), and the README says plainly that this is worth less than it looks: all samples come from 3 senders and 13 message templates from one person's account.",
         "RECEIVE_SMS was carried for several sessions and then removed, because nothing used it. A restricted permission has to be justified, not kept just in case.",
-        "Coverage is 36.1% instruction / 46.1% line, reported rather than gated."
+        "Coverage is 68.7% instruction / 77.1% line, reported rather than gated."
       ],
       "caseStudy": [
         { "heading": "The Play Store constraint", "body": "The obvious way to build a payment ledger is to read the SMS inbox, and Google Play will not allow it: it grants the SMS permissions only to apps whose core purpose needs to be the default SMS handler, and a finance app reading payment confirmations is explicitly not eligible. Declaring the permission anyway, even dormant, gets the app rejected with a policy strike." },
@@ -43,10 +43,10 @@
       ],
       "links": [{ "label": "Source on GitHub", "href": "https://github.com/Alphaguyasa/Mezgeb" }],
       "facts": [
-        { "path": "README.md", "quote": "375 unit tests on `play`, 382 on `direct`, 83 on `:parser`." },
+        { "path": "README.md", "quote": "745 unit tests on `play`, 754 on `direct`, 105 on `:parser`" },
         { "path": "README.md", "quote": "Accuracy: 100.00% on the holdout (23/23)" },
         { "path": "README.md", "quote": "both splits come from the same 3 senders and 13 message templates, from one person's account" },
-        { "path": "README.md", "quote": "Coverage is 36.1% instruction / 46.1% line, reported rather than gated" },
+        { "path": "README.md", "quote": "Coverage is 68.7% instruction / 77.1% line, reported rather than gated" },
         { "path": "README.md", "quote": "No `android.permission.INTERNET`, in either flavor." },
         { "path": "README.md", "quote": "A finance app that wants to read payment confirmations is explicitly not an eligible use case" },
         { "path": "README.md", "quote": "the user grants notification access in system settings, sees exactly what they granted, and can revoke it in the same place." },

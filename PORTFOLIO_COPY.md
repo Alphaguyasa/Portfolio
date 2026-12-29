@@ -21,7 +21,7 @@ I'm Alpha, a full-stack and Android developer in Addis Ababa, Ethiopia. Most of 
 
 Selected work:
 
-- **Mezgeb** (In development): Offline mobile-money ledger for Ethiopian shops. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module.
+- **Mezgeb** (In development): Offline mobile-money ledger for Ethiopian shops. 745 unit tests on the Play flavor, 754 on the sideload flavor, 105 on the parser module.
 - **Suq** (In development): Offline-first point of sale and inventory. A sale writes to IndexedDB in one transaction and never touches the network.
 - **DocSearch → Not Alone** (In development): Cited answers from documents, now pivoting to a scripture app. 91 human-reviewed evaluation questions.
 - **NullChat** (In development): Peer-to-peer messaging with no network. 100 instrumented tests run in CI on an API 34 emulator.
@@ -48,7 +48,7 @@ How I work: 16 of my 19 listed projects keep a written roadmap and 17 have CI on
 #### Mezgeb: Offline mobile-money ledger for Ethiopian shops
 
 - **Short:** Offline mobile-money ledger for Ethiopian shops. A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps.
-- **Long:** Small shops in Ethiopia take payment through mobile money and bank apps, and the confirmations arrive as notifications nobody reconciles against who owes the shop. A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps. A JSON-defined rule engine parses them into a ledger. When no rule matches, the message goes to a review queue, and the shopkeeper teaches a new rule by highlighting the amount. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module. No INTERNET permission in either flavor, checked against the merged release manifest.
+- **Long:** Small shops in Ethiopia take payment through mobile money and bank apps, and the confirmations arrive as notifications nobody reconciles against who owes the shop. A notification listener captures payment notifications, because Google Play does not grant READ_SMS to finance apps. A JSON-defined rule engine parses them into a ledger. When no rule matches, the message goes to a review queue, and the shopkeeper teaches a new rule by highlighting the amount. 745 unit tests on the Play flavor, 754 on the sideload flavor, 105 on the parser module. No INTERNET permission in either flavor, checked against the merged release manifest.
 - **Status:** In development · last commit 2026-12-29. Under active development. Builds and tests pass in CI; not yet published on the Play Store.
 - **Skills:** Kotlin, Jetpack Compose, Room, Hilt, WorkManager
 - **Link:** https://github.com/Alphaguyasa/Mezgeb
@@ -209,7 +209,7 @@ I build software for places where the network fails: point of sale that keeps se
 
 ### Projects section
 
-- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. 375 unit tests on the Play flavor, 382 on the sideload flavor, 83 on the parser module. (In development · last commit 2026-12-29) https://github.com/Alphaguyasa/Mezgeb
+- **Mezgeb**: Offline mobile-money ledger for Ethiopian shops. 745 unit tests on the Play flavor, 754 on the sideload flavor, 105 on the parser module. (In development · last commit 2026-12-29) https://github.com/Alphaguyasa/Mezgeb
 - **Suq**: Offline-first point of sale and inventory. A sale writes to IndexedDB in one transaction and never touches the network. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/Suq
 - **DocSearch → Not Alone**: Cited answers from documents, now pivoting to a scripture app. 91 human-reviewed evaluation questions. (In development · last commit 2026-12-28) https://github.com/Alphaguyasa/docsearch
 - **NullChat**: Peer-to-peer messaging with no network. 100 instrumented tests run in CI on an API 34 emulator. (In development · last commit 2026-12-29) https://github.com/Alphaguyasa/NullChat
