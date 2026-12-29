@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2026-12-29T08:28:47.992Z",
+  "syncedAt": "2026-12-29T10:59:28.165Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -379,8 +379,7 @@
         "README.md",
         "docs/DESIGN.md",
         "docs/LINGUISTIC-REVIEW.md"
-      ],
-      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
+      ]
     },
     {
       "name": "galmee-clinic",
@@ -1105,8 +1104,7 @@
       ],
       "docs": [
         "README.md"
-      ],
-      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
+      ]
     },
     {
       "name": "Meret",
@@ -1285,8 +1283,8 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-29T07:24:49Z",
-        "headSha": "ec9346ffcb58288e4303f02049233187e3146965"
+        "at": "2026-12-29T08:28:35Z",
+        "headSha": "7632033112e36cc407df4bee2df30f9b02c9a94c"
       },
       "mergedPulls": [
         {
@@ -1768,8 +1766,7 @@
       ],
       "docs": [
         "README.md"
-      ],
-      "carriedOverFrom": "2026-12-28T11:32:41.496Z"
+      ]
     },
     {
       "name": "erko",
