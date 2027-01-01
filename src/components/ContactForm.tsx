@@ -34,6 +34,9 @@ export default function ContactForm() {
   );
   const [notice, setNotice] = useState("");
   // Honeypot: people never see or reach this field, form-filling bots usually fill it.
+  // On the page it must not be called "company" (the API's name for it): browsers fill
+  // that in from a saved address, even with autocomplete off, and the visitor's message
+  // would be dropped as a bot's.
   const [company, setCompany] = useState("");
 
   // "Ask for a quote" on /services links here as /?package=<id>#contact. Read once on
@@ -327,10 +330,10 @@ export default function ContactForm() {
       </div>
 
       <div aria-hidden className="absolute -left-[10000px] size-px overflow-hidden">
-        <label htmlFor={`${uid}-company`}>Company (leave this empty)</label>
+        <label htmlFor={`${uid}-leave-empty`}>Leave this empty</label>
         <input
-          id={`${uid}-company`}
-          name="company"
+          id={`${uid}-leave-empty`}
+          name="leave-empty"
           type="text"
           tabIndex={-1}
           autoComplete="off"
