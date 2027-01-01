@@ -4,15 +4,15 @@
  *   - link check: crawls every same-origin page from "/", fails on any non-2xx
  *     response and on any "#fragment" link with no matching id on its page
  *   - accessibility: runs axe-core (WCAG 2.1 A/AA rules) on every page and fails
- *     on serious or critical violations, at desktop and phone widths
+ *     on serious or critical violations, at desktop and two phone widths
  *   - security headers: every page must carry a Content-Security-Policy, and no
  *     page may log a CSP violation (a blocked script, style, font or image)
  *   - page errors: no uncaught exception and no console error (a failed hydration
  *     or a missing script shows up as one of these, not as a broken link)
  *   - 404 page: an unknown path must answer 404 with the not-found page, which no
  *     link reaches, so the crawl alone would never check it
- *   - no horizontal scroll: at both widths, no page may be wider than the viewport
- *   - no layout shift: at both widths, every page's CLS (Core Web Vitals scoring,
+ *   - no horizontal scroll: at every width, no page may be wider than the viewport
+ *   - no layout shift: at every width, every page's CLS (Core Web Vitals scoring,
  *     shifts after input ignored) must be 0.02 or less; Lighthouse checks it on two
  *   - search metadata: every page has one title, one meta description and one
  *     canonical link to its own path on the site URL, none shared between pages,
@@ -46,6 +46,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "phone", width: 375, height: 800 },
+  // A small phone, or a larger one set to a bigger display size.
+  { name: "small phone", width: 320, height: 640 },
 ];
 
 const NOT_FOUND_PATH = "/check-site-unknown-page";

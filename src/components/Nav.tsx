@@ -117,7 +117,9 @@ export default function Nav() {
         hidden={!open}
         className="absolute inset-x-0 top-full px-6 pt-3 xl:hidden"
       >
-        <div className="rounded-[28px] bg-white p-4 shadow-[0_18px_40px_rgba(0,0,0,.14)]">
+        {/* Scrolls by itself: the page behind is locked, and on a phone held sideways
+            the last links were below the edge with no way to reach them. */}
+        <div className="max-h-[calc(100dvh-8.5rem)] overflow-y-auto overscroll-contain rounded-[28px] bg-white p-4 shadow-[0_18px_40px_rgba(0,0,0,.14)]">
           <div className="flex flex-col">
             {navLinks.map((link) => (
               <a

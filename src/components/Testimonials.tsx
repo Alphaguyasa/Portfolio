@@ -22,7 +22,7 @@ export default function Testimonials() {
           {confirmedTestimonials.map((person) => (
             <li
               key={person.name}
-              className="rounded-[22px] bg-surface-alt px-8 py-7.5"
+              className="rounded-[22px] bg-surface-alt px-8 py-7.5 max-[359px]:px-5"
             >
               <figure>
                 <div className="flex items-center gap-5">
@@ -40,7 +40,7 @@ export default function Testimonials() {
                     <p className="mt-0.5 font-sans text-base text-muted">
                       {person.role}
                     </p>
-                    <p className="mt-2 flex items-center gap-1.5">
+                    <p className="mt-2 flex flex-wrap items-center gap-1.5">
                       <span className="flex gap-1.5" aria-hidden>
                         {Array.from({ length: 5 }, (_, i) => (
                           <Star key={i} className="text-accent" size={19} />
