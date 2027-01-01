@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Close, Menu } from "@/components/icons";
 import { Container, Logo } from "@/components/ui";
 import { navLinks } from "@/data/site";
+import { activeSection } from "@/lib/active-section";
 
 const sectionIds = navLinks.map((l) => l.href.slice(1));
 
@@ -14,29 +15,17 @@ export default function Nav() {
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const tops = sectionIds.flatMap((id) => {
+        const el = document.getElementById(id);
+        return el ? [{ id, top: el.getBoundingClientRect().top }] : [];
+      });
+      setActive(activeSection(tops, window.innerHeight * 0.4));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Highlight whichever section currently owns the top third of the viewport.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-96px 0px -55% 0px", threshold: [0.15, 0.5, 0.9] },
-    );
-
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
   }, []);
 
   // While the mobile sheet is open: lock body scroll, and close on Escape (focus goes back
