@@ -225,6 +225,14 @@ try {
       if (overflow) problems.push(`${pathname} [${vp.name}] ${overflow}`);
 
       const shifts = await page.evaluate(readLayoutShifts);
+      // Text at twice the size, as a reader with weak eyes sets it: nothing may be cut off.
+      if (vp.name === "phone") {
+        await page.evaluate(() => {
+          document.documentElement.style.fontSize = "200%";
+        });
+        const large = overflowProblem(await page.evaluate(measureOverflow));
+        if (large) problems.push(`${pathname} [${vp.name}, large text] ${large}`);
+      }
       if (!shifts) problems.push(`${pathname} [${vp.name}] layout shifts were not recorded`);
       else {
         const shift = layoutShiftProblem(shifts);

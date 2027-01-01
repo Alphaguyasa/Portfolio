@@ -14,11 +14,11 @@ function TimelineCard({
 }) {
   return (
     <div className="rounded-3xl bg-white px-7 py-8 xl:px-9 xl:py-[34px]">
-      <div className="flex items-center gap-4.5 border-b border-hairline pb-[22px]">
+      <div className="flex flex-wrap items-center gap-4.5 border-b border-hairline pb-[22px]">
         <span className="flex size-13 shrink-0 items-center justify-center rounded-full bg-accent text-white">
           {icon}
         </span>
-        <h3 className="font-display text-2xl font-bold xl:text-[30px]">
+        <h3 className="min-w-0 flex-1 basis-[6.5rem] font-display text-2xl font-bold xl:text-[30px]">
           {title}
         </h3>
       </div>
@@ -31,7 +31,7 @@ function TimelineCard({
               i > 0 ? "border-t border-hairline" : ""
             } ${i === rows.length - 1 ? "pb-0" : ""}`}
           >
-            <div>
+            <div className="min-w-0">
               <p className="font-display text-xl font-bold xl:text-2xl">
                 {row.title}
               </p>
@@ -64,7 +64,7 @@ export default function Education() {
           My <Accent>Education</Accent> &amp; <Accent>Work Experience</Accent>
         </SectionTitle>
 
-        <div className="mt-10 grid gap-8 text-left lg:grid-cols-2 xl:mt-12">
+        <div className="mt-10 grid grid-cols-1 gap-8 text-left lg:grid-cols-2 xl:mt-12">
           <TimelineCard
             icon={<GraduationCap size={24} />}
             title="Education"

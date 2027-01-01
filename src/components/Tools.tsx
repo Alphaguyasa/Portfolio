@@ -29,7 +29,7 @@ export default function Tools() {
               key={tool.name}
               className="rounded-b-[22px] rounded-t-[90px] bg-surface-alt px-2.5 pb-[22px] pt-[26px]"
             >
-              <span className="mx-auto flex size-24 items-center justify-center rounded-full bg-white">
+              <span className="mx-auto flex size-[96px] items-center justify-center rounded-full bg-white">
                 <BrandLogo name={tool.logo} size={44} />
               </span>
               <p className="mt-4 font-display text-xl font-bold xl:text-[22px]">

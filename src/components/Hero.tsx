@@ -89,7 +89,7 @@ export default function Hero() {
             {/* w-max is required: an absolutely-positioned box with only `left`
                 set shrinks to the space left of the container edge, which wraps
                 the labels. */}
-            <div className="absolute bottom-[22px] left-1/2 z-3 flex w-max -translate-x-1/2 gap-2 rounded-[60px] bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,.10)]">
+            <div className="absolute bottom-[22px] left-1/2 z-3 flex w-max max-w-full -translate-x-1/2 flex-wrap justify-center gap-2 rounded-[60px] bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,.10)]">
               <a
                 href="#projects"
                 className="group flex items-center gap-2 whitespace-nowrap rounded-[40px] bg-ink py-2.5 pl-4 pr-2.5 font-display text-base font-medium text-white sm:gap-3 sm:pl-5 sm:text-lg xl:gap-4 xl:pl-7 xl:text-[22px]"

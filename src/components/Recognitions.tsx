@@ -20,7 +20,7 @@ export default function Recognitions() {
           My <Accent>Recognitions</Accent> So Far
         </SectionTitle>
 
-        <ul className="mt-10 grid gap-6.5 text-left sm:grid-cols-2 xl:mt-12 xl:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-1 gap-6.5 text-left sm:grid-cols-2 xl:mt-12 xl:grid-cols-4">
           {recognitions.map((item, i) => {
             const Glyph = glyphs[item.icon];
             return (
