@@ -123,6 +123,7 @@ async function checkNotFound(vp) {
  * Clicks through the contact form on "/": an empty submit must show the errors and
  * move focus to the first field; a valid one, with /api/contact stubbed to answer
  * `unconfigured`, must say that nothing has been sent yet and give the typed message back.
+ * Before that, an answer that never comes must end in an error with the message still there.
  * The same form with a `sent` answer must then reach "Message sent". The stub means no email can be sent, even where a provider key is set. Headless Chromium
  * has no mail app, so the form's mailto hand-off is a no-op there (checked: no
  * navigation, no console error).
@@ -135,10 +136,12 @@ async function checkContactForm(vp) {
   let posted = null;
   let delivery = "unconfigured";
   await page.route("**/api/contact", async (route) => {
+    if (delivery === "hangs") return;
     posted = route.request().postDataJSON();
     await route.fulfill({ json: { ok: true, delivery } });
   });
   try {
+    await page.clock.install();
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Send Message" }) });
     const submit = form.getByRole("button", { name: "Send Message" });
@@ -157,6 +160,15 @@ async function checkContactForm(vp) {
     await form.getByLabel("Budget Range (USD)").selectOption({ index: 1 });
     await form.getByLabel("Country").fill("Ethiopia");
     await form.getByLabel("Your Message").fill("An automated check of the contact form.");
+
+    delivery = "hangs";
+    await submit.click();
+    await form.getByRole("button", { name: "Sending…" }).waitFor({ timeout: 10_000 });
+    await page.clock.fastForward(21_000);
+    await form.getByRole("alert").filter({ hasText: "Email me directly" }).waitFor({ timeout: 10_000 });
+    const typed = await form.getByLabel("Your Message").inputValue();
+    if (!typed.startsWith("An automated check")) fail("a connection that hangs lost the typed message");
+    delivery = "unconfigured";
     await submit.click();
 
     const handOff = page.getByRole("status").filter({ hasText: "Nothing has been sent yet" });

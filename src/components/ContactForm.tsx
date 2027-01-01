@@ -12,6 +12,9 @@ import {
 } from "@/lib/contact-schema";
 import { contactMailto, contactOutcome, failureNotice } from "@/lib/contact-outcome";
 
+/** Longer than the server waits for the mail provider, so its own answer comes first. */
+const ANSWER_LIMIT_MS = 20_000;
+
 const fieldClass =
   "w-full rounded-xl bg-white px-5 py-4.5 font-sans text-[17px] text-ink outline-none";
 const labelClass = "mb-2.5 block font-sans text-base font-semibold xl:text-[17px]";
@@ -96,9 +99,14 @@ export default function ContactForm() {
     setErrors({});
     setStatus("sending");
 
+    // A weak connection often does not fail, it hangs, and the button would say
+    // "Sending…" for minutes with no way to send again.
+    const limit = new AbortController();
+    const timer = setTimeout(() => limit.abort(), ANSWER_LIMIT_MS);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: limit.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, company }),
       });
@@ -126,6 +134,8 @@ export default function ContactForm() {
     } catch {
       setStatus("error");
       setNotice(failureNotice(site.email));
+    } finally {
+      clearTimeout(timer);
     }
   }
 
