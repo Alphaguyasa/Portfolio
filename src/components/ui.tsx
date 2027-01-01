@@ -87,7 +87,7 @@ export function CtaPill({
       </span>
     </>
   );
-  const classes = `group inline-flex shrink-0 items-center gap-3.5 rounded-[60px] bg-ink py-[7px] pl-0 pr-[7px] transition-shadow duration-200 hover:shadow-[0_10px_28px_rgba(0,0,0,.18)] ${className}`;
+  const classes = `group inline-flex max-w-full shrink-0 items-center gap-3.5 rounded-[60px] bg-ink py-[7px] pl-0 pr-[7px] transition-shadow duration-200 hover:shadow-[0_10px_28px_rgba(0,0,0,.18)] ${className}`;
 
   if (external) {
     return (
