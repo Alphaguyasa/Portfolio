@@ -25,6 +25,27 @@ export type ContactErrors = Partial<Record<keyof ContactFields, string>>;
 // Deliberately permissive: enough to catch typos, not enough to reject valid addresses.
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const oneLine = (value: unknown) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
+
+/**
+ * The fields of an untrusted body as clean text: anything that is not a string counts as
+ * empty, and the one-line fields hold no line breaks or stray spaces. The name goes into
+ * the email's subject and the address into its reply-to, and the mail provider refuses
+ * both with a space or a line break in the wrong place.
+ */
+export function normalizeContact(raw: object): ContactFields {
+  const fields = raw as Record<string, unknown>;
+  return {
+    name: oneLine(fields.name),
+    email: oneLine(fields.email),
+    phone: oneLine(fields.phone),
+    interest: oneLine(fields.interest),
+    budget: oneLine(fields.budget),
+    country: oneLine(fields.country),
+    message: typeof fields.message === "string" ? fields.message.trim() : "",
+  };
+}
+
 /** Shared by the form and the API route so the client can never post past validation. */
 export function validateContact(values: ContactFields): ContactErrors {
   const errors: ContactErrors = {};
@@ -33,12 +54,13 @@ export function validateContact(values: ContactFields): ContactErrors {
   else if (values.name.trim().length > 120) errors.name = "That name is too long.";
 
   if (!values.email.trim()) errors.email = "An email address is required.";
-  else if (!emailPattern.test(values.email.trim()))
+  else if (values.email.trim().length > 254 || !emailPattern.test(values.email.trim()))
     errors.email = "That doesn’t look like a valid email address.";
 
   if (!values.phone.trim()) errors.phone = "A phone number is required.";
   else if (values.phone.trim().length < 6)
     errors.phone = "That phone number looks too short.";
+  else if (values.phone.trim().length > 40) errors.phone = "That phone number looks too long.";
 
   if (!values.interest) errors.interest = "Pick what you’re interested in.";
   else if (!interestOptions.includes(values.interest as never))
@@ -49,6 +71,7 @@ export function validateContact(values: ContactFields): ContactErrors {
     errors.budget = "Pick one of the listed ranges.";
 
   if (!values.country.trim()) errors.country = "Which country are you in?";
+  else if (values.country.trim().length > 80) errors.country = "That country name is too long.";
 
   if (!values.message.trim()) errors.message = "Tell me a little about the project.";
   else if (values.message.trim().length < 10)

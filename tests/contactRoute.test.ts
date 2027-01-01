@@ -116,6 +116,39 @@ describe("POST /api/contact", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("sends the cleaned values: no stray spaces or line breaks in the subject and reply-to", async () => {
+    const response = await post({ ...valid, name: " Jane\r\nDoe ", email: " jane@company.com " });
+    expect(response.status).toBe(200);
+    const payload = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(payload.reply_to).toBe("jane@company.com");
+    expect(payload.subject).toBe(`Portfolio enquiry from Jane Doe (${valid.interest})`);
+    expect(payload.text).toContain("Name: Jane Doe\n");
+  });
+
+  it("treats a field that is not text as missing", async () => {
+    const response = await post({ ...valid, name: { toString: "x" }, message: ["a long enough message"] });
+    expect(response.status).toBe(422);
+    expect(Object.keys((await response.json()).errors)).toEqual(["name", "message"]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("limits the length of every one-line field", async () => {
+    const response = await post({
+      ...valid,
+      name: "n".repeat(121),
+      email: `${"e".repeat(250)}@company.com`,
+      phone: "1".repeat(41),
+      country: "c".repeat(81),
+    });
+    expect(response.status).toBe(422);
+    expect(Object.keys((await response.json()).errors)).toEqual(["name", "email", "phone", "country"]);
+  });
+
+  it("gives up on a mail provider that does not answer", async () => {
+    await post(valid);
+    expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
+  });
+
   it("rejects a malformed email", async () => {
     const response = await post({ ...valid, email: "jane[at]company" });
     expect(response.status).toBe(422);

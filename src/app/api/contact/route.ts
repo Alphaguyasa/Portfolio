@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import {
   formatContactBody,
+  normalizeContact,
   validateContact,
-  type ContactFields,
 } from "@/lib/contact-schema";
 import { clientKey, rateLimit } from "@/lib/rateLimit";
 import { MAX_BODY_BYTES, readCapped } from "@/lib/read-capped";
@@ -13,6 +13,8 @@ export const runtime = "nodejs";
 
 const MAX_PER_WINDOW = 5;
 const WINDOW_MS = 10 * 60 * 1000;
+/** A mail provider that never answers must not leave the visitor on "Sending…". */
+const SEND_TIMEOUT_MS = 10_000;
 
 /**
  * Accepts the contact form and emails it on via Resend.
@@ -58,8 +60,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Malformed request body." }, { status: 400 });
   }
 
-  const values = payload as ContactFields;
-  if (typeof values !== "object" || values === null) {
+  if (typeof payload !== "object" || payload === null) {
     return NextResponse.json({ error: "Malformed request body." }, { status: 400 });
   }
 
@@ -68,15 +69,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ delivery: "sent" }, { status: 200 });
   }
 
-  const errors = validateContact({
-    name: String(values.name ?? ""),
-    email: String(values.email ?? ""),
-    phone: String(values.phone ?? ""),
-    interest: String(values.interest ?? ""),
-    budget: String(values.budget ?? ""),
-    country: String(values.country ?? ""),
-    message: String(values.message ?? ""),
-  });
+  // Everything below uses the cleaned values, so what was checked is what is sent.
+  const values = normalizeContact(payload);
+  const errors = validateContact(values);
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ errors }, { status: 422 });
@@ -92,6 +87,7 @@ export async function POST(request: Request) {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
