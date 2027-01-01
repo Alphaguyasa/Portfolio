@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Close, Menu } from "@/components/icons";
 import { Container, Logo } from "@/components/ui";
 import { navLinks } from "@/data/site";
@@ -11,6 +11,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,19 +39,28 @@ export default function Nav() {
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll while the mobile sheet is open.
+  // While the mobile sheet is open: lock body scroll, and close on Escape (focus goes back
+  // to the button) or when the toggle disappears because the window became wide enough for
+  // the full bar. Without that, a rotated tablet keeps a locked page and no way to unlock it.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const onResize = () => {
+      if (toggle.current?.offsetParent === null) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   return (
     // At rest the bar sits on the hero's grey, as designed. Once scrolled it has to
@@ -98,6 +108,7 @@ export default function Nav() {
               Contact Me
             </a>
             <button
+              ref={toggle}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
