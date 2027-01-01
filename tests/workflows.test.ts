@@ -45,6 +45,17 @@ describe("registry signatures", () => {
   });
 });
 
+// The nightly commit deploys without starting CI, so its own run has to hold it back.
+describe("nightly data sync", () => {
+  it("runs the tests after the sync and before the commit", () => {
+    const sync = read("sync.yml");
+    const at = (text: string) => sync.indexOf(text);
+    expect(at("run: npm run sync")).toBeGreaterThan(0);
+    expect(at("run: npm test")).toBeGreaterThan(at("run: npm run sync"));
+    expect(at("git commit")).toBeGreaterThan(at("run: npm test"));
+  });
+});
+
 // A tag like `@v4` can be re-pointed to new code that then runs with the repo's
 // token; a full commit SHA cannot. The comment keeps the version readable.
 describe("third-party actions", () => {

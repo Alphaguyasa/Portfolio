@@ -39,6 +39,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run sync
 
+      # This commit goes straight to the live site and starts no CI run, so the honesty,
+      # privacy and copy tests have to pass here, on the new data.
+      - name: Test the new data
+        run: npm test
+
       - name: Commit the new snapshot
         run: |
           if git diff --quiet -- data PORTFOLIO_COPY.md && [ -z "$(git ls-files --others --exclude-standard -- data)" ]; then
