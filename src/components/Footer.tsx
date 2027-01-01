@@ -2,6 +2,10 @@ import Link from "next/link";
 import SubscribeField from "@/components/SubscribeField";
 import { Accent, Container, CtaPill, Logo, SocialLinks } from "@/components/ui";
 import { footerNav, site } from "@/data/site";
+import { syncedAt } from "@/lib/projects";
+
+/** The site is rebuilt from every daily sync, so its year is the current one. */
+const year = syncedAt.slice(0, 4);
 
 /** `basePath="/"` on pages other than home, so the section links point back to it. */
 export default function Footer({ basePath = "" }: { basePath?: string }) {
@@ -107,7 +111,7 @@ export default function Footer({ basePath = "" }: { basePath?: string }) {
       <div className="bg-ink py-5.5">
         <Container className="flex flex-col items-center gap-2 text-center font-sans text-base text-bar-text sm:flex-row sm:justify-between sm:text-left">
           <p>
-            Copyright © 2026 <span className="text-accent-bright">Alpha Guyasa.</span>{" "}
+            Copyright © {year} <span className="text-accent-bright">Alpha Guyasa.</span>{" "}
             All Rights Reserved.
           </p>
           <p>Built in Addis Ababa</p>

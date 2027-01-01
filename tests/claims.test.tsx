@@ -12,7 +12,7 @@ import AboutPage from "@/app/about/page";
 import SecurityPage from "@/app/security/page";
 import ServicesPage from "@/app/services/page";
 import Home from "@/app/page";
-import { projects } from "@/lib/projects";
+import { projects, syncedAt } from "@/lib/projects";
 import { buildCopy } from "../scripts/lib/copy.mjs";
 import syncData from "../data/sync/index.json";
 
@@ -73,6 +73,10 @@ describe("navigation", () => {
     expect(html).not.toContain('href="//');
     expect(html).toContain('href="/services"');
     expect(html).toContain('href="/#about"');
+  });
+
+  it("dates the copyright by the daily sync, not by a typed year", () => {
+    expect(renderToStaticMarkup(<Footer />)).toContain(`Copyright © ${syncedAt.slice(0, 4)}`);
   });
 });
 
