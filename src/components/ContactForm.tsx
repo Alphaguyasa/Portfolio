@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { budgetOptions, interestOptions, site } from "@/data/site";
 import {
   emptyContact,
@@ -28,7 +29,7 @@ export default function ContactForm() {
   const uid = useId();
   const [values, setValues] = useState<ContactFields>(emptyContact);
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto" | "error">(
     "idle",
   );
   const [notice, setNotice] = useState("");
@@ -45,6 +46,32 @@ export default function ContactForm() {
     setValues((prev) => prefillFromPackage(prev, id));
   }, []);
 
+  // The panel replaces the form and with it the focused button, so focus moves to the
+  // panel; otherwise keyboard and screen-reader users are dropped at the top of the page.
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "sent" || status === "mailto") panel.current?.focus();
+  }, [status]);
+
+  const focusField = (key: string) => document.getElementById(`${uid}-${key}`)?.focus();
+
+  // Move focus to the first problem so keyboard and screen-reader users land on it.
+  const showErrors = (found: ContactErrors) => {
+    flushSync(() => {
+      setErrors(found);
+      setStatus("idle");
+    });
+    focusField(Object.keys(found)[0]);
+  };
+
+  const backToForm = (field: string) => {
+    flushSync(() => {
+      setStatus("idle");
+      setNotice("");
+    });
+    focusField(field);
+  };
+
   const set = (key: keyof ContactFields) => (value: string) => {
     setValues((prev) => ({ ...prev, [key]: value }));
     // Clear a field's error as soon as the visitor starts fixing it.
@@ -59,11 +86,7 @@ export default function ContactForm() {
 
     const found = validateContact(values);
     if (Object.keys(found).length > 0) {
-      setErrors(found);
-      setStatus("idle");
-      // Move focus to the first problem so keyboard and screen-reader users land on it.
-      const firstKey = Object.keys(found)[0];
-      document.getElementById(`${uid}-${firstKey}`)?.focus();
+      showErrors(found);
       return;
     }
 
@@ -80,8 +103,7 @@ export default function ContactForm() {
       const outcome = contactOutcome(response.status, data, site.email);
 
       if (outcome.kind === "fieldErrors") {
-        setErrors(outcome.errors);
-        setStatus("idle");
+        showErrors(outcome.errors);
         return;
       }
       if (outcome.kind === "error") {
@@ -90,11 +112,13 @@ export default function ContactForm() {
         return;
       }
       if (outcome.kind === "mailto") {
+        // The values are kept: if no mail app opens, nothing the visitor typed is lost.
         window.location.href = contactMailto(values, site.email);
+        setStatus("mailto");
       } else {
         setValues(emptyContact);
+        setStatus("sent");
       }
-      setStatus("sent");
       setNotice(outcome.notice);
     } catch {
       setStatus("error");
@@ -102,13 +126,45 @@ export default function ContactForm() {
     }
   }
 
+  if (status === "mailto") {
+    return (
+      <div
+        ref={panel}
+        tabIndex={-1}
+        role="status"
+        className="rounded-[22px] bg-white p-10 text-center outline-none xl:p-14"
+      >
+        <p className="font-display text-2xl font-bold">One more step</p>
+        <p className="mx-auto mt-3 max-w-[420px] font-sans text-base leading-[1.6] text-muted">
+          {notice}
+        </p>
+        <p className="mx-auto mt-3 max-w-[420px] font-sans text-base leading-[1.6] text-muted">
+          No mail app? Write to{" "}
+          <a href={contactMailto(values, site.email)} className="inline-block font-semibold text-accent underline wrap-anywhere">
+            {site.email}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => backToForm("message")}
+          className="mt-6 rounded-[40px] bg-ink px-7 py-3.5 font-sans text-base font-semibold text-white"
+        >
+          Back to my message
+        </button>
+      </div>
+    );
+  }
+
   if (status === "sent") {
     return (
       <div
+        ref={panel}
+        tabIndex={-1}
         role="status"
-        className="rounded-[22px] bg-white p-10 text-center xl:p-14"
+        className="rounded-[22px] bg-white p-10 text-center outline-none xl:p-14"
       >
-        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent font-display text-2xl text-white">
+        <span aria-hidden className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent font-display text-2xl text-white">
           ✓
         </span>
         <p className="mt-5 font-display text-2xl font-bold">Message sent</p>
@@ -117,10 +173,7 @@ export default function ContactForm() {
         </p>
         <button
           type="button"
-          onClick={() => {
-            setStatus("idle");
-            setNotice("");
-          }}
+          onClick={() => backToForm("name")}
           className="mt-6 rounded-[40px] bg-ink px-7 py-3.5 font-sans text-base font-semibold text-white"
         >
           Send another

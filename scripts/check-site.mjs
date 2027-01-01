@@ -119,8 +119,8 @@ async function checkNotFound(vp) {
 /**
  * Clicks through the contact form on "/": an empty submit must show the errors and
  * move focus to the first field; a valid one, with /api/contact stubbed to answer
- * `unconfigured`, must reach "Message sent" with the mail-app notice. The stub
- * means no email can be sent, even where a provider key is set. Headless Chromium
+ * `unconfigured`, must say that nothing has been sent yet and give the typed message back.
+ * The same form with a `sent` answer must then reach "Message sent". The stub means no email can be sent, even where a provider key is set. Headless Chromium
  * has no mail app, so the form's mailto hand-off is a no-op there (checked: no
  * navigation, no console error).
  */
@@ -130,9 +130,10 @@ async function checkContactForm(vp) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
   let posted = null;
+  let delivery = "unconfigured";
   await page.route("**/api/contact", async (route) => {
     posted = route.request().postDataJSON();
-    await route.fulfill({ json: { ok: true, delivery: "unconfigured" } });
+    await route.fulfill({ json: { ok: true, delivery } });
   });
   try {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -155,12 +156,19 @@ async function checkContactForm(vp) {
     await form.getByLabel("Your Message").fill("An automated check of the contact form.");
     await submit.click();
 
-    const sent = page.getByRole("status").filter({ hasText: "Message sent" });
-    await sent.waitFor({ timeout: 10_000 });
-    if (!(await sent.textContent())?.includes("mail app")) fail("the sent state did not show the mail-app notice");
+    const handOff = page.getByRole("status").filter({ hasText: "Nothing has been sent yet" });
+    await handOff.waitFor({ timeout: 10_000 });
+    if (!(await handOff.evaluate((el) => el === document.activeElement))) fail("the mail-app notice did not take focus");
     if (new URL(page.url()).pathname !== "/") fail(`the mailto hand-off navigated to ${page.url()}`);
     if (!posted || posted.name !== "Check Site") fail("the valid submit did not post the form fields");
     if (posted && posted.company !== "") fail("the honeypot field was not posted empty");
+
+    await page.getByRole("button", { name: "Back to my message" }).click();
+    const kept = await form.getByLabel("Your Message").inputValue();
+    if (kept !== posted?.message) fail("going back from the mail-app notice lost the typed message");
+    delivery = "sent";
+    await submit.click();
+    await page.getByRole("status").filter({ hasText: "Message sent" }).waitFor({ timeout: 10_000 });
   } catch (err) {
     fail(String(err?.message ?? err).split("\n")[0]);
   } finally {
