@@ -69,13 +69,14 @@ export default function About() {
 
           <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label}>
-                <dd className="font-display text-3xl font-bold xl:text-[38px]">
-                  {stat.value}
-                </dd>
+              // The label comes first in the markup, as <dl> wants, and below the figure on screen.
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
                 <dt className="font-sans text-base text-muted xl:text-[17px]">
                   {stat.label}
                 </dt>
+                <dd className="font-display text-3xl font-bold xl:text-[38px]">
+                  {stat.value}
+                </dd>
               </div>
             ))}
           </dl>

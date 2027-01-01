@@ -39,27 +39,29 @@ export default function Services() {
                   isOpen ? "bg-ink text-white" : "bg-surface-alt text-ink"
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  className="flex w-full cursor-pointer items-center gap-5 px-6 py-6 text-left xl:gap-13 xl:px-[34px] xl:py-[30px]"
-                >
-                  <span className="font-display text-xl font-bold xl:min-w-12 xl:text-[26px]">
-                    {index}.
-                  </span>
-                  <span className="flex-1 font-display text-lg font-semibold sm:text-xl xl:text-[28px]">
-                    {service.title}
-                  </span>
-                  <span
-                    className={`flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
-                      isOpen ? "bg-accent text-white" : "bg-white text-ink"
-                    }`}
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="flex w-full cursor-pointer items-center gap-5 px-6 py-6 text-left xl:gap-13 xl:px-[34px] xl:py-[30px]"
                   >
-                    <ArrowUpRight size={18} />
-                  </span>
-                </button>
+                    <span className="font-display text-xl font-bold xl:min-w-12 xl:text-[26px]">
+                      {index}.
+                    </span>
+                    <span className="flex-1 font-display text-lg font-semibold sm:text-xl xl:text-[28px]">
+                      {service.title}
+                    </span>
+                    <span
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+                        isOpen ? "bg-accent text-white" : "bg-white text-ink"
+                      }`}
+                    >
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </button>
+                </h3>
 
                 <div
                   id={panelId}
