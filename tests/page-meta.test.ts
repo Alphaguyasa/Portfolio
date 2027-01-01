@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { duplicateProblems, metaProblems, notFoundMetaProblems, siteUrlFrom } from "../scripts/lib/page-meta.mjs";
+import { duplicateProblems, metaProblems, notFoundMetaProblems, shareProblems, siteUrlFrom } from "../scripts/lib/page-meta.mjs";
 import { site } from "../src/data/site";
 
 const SITE = "https://alpha-guy.vercel.app";
@@ -101,6 +101,21 @@ describe("check:site robots metadata", () => {
     expect(notFoundMetaProblems(notFound({ robots: ["index, follow"] }))).toEqual([
       'robots meta is "index, follow", want noindex',
     ]);
+  });
+});
+
+describe("check:site share text", () => {
+  const share = { "og:title": "Suq", "og:description": "Shops", "twitter:title": "Suq", "twitter:description": "Shops" };
+
+  it("passes a page that says the same on X as elsewhere", () => {
+    expect(shareProblems(share)).toEqual([]);
+  });
+
+  it("fails a page whose X card is the home page's, or empty", () => {
+    expect(shareProblems({ ...share, "twitter:title": "Alpha Guyasa" })).toEqual([
+      'twitter:title "Alpha Guyasa" differs from og:title "Suq"',
+    ]);
+    expect(shareProblems({ ...share, "twitter:description": "" })).toEqual(["no twitter:description"]);
   });
 });
 

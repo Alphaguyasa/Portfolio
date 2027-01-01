@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: project.problem,
     alternates: { canonical: projectPath(project) },
     openGraph: { title, description: project.problem, url: projectPath(project) },
+    // Without its own, a page inherits the home page's title and description on X.
+    twitter: { card: "summary_large_image", title, description: project.problem },
   };
 }
 

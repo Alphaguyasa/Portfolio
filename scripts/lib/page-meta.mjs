@@ -3,7 +3,8 @@
  * can pin them. Clients find the portfolio through search results and shared links,
  * so every crawled page needs exactly one non-empty <title>, one meta description
  * and one canonical link that points at its own path on the production site URL,
- * and no two pages may share a title, description or canonical. A crawled page must
+ * and no two pages may share a title, description or canonical. The X card says the same as
+ * the Open Graph one: a page that sets only one of them inherits the home page's other. A crawled page must
  * not say `noindex`. The not-found page is the opposite case: exactly one robots tag,
  * `noindex`, and no canonical, so a crawler gets one clear answer for an unknown URL.
  */
@@ -17,6 +18,12 @@ export function readPageMeta() {
     ),
     canonicals: [...document.querySelectorAll('link[rel="canonical"]')].map((el) => el.getAttribute("href") ?? ""),
     robots: [...document.querySelectorAll('meta[name="robots"]')].map((el) => el.getAttribute("content") ?? ""),
+    share: Object.fromEntries(
+      ["og:title", "og:description", "twitter:title", "twitter:description"].map((name) => [
+        name,
+        document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.getAttribute("content") ?? "",
+      ]),
+    ),
   };
 }
 
@@ -96,6 +103,16 @@ export function duplicateProblems(pages) {
     }
   }
   return found;
+}
+
+/** Problems with what a shared link shows: each field filled, and the same on X as elsewhere. */
+export function shareProblems(share) {
+  return ["title", "description"].flatMap((field) => {
+    const og = share[`og:${field}`].trim();
+    const x = share[`twitter:${field}`].trim();
+    if (!og || !x) return [`no ${og ? "twitter" : "og"}:${field}`];
+    return og === x ? [] : [`twitter:${field} "${x}" differs from og:${field} "${og}"`];
+  });
 }
 
 /** Problems with the not-found page's metadata: one `noindex` robots tag, no canonical. */

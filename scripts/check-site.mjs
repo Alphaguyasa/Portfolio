@@ -15,7 +15,8 @@
  *   - no layout shift: at both widths, every page's CLS (Core Web Vitals scoring,
  *     shifts after input ignored) must be 0.02 or less; Lighthouse checks it on two
  *   - search metadata: every page has one title, one meta description and one
- *     canonical link to its own path on the site URL, none shared between pages
+ *     canonical link to its own path on the site URL, none shared between pages,
+ *     and the same title and description on X as in every other link preview
  *   - structured data: one valid JSON-LD block per page with the right url, none on the 404
  *   - share image: every page names one og:image and one twitter:image on the site URL, and it is a 1200x630 PNG
  *   - sitemap: /sitemap.xml lists exactly the crawled pages, on the site URL
@@ -38,7 +39,7 @@ import { jsonLdProblems, notFoundJsonLdProblems, readJsonLdBlocks } from "./lib/
 import { ogImagePath, ogImageProblems, ogTagProblems, readOgImages, readTwitterImages } from "./lib/og-image.mjs";
 import { robotsProblems } from "./lib/robots.mjs";
 import { sitemapProblems, sitemapUrls } from "./lib/sitemap.mjs";
-import { duplicateProblems, metaProblems, notFoundMetaProblems, readPageMeta, siteUrlFrom } from "./lib/page-meta.mjs";
+import { duplicateProblems, metaProblems, notFoundMetaProblems, readPageMeta, shareProblems, siteUrlFrom } from "./lib/page-meta.mjs";
 
 const PORT = Number(process.env.PORT ?? 3123);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -232,6 +233,7 @@ try {
         const meta = await page.evaluate(readPageMeta);
         pageMeta[pathname] = meta;
         for (const m of metaProblems(meta, pathname, SITE_URL)) problems.push(`${pathname}: ${m}`);
+        for (const m of shareProblems(meta.share)) problems.push(`${pathname}: ${m}`);
         for (const m of jsonLdProblems(await page.evaluate(readJsonLdBlocks), meta.canonicals[0], SITE_URL)) {
           problems.push(`${pathname}: ${m}`);
         }
