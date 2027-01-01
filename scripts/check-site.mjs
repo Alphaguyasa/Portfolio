@@ -163,7 +163,7 @@ async function checkContactForm(vp) {
 
     delivery = "hangs";
     await submit.click();
-    await form.getByRole("button", { name: "Sending…" }).waitFor({ timeout: 10_000 });
+    await page.getByRole("button", { name: "Sending…" }).waitFor({ timeout: 10_000 });
     await page.clock.fastForward(21_000);
     await form.getByRole("alert").filter({ hasText: "Email me directly" }).waitFor({ timeout: 10_000 });
     const typed = await form.getByLabel("Your Message").inputValue();
