@@ -57,7 +57,7 @@ export default function ServicesPage() {
 
       <main id="main" className="pb-20">
         <Container>
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          <ul className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {servicesPage.packages.map((pkg) => {
               const headingId = `package-${pkg.id}`;
               return (

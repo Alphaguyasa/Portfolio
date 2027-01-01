@@ -18,7 +18,7 @@ export default function Testimonials() {
 
         {/* The mock shows three pagination bars for two quotes and wires none of
             them; dead controls are worse than none, so they are dropped. */}
-        <ul className="mt-10 grid gap-7 text-left lg:grid-cols-2 xl:mt-12">
+        <ul className="mt-10 grid grid-cols-1 gap-7 text-left lg:grid-cols-2 xl:mt-12">
           {confirmedTestimonials.map((person) => (
             <li
               key={person.name}
@@ -31,9 +31,9 @@ export default function Testimonials() {
                     alt={person.name}
                     width={88}
                     height={88}
-                    className="size-22 shrink-0 rounded-full object-cover"
+                    className="size-[88px] shrink-0 rounded-full object-cover"
                   />
-                  <figcaption className="flex-1">
+                  <figcaption className="min-w-0 flex-1">
                     <p className="font-display text-lg font-bold xl:text-[22px]">
                       {person.name}
                     </p>
@@ -41,7 +41,7 @@ export default function Testimonials() {
                       {person.role}
                     </p>
                     <p className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span className="flex gap-1.5" aria-hidden>
+                      <span className="flex flex-wrap gap-1.5" aria-hidden>
                         {Array.from({ length: 5 }, (_, i) => (
                           <Star key={i} className="text-accent" size={19} />
                         ))}

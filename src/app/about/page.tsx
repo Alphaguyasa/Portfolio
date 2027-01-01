@@ -66,14 +66,14 @@ function CiWall() {
         {known < rows.length &&
           ` ${rows.length - known} had only dependency-update jobs on their newest commit in the sync, so no build result is shown for them.`}
       </p>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((row) => (
           <li
             key={row.project.slug}
             data-ci={row.state}
             className={`flex flex-col gap-1.5 rounded-2xl bg-surface-alt p-4 ring-1 ${row.state === "failing" ? "ring-accent" : "ring-hairline"}`}
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <Link href={projectPath(row.project)} className="font-display text-base font-bold hover:text-accent">
                 {row.project.name}
               </Link>
@@ -147,7 +147,7 @@ export default function AboutPage() {
             <h2 id="what-i-build" className="font-display text-2xl font-bold tracking-[-0.4px] xl:text-[30px]">
               What I build
             </h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
                 <li key={project.slug}>
                   <Link
@@ -167,7 +167,7 @@ export default function AboutPage() {
             <h2 id="how-i-work" className="font-display text-2xl font-bold tracking-[-0.4px] xl:text-[30px]">
               How I work
             </h2>
-            <ol className="mt-5 grid gap-4 lg:grid-cols-2">
+            <ol className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {aboutPage.method.map((step, i) => (
                 <li key={step.title} className="flex gap-4 rounded-3xl bg-surface-alt p-5.5">
                   <span
@@ -176,7 +176,7 @@ export default function AboutPage() {
                   >
                     {i + 1}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold">{step.title}</h3>
                     <p className={`mt-1.5 ${prose}`}>{step.body}</p>
                   </div>
@@ -192,7 +192,7 @@ export default function AboutPage() {
             <p className={`mt-4 max-w-[760px] ${prose}`}>
               Counted from the GitHub sync of {formatDate(syncedAt)}, not typed in.
             </p>
-            <div className="mt-5 grid gap-4 lg:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="rounded-3xl bg-surface-alt p-5.5">
                 <Eyebrow>Written roadmaps</Eyebrow>
                 <p className="mt-3 font-sans text-base xl:text-[17px]">

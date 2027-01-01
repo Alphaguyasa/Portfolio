@@ -128,7 +128,7 @@ function StatusNote({ project }: { project: Project }) {
 function FeaturedRow({ project, imageFirst }: { project: Project; imageFirst: boolean }) {
   const image = project.images[0];
   return (
-    <article className="grid items-center gap-6 rounded-3xl bg-surface-alt p-5.5 lg:grid-cols-2 lg:gap-[34px]">
+    <article className="grid grid-cols-1 items-center gap-6 rounded-3xl bg-surface-alt p-5.5 lg:grid-cols-2 lg:gap-[34px]">
       {image ? (
         <div
           className={`relative h-[260px] overflow-hidden rounded-2xl sm:h-[340px] lg:h-[420px] ${
@@ -202,7 +202,7 @@ export default function Portfolio() {
             <FeaturedRow key={project.slug} project={project} imageFirst={i % 2 === 0} />
           ))}
 
-          <div className="grid gap-7 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
             {others.map((project) => (
               <HalfCard key={project.slug} project={project} />
             ))}
@@ -211,7 +211,7 @@ export default function Portfolio() {
           {privateProjects.length > 0 && (
             <div>
               <h3 className="font-display text-xl font-bold xl:text-[26px]">Private work</h3>
-              <ul className="mt-4 grid gap-7 lg:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-7 lg:grid-cols-2">
                 {privateProjects.map((p) => (
                   <li key={p.name} className="flex flex-col items-start gap-3 rounded-3xl bg-surface-alt p-5.5">
                     <StatusBadge status={p.status} />

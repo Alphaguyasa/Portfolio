@@ -18,7 +18,7 @@ export default function Notes() {
           <CtaPill href={site.github} label="Read All" className="self-start" />
         </div>
 
-        <ul className="mt-10 grid gap-6.5 sm:grid-cols-2 lg:grid-cols-3 xl:mt-11">
+        <ul className="mt-10 grid grid-cols-1 gap-6.5 sm:grid-cols-2 lg:grid-cols-3 xl:mt-11">
           {publishedNotes.map((note) => (
             <li key={note.title} className="relative rounded-[22px] bg-white p-6">
               <span

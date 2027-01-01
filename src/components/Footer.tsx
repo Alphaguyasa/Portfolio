@@ -23,7 +23,7 @@ export default function Footer({ basePath = "" }: { basePath?: string }) {
           />
         </div>
 
-        <div className="grid gap-10 py-10 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr] xl:pb-12">
+        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr] xl:pb-12">
           <div>
             <Logo />
             <p className="mt-4.5 max-w-[330px] font-sans text-base leading-[1.6] text-muted xl:text-[17px]">
@@ -80,7 +80,7 @@ export default function Footer({ basePath = "" }: { basePath?: string }) {
                   href={site.github}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-muted2 transition-colors duration-200 hover:text-accent"
+                  className="break-all text-muted2 transition-colors duration-200 hover:text-accent"
                 >
                   github.com/Alphaguyasa
                 </a>

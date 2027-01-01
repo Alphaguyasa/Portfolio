@@ -21,7 +21,7 @@ export default function Faq() {
           </SectionTitle>
         </div>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.6fr_1fr] xl:mt-11">
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.6fr_1fr] xl:mt-11">
           <div className="flex flex-col gap-3.5">
             {faqs.map((faq, i) => {
               const isOpen = open === i;

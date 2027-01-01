@@ -54,6 +54,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* A word too long for its box breaks: what hangs over the edge cannot be scrolled to. */
+  overflow-wrap: break-word;
 }
 
 ::selection {

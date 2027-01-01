@@ -15,7 +15,7 @@ export default function About() {
   ];
   return (
     <section id="about" className="bg-surface-alt py-20 xl:py-25">
-      <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         {/* Photo over the orange arch, with two floating cards */}
         <div className="relative mx-auto h-[420px] w-full max-w-[420px] lg:mx-0 lg:h-[500px] lg:max-w-none">
           <div className="absolute inset-y-0 inset-x-[14%] rounded-t-[200px] rounded-b-3xl bg-accent" />
@@ -41,7 +41,7 @@ export default function About() {
             <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-ink text-white">
               <Star size={16} />
             </span>
-            <span className="whitespace-nowrap font-sans text-[15px] font-semibold xl:text-[17px]">
+            <span className="font-sans text-[15px] font-semibold xl:text-[17px]">
               BSc Computer Science
             </span>
           </div>
@@ -84,7 +84,7 @@ export default function About() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href={`mailto:${site.email}`}
-              className="flex items-center gap-3.5 rounded-[40px] bg-white py-3 pl-3 pr-6 font-sans text-[15px] font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5 xl:text-[17px]"
+              className="flex max-w-full items-center gap-3.5 rounded-[40px] bg-white py-3 pl-3 pr-6 font-sans text-[15px] font-medium text-ink wrap-anywhere transition-transform duration-200 hover:-translate-y-0.5 xl:text-[17px]"
             >
               <span className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-accent text-white">
                 <Envelope size={19} />

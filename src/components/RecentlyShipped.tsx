@@ -32,7 +32,7 @@ export default function RecentlyShipped() {
           {items.map((item) => (
             <li
               key={item.url}
-              className="grid gap-1.5 py-4.5 font-sans sm:grid-cols-[120px_180px_minmax(0,1fr)] sm:items-baseline sm:gap-5"
+              className="grid grid-cols-1 gap-1.5 py-4.5 font-sans sm:grid-cols-[120px_180px_minmax(0,1fr)] sm:items-baseline sm:gap-5"
             >
               <time dateTime={item.date} className="text-sm text-muted">
                 {formatDate(item.date)}

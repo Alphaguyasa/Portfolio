@@ -187,7 +187,7 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="relative">
-      <div className="grid gap-5.5 sm:grid-cols-2 sm:gap-x-6.5">
+      <div className="grid grid-cols-1 gap-5.5 sm:grid-cols-2 sm:gap-x-6.5">
         <div>
           <label className={labelClass} htmlFor={`${uid}-name`}>
             Your Name *

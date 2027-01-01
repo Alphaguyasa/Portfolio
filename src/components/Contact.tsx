@@ -15,7 +15,7 @@ export default function Contact() {
           </SectionTitle>
         </div>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.55fr_1fr] xl:mt-11">
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.55fr_1fr] xl:mt-11">
           <ContactForm />
 
           <div className="overflow-hidden rounded-[22px]">
