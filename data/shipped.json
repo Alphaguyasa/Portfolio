@@ -1,162 +1,162 @@
 [
   {
-    "project": "Meret",
-    "slug": "meret",
+    "project": "DocSearch → Not Alone",
+    "slug": "docsearch",
     "kind": "pr",
-    "title": "Encrypt the records on the phone",
-    "date": "2026-12-29T07:52:14Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/110"
+    "title": "Keep the help card and a finished story when the connection breaks behind them",
+    "date": "2027-01-02T02:22:24Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/189"
   },
   {
     "project": "Mezgeb",
     "slug": "mezgeb",
     "kind": "pr",
-    "title": "feat: encrypt the ledger on the phone",
-    "date": "2026-12-29T07:24:47Z",
-    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/98"
+    "title": "fix: open after the phone lost its Keystore keys",
+    "date": "2027-01-02T02:19:34Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/119"
   },
   {
     "project": "NullChat",
     "slug": "nullchat",
     "kind": "pr",
-    "title": "Keep the app and the mesh running when the phone's storage is full",
-    "date": "2026-12-29T06:56:02Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/136"
+    "title": "An app whose Keystore key is gone opens again",
+    "date": "2027-01-02T02:04:19Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/156"
   },
   {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "tag",
-    "title": "v2026-12-29-1",
-    "date": "2026-12-29T00:00:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-29-1"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
+    "project": "Suq",
+    "slug": "suq",
     "kind": "pr",
-    "title": "Roadmap: record the merge of the saved plots",
-    "date": "2026-12-28T13:30:39Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/107"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Saved plots: list, map outlines, GeoJSON export, and the size of a timad",
-    "date": "2026-12-28T13:29:04Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/101"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Build map packs in a workflow",
-    "date": "2026-12-28T13:10:13Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/104"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "December dependency updates",
-    "date": "2026-12-28T13:08:58Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/103"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Signed release workflow",
-    "date": "2026-12-28T13:05:18Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/102"
-  },
-  {
-    "project": "Meret",
-    "slug": "meret",
-    "kind": "pr",
-    "title": "Measure a plot by walking its boundary",
-    "date": "2026-12-28T12:58:12Z",
-    "url": "https://github.com/Alphaguyasa/Meret/pull/100"
-  },
-  {
-    "project": "NullChat",
-    "slug": "nullchat",
-    "kind": "pr",
-    "title": "Split the sending path out of MeshCoordinator",
-    "date": "2026-12-28T12:44:01Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/133"
+    "title": "A setup that was interrupted goes on instead of leaving a till without an owner PIN",
+    "date": "2027-01-02T01:47:05Z",
+    "url": "https://github.com/Alphaguyasa/Suq/pull/103"
   },
   {
     "project": "DocSearch → Not Alone",
     "slug": "docsearch",
     "kind": "pr",
-    "title": "Enforce the CSP, deploy through Vercel's Git connection, and tell the DocSearch story",
-    "date": "2026-12-28T12:25:17Z",
-    "url": "https://github.com/Alphaguyasa/docsearch/pull/169"
+    "title": "The bot answers when the database is away",
+    "date": "2027-01-02T01:38:18Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/188"
   },
   {
     "project": "Mezgeb",
     "slug": "mezgeb",
     "kind": "pr",
-    "title": "fix: flag payments an older build recorded twice from one message",
-    "date": "2026-12-28T12:25:13Z",
-    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/94"
+    "title": "A backup no longer closes the app on a full phone or one without a file picker",
+    "date": "2027-01-02T01:34:49Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/118"
   },
   {
     "project": "NullChat",
     "slug": "nullchat",
     "kind": "pr",
-    "title": "Keep chats, images and contacts out of Google backup",
-    "date": "2026-12-28T12:25:03Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/129"
+    "title": "Sending a picture or saving a chat without the system's pickers no longer closes the app",
+    "date": "2027-01-02T01:26:05Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/pull/155"
   },
   {
-    "project": "NullChat",
-    "slug": "nullchat",
+    "project": "Meret",
+    "slug": "meret",
     "kind": "pr",
-    "title": "Bump Compose BOM 2026.12, core 1.20.0 and biometric 1.4.0",
-    "date": "2026-12-28T12:14:48Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/134"
+    "title": "Importing a map pack on a phone without a file picker no longer closes the app",
+    "date": "2027-01-02T01:17:31Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/124"
+  },
+  {
+    "project": "Suq",
+    "slug": "suq",
+    "kind": "pr",
+    "title": "The owner's phone reaches the owner view without being set up as a till",
+    "date": "2027-01-02T01:13:43Z",
+    "url": "https://github.com/Alphaguyasa/Suq/pull/102"
+  },
+  {
+    "project": "DocSearch → Not Alone",
+    "slug": "docsearch",
+    "kind": "pr",
+    "title": "Keep what is written before the page's script has arrived",
+    "date": "2027-01-02T00:58:54Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/187"
   },
   {
     "project": "Mezgeb",
     "slug": "mezgeb",
     "kind": "pr",
-    "title": "fix: payments that arrive during a demo go into the real ledger",
-    "date": "2026-12-28T12:14:40Z",
-    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/91"
+    "title": "A clock that was ahead no longer silences the capture and backup warnings",
+    "date": "2027-01-02T00:55:15Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/117"
   },
   {
-    "project": "NullChat",
-    "slug": "nullchat",
+    "project": "Meret",
+    "slug": "meret",
     "kind": "pr",
-    "title": "README screenshots, rendered from the app's own screens",
-    "date": "2026-12-28T12:05:12Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/132"
+    "title": "The recording's duration survives a corrected clock",
+    "date": "2027-01-02T00:37:27Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/123"
   },
   {
-    "project": "NullChat",
-    "slug": "nullchat",
+    "project": "Suq",
+    "slug": "suq",
     "kind": "pr",
-    "title": "Bump the build tooling and libraries, Kotlin held at 2.4",
-    "date": "2026-12-28T12:00:07Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/130"
+    "title": "Ask for the PIN again after the clock was set back",
+    "date": "2027-01-02T00:28:02Z",
+    "url": "https://github.com/Alphaguyasa/Suq/pull/101"
   },
   {
-    "project": "NullChat",
-    "slug": "nullchat",
+    "project": "DocSearch → Not Alone",
+    "slug": "docsearch",
     "kind": "pr",
-    "title": "Turn an in-range alert off from its notification",
-    "date": "2026-12-28T11:57:54Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/pull/131"
+    "title": "Help and stories no longer wait on a connection that hangs",
+    "date": "2027-01-02T00:22:54Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/186"
+  },
+  {
+    "project": "Mezgeb",
+    "slug": "mezgeb",
+    "kind": "pr",
+    "title": "Notifications and the PDF follow the language chosen in the app",
+    "date": "2027-01-02T00:11:27Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/116"
   },
   {
     "project": "NullChat",
     "slug": "nullchat",
     "kind": "tag",
-    "title": "v2026-12-28-6",
-    "date": "2026-12-28T00:00:00Z",
-    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2026-12-28-6"
+    "title": "v2027-01-02-6",
+    "date": "2027-01-02T00:00:00Z",
+    "url": "https://github.com/Alphaguyasa/NullChat/tree/v2027-01-02-6"
+  },
+  {
+    "project": "Meret",
+    "slug": "meret",
+    "kind": "pr",
+    "title": "Leaving the map while tiles load no longer closes the app",
+    "date": "2027-01-01T23:53:32Z",
+    "url": "https://github.com/Alphaguyasa/Meret/pull/122"
+  },
+  {
+    "project": "Suq",
+    "slug": "suq",
+    "kind": "pr",
+    "title": "Open the till and keep syncing on Wi-Fi that hangs",
+    "date": "2027-01-01T23:43:35Z",
+    "url": "https://github.com/Alphaguyasa/Suq/pull/100"
+  },
+  {
+    "project": "DocSearch → Not Alone",
+    "slug": "docsearch",
+    "kind": "pr",
+    "title": "Help opens on a connection that hangs, and in the chosen language",
+    "date": "2027-01-01T23:16:16Z",
+    "url": "https://github.com/Alphaguyasa/docsearch/pull/185"
+  },
+  {
+    "project": "Mezgeb",
+    "slug": "mezgeb",
+    "kind": "pr",
+    "title": "fix(import): read the inbox again after a restore, and past a message dated in the future",
+    "date": "2027-01-01T23:10:38Z",
+    "url": "https://github.com/Alphaguyasa/Mezgeb/pull/115"
   }
 ]

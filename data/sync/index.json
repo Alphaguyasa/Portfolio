@@ -1,6 +1,6 @@
 {
   "owner": "Alphaguyasa",
-  "syncedAt": "2027-01-01T11:06:44.448Z",
+  "syncedAt": "2027-01-02T10:25:10.547Z",
   "repos": [
     {
       "name": "Alpha-digital-coin",
@@ -164,15 +164,15 @@
         "TypeScript",
         "CSS",
         "PLpgSQL",
+        "JavaScript",
         "Shell",
         "Python",
-        "JavaScript",
         "HTML"
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T21:55:03Z",
-      "pushedAt": "2026-12-28T12:25:16Z",
-      "lastCommitAt": "2026-12-28T12:25:16Z",
+      "pushedAt": "2027-01-02T02:22:24Z",
+      "lastCommitAt": "2027-01-02T02:22:23Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-4",
@@ -191,69 +191,69 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T13:27:19Z",
-        "headSha": "29f025aa6229d6add170c566d10eceee5a40a935"
+        "at": "2027-01-02T02:22:26Z",
+        "headSha": "c2dd667483ecc06f38557301e31350a968e06b7c"
       },
       "mergedPulls": [
         {
-          "number": 169,
-          "title": "Enforce the CSP, deploy through Vercel's Git connection, and tell the DocSearch story",
-          "mergedAt": "2026-12-28T12:25:17Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/169"
+          "number": 189,
+          "title": "Keep the help card and a finished story when the connection breaks behind them",
+          "mergedAt": "2027-01-02T02:22:24Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/189"
         },
         {
-          "number": 168,
-          "title": "Secret scan: pre-filter added lines with one grep",
-          "mergedAt": "2026-12-21T18:14:53Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/168"
+          "number": 188,
+          "title": "The bot answers when the database is away",
+          "mergedAt": "2027-01-02T01:38:18Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/188"
         },
         {
-          "number": 167,
-          "title": "CI: CodeQL code scanning",
-          "mergedAt": "2026-12-20T13:34:35Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/167"
+          "number": 187,
+          "title": "Keep what is written before the page's script has arrived",
+          "mergedAt": "2027-01-02T00:58:54Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/187"
         },
         {
-          "number": 166,
-          "title": "Add a \"Share this story\" button under bot answers",
-          "mergedAt": "2026-11-23T10:02:05Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/166"
+          "number": 186,
+          "title": "Help and stories no longer wait on a connection that hangs",
+          "mergedAt": "2027-01-02T00:22:54Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/186"
         },
         {
-          "number": 165,
-          "title": "Plan the next milestone in the roadmap",
-          "mergedAt": "2026-11-14T07:15:33Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/165"
+          "number": 185,
+          "title": "Help opens on a connection that hangs, and in the chosen language",
+          "mergedAt": "2027-01-01T23:16:16Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/185"
         },
         {
-          "number": 164,
-          "title": "Turn on the set-state-in-effect lint rule",
-          "mergedAt": "2026-11-14T07:12:59Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/164"
+          "number": 184,
+          "title": "Morning stories: nobody loses the day when Telegram is down or the list is long",
+          "mergedAt": "2027-01-01T22:20:43Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/184"
         },
         {
-          "number": 163,
-          "title": "Apply in-range updates to the Anthropic SDK and Tailwind",
-          "mergedAt": "2026-11-09T02:33:23Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/163"
+          "number": 183,
+          "title": "Offline, treat a distress signal as the server does when it cannot be sure",
+          "mergedAt": "2027-01-01T21:34:09Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/183"
         },
         {
-          "number": 162,
-          "title": "Stop reading refs while rendering and turn on the refs lint rule",
-          "mergedAt": "2026-11-09T02:28:13Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/162"
+          "number": 182,
+          "title": "Keep the Help button on screen with large text, and on 360 pixel phones",
+          "mergedAt": "2027-01-01T20:59:41Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/182"
         },
         {
-          "number": 161,
-          "title": "Read the clock once on the stats page and turn on the purity lint rule",
-          "mergedAt": "2026-11-09T02:24:11Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/161"
+          "number": 181,
+          "title": "Notice danger in Tigrinya",
+          "mergedAt": "2027-01-01T19:52:28Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/181"
         },
         {
-          "number": 160,
-          "title": "Update three and its types to 0.187",
-          "mergedAt": "2026-11-09T02:19:45Z",
-          "url": "https://github.com/Alphaguyasa/docsearch/pull/160"
+          "number": 180,
+          "title": "Notice danger in Afaan Oromo and in Amharic typed in Latin letters",
+          "mergedAt": "2027-01-01T19:31:04Z",
+          "url": "https://github.com/Alphaguyasa/docsearch/pull/180"
         }
       ],
       "npm": null,
@@ -1125,8 +1125,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-09T13:40:40Z",
-      "pushedAt": "2027-01-01T02:02:23Z",
-      "lastCommitAt": "2026-12-29T07:52:13Z",
+      "pushedAt": "2027-01-02T01:17:30Z",
+      "lastCommitAt": "2027-01-02T01:17:30Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-3",
@@ -1142,69 +1142,69 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-29T07:52:16Z",
-        "headSha": "9d7fb9ff0804d1449fb27d23a406e93b4627d1eb"
+        "at": "2027-01-02T01:17:33Z",
+        "headSha": "541e9916dc90f245f6d3002e63e0966a54599a46"
       },
       "mergedPulls": [
         {
-          "number": 110,
-          "title": "Encrypt the records on the phone",
-          "mergedAt": "2026-12-29T07:52:14Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/110"
+          "number": 124,
+          "title": "Importing a map pack on a phone without a file picker no longer closes the app",
+          "mergedAt": "2027-01-02T01:17:31Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/124"
         },
         {
-          "number": 107,
-          "title": "Roadmap: record the merge of the saved plots",
-          "mergedAt": "2026-12-28T13:30:39Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/107"
+          "number": 123,
+          "title": "The recording's duration survives a corrected clock",
+          "mergedAt": "2027-01-02T00:37:27Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/123"
         },
         {
-          "number": 101,
-          "title": "Saved plots: list, map outlines, GeoJSON export, and the size of a timad",
-          "mergedAt": "2026-12-28T13:29:04Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/101"
+          "number": 122,
+          "title": "Leaving the map while tiles load no longer closes the app",
+          "mergedAt": "2027-01-01T23:53:32Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/122"
         },
         {
-          "number": 104,
-          "title": "Build map packs in a workflow",
-          "mergedAt": "2026-12-28T13:10:13Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/104"
+          "number": 121,
+          "title": "fix: with location switched off the last position is marked as old at once, also while recording",
+          "mergedAt": "2027-01-01T22:45:46Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/121"
         },
         {
-          "number": 103,
-          "title": "December dependency updates",
-          "mergedAt": "2026-12-28T13:08:58Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/103"
+          "number": 120,
+          "title": "fix: a position is no longer shown as live once the GPS signal is gone",
+          "mergedAt": "2027-01-01T22:39:30Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/120"
         },
         {
-          "number": 102,
-          "title": "Signed release workflow",
-          "mergedAt": "2026-12-28T13:05:18Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/102"
+          "number": 119,
+          "title": "fix: the measuring panel never covers the cross and breaks no word",
+          "mergedAt": "2027-01-01T21:57:43Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/119"
         },
         {
-          "number": 100,
-          "title": "Measure a plot by walking its boundary",
-          "mergedAt": "2026-12-28T12:58:12Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/100"
+          "number": 118,
+          "title": "fix: the recording's figures fit at large font sizes",
+          "mergedAt": "2027-01-01T21:19:48Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/118"
         },
         {
-          "number": 99,
-          "title": "Secret scan: pre-filter added lines with one grep",
-          "mergedAt": "2026-12-21T18:14:56Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/99"
+          "number": 117,
+          "title": "fix: a full phone no longer ends a recording in a crash loop",
+          "mergedAt": "2027-01-01T20:11:16Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/117"
         },
         {
-          "number": 97,
-          "title": "Roadmap: record the merge of item 40b (#96)",
-          "mergedAt": "2026-11-23T01:18:23Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/97"
+          "number": 116,
+          "title": "Onboarding: notifications refused twice can still be allowed",
+          "mergedAt": "2027-01-01T19:12:15Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/116"
         },
         {
-          "number": 96,
-          "title": "Walk the perimeter: feed the recording's fixes into the ring draft (roadmap item 40b)",
-          "mergedAt": "2026-11-23T01:17:56Z",
-          "url": "https://github.com/Alphaguyasa/Meret/pull/96"
+          "number": 115,
+          "title": "Map tab: always lead to the map",
+          "mergedAt": "2027-01-01T18:20:03Z",
+          "url": "https://github.com/Alphaguyasa/Meret/pull/115"
         }
       ],
       "npm": null,
@@ -1264,8 +1264,8 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-08-02T20:15:54Z",
-      "pushedAt": "2026-12-29T08:28:32Z",
-      "lastCommitAt": "2026-12-29T08:28:32Z",
+      "pushedAt": "2027-01-02T02:19:34Z",
+      "lastCommitAt": "2027-01-02T02:19:34Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-5",
@@ -1283,69 +1283,69 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-29T08:28:35Z",
-        "headSha": "7632033112e36cc407df4bee2df30f9b02c9a94c"
+        "at": "2027-01-02T02:19:37Z",
+        "headSha": "6298229b70357ec0edb6c5ef9f18e05020f2bcce"
       },
       "mergedPulls": [
         {
-          "number": 99,
-          "title": "Docs: the ledger is encrypted; CI reports APK size and coverage",
-          "mergedAt": "2026-12-29T08:28:32Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/99"
+          "number": 119,
+          "title": "fix: open after the phone lost its Keystore keys",
+          "mergedAt": "2027-01-02T02:19:34Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/119"
         },
         {
-          "number": 98,
-          "title": "feat: encrypt the ledger on the phone",
-          "mergedAt": "2026-12-29T07:24:47Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/98"
+          "number": 118,
+          "title": "A backup no longer closes the app on a full phone or one without a file picker",
+          "mergedAt": "2027-01-02T01:34:49Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/118"
         },
         {
-          "number": 96,
-          "title": "build: drop the Kotlin source-set opt-out KSP no longer needs",
-          "mergedAt": "2026-12-28T12:58:16Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/96"
+          "number": 117,
+          "title": "A clock that was ahead no longer silences the capture and backup warnings",
+          "mergedAt": "2027-01-02T00:55:15Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/117"
         },
         {
-          "number": 95,
-          "title": "docs: sales sheet in English and Amharic",
-          "mergedAt": "2026-12-28T12:44:14Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/95"
+          "number": 116,
+          "title": "Notifications and the PDF follow the language chosen in the app",
+          "mergedAt": "2027-01-02T00:11:27Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/116"
         },
         {
-          "number": 93,
-          "title": "chore: December dependency updates, and a CI check that nothing brings in a network",
-          "mergedAt": "2026-12-28T12:44:04Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/93"
+          "number": 115,
+          "title": "fix(import): read the inbox again after a restore, and past a message dated in the future",
+          "mergedAt": "2027-01-01T23:10:38Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/115"
         },
         {
-          "number": 94,
-          "title": "fix: flag payments an older build recorded twice from one message",
-          "mergedAt": "2026-12-28T12:25:13Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/94"
+          "number": 114,
+          "title": "fix(review): saving a rule on a full phone no longer closes the app",
+          "mergedAt": "2027-01-01T22:14:41Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/114"
         },
         {
-          "number": 92,
-          "title": "ci: signed release workflow, and current versions of the build actions",
-          "mergedAt": "2026-12-28T12:14:44Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/92"
+          "number": 113,
+          "title": "fix(reconcile): a corrected figure is checked before the period closes on the old one",
+          "mergedAt": "2027-01-01T20:43:32Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/113"
         },
         {
-          "number": 91,
-          "title": "fix: payments that arrive during a demo go into the real ledger",
-          "mergedAt": "2026-12-28T12:14:40Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/91"
+          "number": 112,
+          "title": "fix: no amounts in the evening note behind a PIN, and no crash on a full phone",
+          "mergedAt": "2027-01-01T19:48:17Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/112"
         },
         {
-          "number": 90,
-          "title": "Secret scan: pre-filter added lines with one grep",
-          "mergedAt": "2026-12-21T18:19:10Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/90"
+          "number": 111,
+          "title": "fix(onboarding): ask for notifications even without the import",
+          "mergedAt": "2027-01-01T19:27:19Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/111"
         },
         {
-          "number": 83,
-          "title": "fix: tapping the reconcile reminder opens Reconcile (R49)",
-          "mergedAt": "2026-11-06T05:29:58Z",
-          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/83"
+          "number": 110,
+          "title": "fix: the Today tab shows today, and tabs do not pile up after the first launch",
+          "mergedAt": "2027-01-01T18:46:56Z",
+          "url": "https://github.com/Alphaguyasa/Mezgeb/pull/110"
         }
       ],
       "npm": null,
@@ -1404,20 +1404,20 @@
       ],
       "defaultBranch": "main",
       "createdAt": "2026-07-24T08:47:54Z",
-      "pushedAt": "2026-12-29T06:56:15Z",
-      "lastCommitAt": "2026-12-29T06:56:01Z",
+      "pushedAt": "2027-01-02T02:04:36Z",
+      "lastCommitAt": "2027-01-02T02:04:18Z",
       "latestRelease": null,
       "tags": [
-        "v2026-12-29-1",
-        "v2026-12-28-6",
-        "v2026-12-28-5",
-        "v2026-12-28-4",
-        "v2026-12-28-3",
-        "v2026-12-28-2",
-        "v2026-12-28-1",
-        "v2026-12-21-1",
-        "v2026-12-15-1",
-        "v2026-11-23-5"
+        "v2027-01-02-6",
+        "v2027-01-02-5",
+        "v2027-01-02-4",
+        "v2027-01-02-3",
+        "v2027-01-02-2",
+        "v2027-01-02-1",
+        "v2027-01-01-14",
+        "v2027-01-01-13",
+        "v2027-01-01-12",
+        "v2027-01-01-11"
       ],
       "ci": {
         "workflow": "Android CI, Release tag, secret-scan",
@@ -1429,69 +1429,69 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-29T06:56:04Z",
-        "headSha": "e91a699ced9506cc498f1ce5aa84a72790de1507"
+        "at": "2027-01-02T02:04:21Z",
+        "headSha": "71e1ba0ff8015b73f8ea009745d0270fd0cbdbef"
       },
       "mergedPulls": [
         {
-          "number": 136,
-          "title": "Keep the app and the mesh running when the phone's storage is full",
-          "mergedAt": "2026-12-29T06:56:02Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/136"
+          "number": 156,
+          "title": "An app whose Keystore key is gone opens again",
+          "mergedAt": "2027-01-02T02:04:19Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/156"
         },
         {
-          "number": 133,
-          "title": "Split the sending path out of MeshCoordinator",
-          "mergedAt": "2026-12-28T12:44:01Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/133"
+          "number": 155,
+          "title": "Sending a picture or saving a chat without the system's pickers no longer closes the app",
+          "mergedAt": "2027-01-02T01:26:05Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/155"
         },
         {
-          "number": 129,
-          "title": "Keep chats, images and contacts out of Google backup",
-          "mergedAt": "2026-12-28T12:25:03Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/129"
+          "number": 154,
+          "title": "Fail a picture or long text a piece of which the radio lost",
+          "mergedAt": "2027-01-01T23:01:27Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/154"
         },
         {
-          "number": 134,
-          "title": "Bump Compose BOM 2026.12, core 1.20.0 and biometric 1.4.0",
-          "mergedAt": "2026-12-28T12:14:48Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/134"
+          "number": 153,
+          "title": "Keep a message the radio accepted and then lost",
+          "mergedAt": "2027-01-01T22:54:06Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/153"
         },
         {
-          "number": 132,
-          "title": "README screenshots, rendered from the app's own screens",
-          "mergedAt": "2026-12-28T12:05:12Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/132"
+          "number": 152,
+          "title": "Fail a picture or long text whose transfer ended with the app",
+          "mergedAt": "2027-01-01T22:06:58Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/152"
         },
         {
-          "number": 130,
-          "title": "Bump the build tooling and libraries, Kotlin held at 2.4",
-          "mergedAt": "2026-12-28T12:00:07Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/130"
+          "number": 151,
+          "title": "Say so when the camera cannot start on the pairing screen",
+          "mergedAt": "2027-01-01T21:28:22Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/151"
         },
         {
-          "number": 131,
-          "title": "Turn an in-range alert off from its notification",
-          "mergedAt": "2026-12-28T11:57:54Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/131"
+          "number": 150,
+          "title": "Hide the chats from recent apps as soon as the lock is switched on",
+          "mergedAt": "2027-01-01T20:34:36Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/150"
         },
         {
-          "number": 127,
-          "title": "Secret scan: pre-filter added lines with one grep",
-          "mergedAt": "2026-12-21T18:19:13Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/127"
+          "number": 149,
+          "title": "fix: a camera refused twice can be allowed from the pairing screen",
+          "mergedAt": "2027-01-01T18:35:07Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/149"
         },
         {
-          "number": 120,
-          "title": "List in-range alerts in Settings, each with a way to turn it off",
-          "mergedAt": "2026-11-23T05:54:22Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/120"
+          "number": 148,
+          "title": "fix: a dialog opened in one chat no longer stays open over another",
+          "mergedAt": "2027-01-01T17:54:58Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/148"
         },
         {
-          "number": 119,
-          "title": "Large-font tests for the chat bar and the peer row",
-          "mergedAt": "2026-11-23T05:41:20Z",
-          "url": "https://github.com/Alphaguyasa/NullChat/pull/119"
+          "number": 147,
+          "title": "Show a contact's name when it holds an emoji newer than this phone",
+          "mergedAt": "2027-01-01T17:20:34Z",
+          "url": "https://github.com/Alphaguyasa/NullChat/pull/147"
         }
       ],
       "npm": null,
@@ -1538,8 +1538,8 @@
       ],
       "defaultBranch": "master",
       "createdAt": "2026-08-01T09:14:12Z",
-      "pushedAt": "2026-12-28T12:43:58Z",
-      "lastCommitAt": "2026-12-28T12:43:55Z",
+      "pushedAt": "2027-01-02T01:47:04Z",
+      "lastCommitAt": "2027-01-02T01:47:04Z",
       "latestRelease": null,
       "tags": [
         "v2026-10-14-2",
@@ -1555,69 +1555,69 @@
         "failing": [],
         "status": "completed",
         "conclusion": "success",
-        "at": "2026-12-28T13:24:17Z",
-        "headSha": "1acb929e16625421a7e5e8eee2e7c76cd01f3570"
+        "at": "2027-01-02T01:47:07Z",
+        "headSha": "92a7b95508eb79071a8de26b595f8ef175d7db4d"
       },
       "mergedPulls": [
         {
-          "number": 82,
-          "title": "Secret scan: pre-filter added lines with one grep",
-          "mergedAt": "2026-12-21T18:15:02Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/82"
+          "number": 103,
+          "title": "A setup that was interrupted goes on instead of leaving a till without an owner PIN",
+          "mergedAt": "2027-01-02T01:47:05Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/103"
         },
         {
-          "number": 81,
-          "title": "CI: CodeQL code scanning",
-          "mergedAt": "2026-12-20T13:31:08Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/81"
+          "number": 102,
+          "title": "The owner's phone reaches the owner view without being set up as a till",
+          "mergedAt": "2027-01-02T01:13:43Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/102"
         },
         {
-          "number": 80,
-          "title": "docs: log 2026-11-06 run 25, report, roadmap",
-          "mergedAt": "2026-11-06T04:34:51Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/80"
+          "number": 101,
+          "title": "Ask for the PIN again after the clock was set back",
+          "mergedAt": "2027-01-02T00:28:02Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/101"
         },
         {
-          "number": 79,
-          "title": "fix(sales): a void stores 0, not -0, for zero money and quantity fields",
-          "mergedAt": "2026-11-06T04:30:15Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/79"
+          "number": 100,
+          "title": "Open the till and keep syncing on Wi-Fi that hangs",
+          "mergedAt": "2027-01-01T23:43:35Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/100"
         },
         {
-          "number": 78,
-          "title": "feat(setup): warn when restored receipts already use the device code",
-          "mergedAt": "2026-11-06T04:25:45Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/78"
+          "number": 99,
+          "title": "fix: the sync sheet tells the truth while the server refuses rows, and Sync now tries at once",
+          "mergedAt": "2027-01-01T22:32:45Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/99"
         },
         {
-          "number": 77,
-          "title": "docs: log 2026-11-05 run 24, report, roadmap",
-          "mergedAt": "2026-11-05T04:29:50Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/77"
+          "number": 98,
+          "title": "fix: a sale is sent to the server only after the till has kept it",
+          "mergedAt": "2027-01-01T22:27:27Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/98"
         },
         {
-          "number": 76,
-          "title": "feat(reports): share the reorder list as text",
-          "mergedAt": "2026-11-05T04:25:29Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/76"
+          "number": 97,
+          "title": "fix: an older edit waiting for its retry no longer overwrites the newer one on the server",
+          "mergedAt": "2027-01-01T21:46:35Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/97"
         },
         {
-          "number": 75,
-          "title": "feat(backup): restore a JSON backup on a fresh till",
-          "mergedAt": "2026-11-05T04:20:55Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/75"
+          "number": 96,
+          "title": "fix: a new product and its opening stock are kept together or not at all",
+          "mergedAt": "2027-01-01T21:41:20Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/96"
         },
         {
-          "number": 74,
-          "title": "docs: log 2026-11-04 run 23, report, roadmap",
-          "mergedAt": "2026-11-04T04:28:41Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/74"
+          "number": 95,
+          "title": "fix: the till fits a phone with large text",
+          "mergedAt": "2027-01-01T21:11:51Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/95"
         },
         {
-          "number": 73,
-          "title": "chore(deps): patch/minor bumps within the current majors",
-          "mergedAt": "2026-11-04T04:23:34Z",
-          "url": "https://github.com/Alphaguyasa/Suq/pull/73"
+          "number": 94,
+          "title": "fix: a cancelled void forgets the owner's PIN",
+          "mergedAt": "2027-01-01T19:59:07Z",
+          "url": "https://github.com/Alphaguyasa/Suq/pull/94"
         }
       ],
       "npm": null,
