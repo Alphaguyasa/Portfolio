@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { PaperPlane } from "@/components/icons";
 import { site } from "@/data/site";
 
@@ -10,16 +10,18 @@ import { site } from "@/data/site";
  * list provider exists.
  */
 export default function SubscribeField() {
-  const [email, setEmail] = useState("");
+  // Left to the browser, so an address typed before the script has arrived stays.
+  const field = useRef<HTMLInputElement>(null);
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (!email.trim()) return;
+        const email = field.current?.value.trim();
+        if (!email) return;
         window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
           "Subscribe to updates",
-        )}&body=${encodeURIComponent(`Please add ${email.trim()} to your updates list.`)}`;
+        )}&body=${encodeURIComponent(`Please add ${email} to your updates list.`)}`;
       }}
       className="mt-4.5 flex items-center gap-2.5 rounded-[40px] bg-surface-alt py-1.5 pl-5.5 pr-1.5"
     >
@@ -27,12 +29,11 @@ export default function SubscribeField() {
         Email address for updates
       </label>
       <input
+        ref={field}
         id="subscribe-email"
         type="email"
         required
         placeholder="Email address"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
         className="min-w-0 flex-1 bg-transparent py-3 font-sans text-base outline-none"
       />
       <button

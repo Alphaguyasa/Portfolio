@@ -192,6 +192,37 @@ async function checkContactForm(vp) {
   return found;
 }
 
+/** Types into the contact form before the page's scripts have arrived, as on a slow phone. */
+async function checkEarlyTyping() {
+  const found = [];
+  const fail = (msg) => found.push(`/ [slow scripts] contact form: ${msg}`);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  let arrive;
+  const arrived = new Promise((resolve) => (arrive = resolve));
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await arrived;
+    await route.continue();
+  });
+  try {
+    await page.goto(BASE + "/", { waitUntil: "commit" });
+    const name = page.getByLabel("Your Name");
+    const send = page.getByRole("button", { name: "Send Message" });
+    await name.fill("Early Visitor");
+    if (await send.isEnabled()) fail("could be sent before its script was there");
+    arrive();
+    await page.waitForFunction(() => !document.querySelector("form:has(textarea) button[type=submit]")?.disabled);
+    await page.getByLabel("Your Message").fill("Typed after the scripts arrived.");
+    if ((await name.inputValue()) !== "Early Visitor") fail("what was typed early was wiped");
+  } catch (err) {
+    fail(String(err?.message ?? err).split("\n")[0]);
+  } finally {
+    arrive();
+    await context.close();
+  }
+  return found;
+}
+
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
   stdio: ["ignore", "inherit", "inherit"],
 });
@@ -313,6 +344,7 @@ try {
   else for (const m of robotsProblems(await robotsRes.text(), SITE_URL)) problems.push(`/robots.txt: ${m}`);
 
   for (const vp of VIEWPORTS) problems.push(...(await checkContactForm(vp)));
+  problems.push(...(await checkEarlyTyping()));
   for (const vp of VIEWPORTS) problems.push(...(await checkNotFound(vp)));
 
   console.log(

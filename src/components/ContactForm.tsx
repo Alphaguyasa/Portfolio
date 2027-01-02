@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { budgetOptions, interestOptions, site } from "@/data/site";
 import {
   emptyContact,
+  keepTyped,
   prefillFromPackage,
   validateContact,
   type ContactErrors,
@@ -42,14 +43,21 @@ export default function ContactForm() {
   // would be dropped as a bot's.
   const [company, setCompany] = useState("");
 
-  // "Ask for a quote" on /services links here as /?package=<id>#contact. Read once on
-  // mount (not with useSearchParams) so the home page stays fully static.
+  // Until the page's script has arrived the browser would send the form itself: a reload
+  // with the whole message in the address, and nothing delivered.
+  const [ready, setReady] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+
+  // On a slow connection people type before the script has arrived. React starts from empty
+  // fields, so the next keystroke anywhere wiped all of it; it is taken over here first.
+  // Then the package: "Ask for a quote" on /services links here as /?package=<id>#contact.
+  // Read once on mount (not with useSearchParams) so the home page stays fully static.
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("package");
-    // The URL is only readable after hydration; this runs once and changes nothing
-    // unless a package link brought the visitor here.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setValues((prev) => prefillFromPackage(prev, id));
+    const typed = form.current ? new FormData(form.current) : null;
+    // Both are only readable after hydration; this runs once.
+    setValues((prev) => prefillFromPackage(keepTyped(prev, typed), id));
+    setReady(true);
   }, []);
 
   // The panel replaces the form and with it the focused button, so focus moves to the
@@ -196,7 +204,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative">
+    <form ref={form} onSubmit={handleSubmit} noValidate className="relative">
       <div className="grid grid-cols-1 gap-5.5 sm:grid-cols-2 sm:gap-x-6.5">
         <div>
           <label className={labelClass} htmlFor={`${uid}-name`}>
@@ -354,7 +362,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={!ready || status === "sending"}
         className="mt-6 rounded-[40px] bg-accent px-8.5 py-4 font-sans text-base font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 xl:text-[17px]"
       >
         {status === "sending" ? "Sending…" : "Send Message"}
