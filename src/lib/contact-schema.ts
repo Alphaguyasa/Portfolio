@@ -109,3 +109,13 @@ export function prefillFromPackage(values: ContactFields, id: string | null): Co
     message: values.message || `I'd like a quote: ${pkg.title}. `,
   };
 }
+
+/** The empty fields of `values` filled with what the page's own form already holds. */
+export function keepTyped(values: ContactFields, form: FormData | null): ContactFields {
+  const kept = { ...values };
+  for (const key of Object.keys(kept) as (keyof ContactFields)[]) {
+    const typed = form?.get(key);
+    if (!kept[key] && typeof typed === "string") kept[key] = typed;
+  }
+  return kept;
+}
